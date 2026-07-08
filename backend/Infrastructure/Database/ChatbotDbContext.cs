@@ -1,0 +1,107 @@
+using Domain.Entities;
+using Domain.Constants;
+using Microsoft.EntityFrameworkCore;
+
+namespace Infrastructure.Database;
+
+/// <summary>
+/// Contexto EF Core para PostgreSQL.
+/// Migrations geradas aqui, nunca manualmente.
+/// </summary>
+public class ChatbotDbContext : DbContext
+{
+    /// <summary>
+    /// Construtor injetado pelo DI em runtime e pelo EF tools em design time.
+    /// </summary>
+    public ChatbotDbContext(DbContextOptions<ChatbotDbContext> options) : base(options) { }
+
+    // Um DBSet por entidade, expõe cada tabela como collecção consultável.
+    public DbSet<User> Users => Set<User>();
+    public DbSet<Conversation> Conversations => Set<Conversation>();
+    public DbSet<Message> Messages => Set<Message>();
+
+    /// <summary>
+    /// Configuração de entidades, índices, constraints e seed data.
+    /// </summary>
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // --- User ---
+        modelBuilder.Entity<User>()
+            .HasKey(u => u.Id);
+        modelBuilder.Entity<User>()
+            .Property(u => u.Email)
+            .HasMaxLength(255)
+            .IsRequired();
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.Email)
+            .IsUnique();
+        modelBuilder.Entity<User>()
+            .Property(u => u.CreatedAt)
+            .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+        // --- Conversation ---
+        modelBuilder.Entity<Conversation>()
+            .HasKey(c => c.Id);
+        modelBuilder.Entity<Conversation>()
+            .Property(c => c.Title)
+            .HasMaxLength(255)
+            .HasDefaultValue("New Conversation")
+            .IsRequired();
+        modelBuilder.Entity<Conversation>()
+            .HasOne(c => c.User)
+            .WithMany(u => u.Conversations)
+            .HasForeignKey(c => c.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // --- Message ---
+        modelBuilder.Entity<Message>()
+            .HasKey(m => m.Id);
+        modelBuilder.Entity<Message>()
+            .Property(m => m.Role)
+            .HasMaxLength(50)
+            .IsRequired();
+        modelBuilder.Entity<Message>()
+            .Property(m => m.Content)
+            .IsRequired();
+        modelBuilder.Entity<Message>()
+            .Property(m => m.ImageUrl)
+            .HasMaxLength(500);
+        modelBuilder.Entity<Message>()
+            .Property(m => m.ConversationId);
+        modelBuilder.Entity<Message>()
+            .HasIndex(m => m.ConversationId);
+        modelBuilder.Entity<Message>()
+            .Property(m => m.CreatedAt)
+            .HasDefaultValueSql("CURRENT_TIMESTAMP");
+        modelBuilder.Entity<Message>()
+            .HasIndex(m => m.CreatedAt);
+        modelBuilder.Entity<Message>()
+            .HasOne(m => m.Conversation)
+            .WithMany(c => c.Messages)
+            .HasForeignKey(m => m.ConversationId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // CHECK constraints para role
+        modelBuilder.Entity<Message>()
+            .ToTable(t => t.HasCheckConstraint(
+                "CK_messages_role",
+                "\"Role\" IN ('user', 'assistant')"));
+
+        // --- Seed: utilizador único do MVP ---
+        SeedDefaultUser(modelBuilder);
+    }
+
+    /// <summary>
+    /// Insere o utilizador fixo na migration inicial.
+    /// </summary>
+    private static void SeedDefaultUser(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<User>()
+            .HasData(new User
+            {
+                Id = DefaultUser.Id,
+                Email = DefaultUser.Email,
+                CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+            });
+    }
+}

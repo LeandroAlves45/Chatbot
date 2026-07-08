@@ -1,0 +1,114 @@
+# Chatbot Project
+
+Backend: C# 14, .NET 10, ASP.NET Core, Entity Framework Core, PostgreSQL, Redis (Sprint 3+).
+Frontend: React 19, TypeScript, Vite, shadcn/ui, Zustand.
+Projeto pessoal, um único utilizador, sem autenticação no MVP.
+
+## GOLDEN RULES
+
+- Architecture: Clean Architecture em `backend/`. Domain -> Application -> Infrastructure -> WebApi
+- Type Safety: zero `any` no TypeScript, nullable reference types ativos no C#
+- Security: Secrets em env vars, queries parametrizadas via EF Core
+- Testing: xUnit no backend. Domain sem mocks, Application com mocks de repository. Coverage alvo 80%+ (Sprint 4)
+- Git: Feature branches, conventional commits, testes a passar
+- NO edits: migrations existentes (criar nova), .env, valores hardcoded
+- Comentários e JSDoc/XML doc em Português de Portugal
+- Avaliar sempre as respostas antes de as apresentar
+- Avaliar sempre como o código e o ficheiro foram implementados; ao escrever ficheiros MD usar XML doc (C#) e JSDoc (TypeScript) para documentar
+- Quero aprender neste projeto portanto, sempre que te pedir código dos sprints que cries um file md ou mais em docs (depois digo-te qual direção específica) e nesse file md vais colocar todo o pseudocódigo mas mais alargado, onde vais dizer que tipo de XML/JSDoc coloco e comentários coloco
+- Só editas código ou files se eu pedir especificamente.
+
+## COMMANDS
+
+dotnet run --project backend/WebApi   # Start backend
+dotnet test backend/Tests             # Run backend tests
+dotnet ef migrations add {nome} --project backend/Infrastructure --startup-project backend/WebApi   # Create migration
+dotnet ef database update --project backend/Infrastructure --startup-project backend/WebApi          # Apply migrations
+npm run dev                        # Start frontend (Chatbot.Frontend)
+npm run test                       # Run frontend tests
+
+## PATTERNS
+
+1. Nova feature: Entity -> Use Case -> Repository -> Endpoint -> Tests
+2. Error handling: Result<T> pattern na Application layer, nunca exceção para fluxo normal
+3. Caching: Redis first -> cache miss -> DB -> set TTL (a partir do Sprint 3)
+4. Streaming: Server-Sent Events com IAsyncEnumerable para respostas do Claude (Sprint 2)
+
+## PROTECTED FILES — NEVER READ OR WRITE
+
+These files are off-limits under any circumstances. Do not read, edit, create, or suggest changes to them:
+
+- `.env`, `.env.*`, `.env.local`, `.env.production`
+- `**/*.pem`, `**/*.key`, `**/secrets/**`
+- `**/backend/Infrastructure/Database/Migrations/**` — never edit existing migrations; create new ones only via `dotnet ef migrations add`
+
+If a task requires touching any of the above, stop and ask the user to handle it manually.
+
+## AVOID
+
+❌ Lógica de negócio em Endpoints ❌ Hardcoded values ❌ Editar migrations existentes
+❌ Exceptions para fluxo normal (usar Result<T>) ❌ console.log em produção (usar logger) ❌ Testar detalhes de implementação
+
+## WORKFLOW ORCHESTRATION
+
+### 1. Plan Node Default
+
+- Enter plan mode for ANY non-trivial task (3+ steps or
+  architectural decisions)
+- If something goes sideways, STOP and re-plan immediately -
+  don't keep pushing.
+- Use plan mode for verification steps, not just building
+- Write detailed specs upfront to reduce ambiguity
+
+### 2. Subagent Strategy
+
+- Use subagent liberally to keep main context window clean
+- Offload research, exploration, and parallel analysis to subagents
+- For complex problems, throw more compute at it via subagents
+- One task per subagent for focused execution
+
+### 3. Self-improvement Loop
+
+- After ANY correction from the user: update 'task/lessons.md'
+  with the pattern
+- Write rules for yourself that prevent the same mistake
+- Ruthlessly iterate on the lessons until mistake rate drops
+- Review lessons at session start for relevant project
+
+### 4. Verification Before Done
+
+- Never mark a task complete without proving it works
+- Diff behavior between main and your changes when relevant
+- Ask yourself: "would a staff engineer approve this?"
+- Run tests, check logs, demonstrate correctness
+
+### 5. Demand Elegance (Balanced)
+
+- For non-trivial changes: pause and ask "is there a more elegant way?"
+- If a fix feels hacky: "Knowing everything I know now, implement the elegant solution"
+- Skip this for simple, obvious fixes - don´t over-engineer
+- Challenge your own work before presenting it
+
+### 6. Autonomous Bug Fixing
+
+- When given a bug report: just fix it. Don't ask for hand-holding
+- Point at logs, errors, failing tests - then resolve then
+- Zero context switching required from the user
+- Go fix failing CI tests without being told how
+
+## Task Management
+
+1. **Plan First**: Write plan to 'tasks/todo.md' with checkable items
+2. **Verify Plan**: Check in before starting implementation
+3. **Track Progress**: Mark items complete as you go
+4. **Explain Changes**: High-level summary at each step
+5. **Document Results**: Add review section to 'tasks/todo.md'
+6. **Capture Lessons**: Update 'tasks/lessons.md' adter corrections
+
+## Core Principles
+
+- **Simplicity First**: Make every change as simple as possible. Impact
+  minimal code
+- **No Laziness**: Find root causes. No temporary fixes. Senior developer standards
+- **Minimal Impact**: Changes should only touch what's necessary. Avoid
+  introducing bugs.
