@@ -42,6 +42,11 @@ public class ChatbotDbContext : DbContext
         // --- Conversation ---
         modelBuilder.Entity<Conversation>()
             .HasKey(c => c.Id);
+        // Id é sempre gerado no domínio (CreateConversationUseCase -> Guid.NewGuid()),
+        // nunca pela BD — mesma razão da configuração equivalente em Message.
+        modelBuilder.Entity<Conversation>()
+            .Property(c => c.Id)
+            .ValueGeneratedNever();
         modelBuilder.Entity<Conversation>()
             .Property(c => c.Title)
             .HasMaxLength(255)
@@ -56,6 +61,13 @@ public class ChatbotDbContext : DbContext
         // --- Message ---
         modelBuilder.Entity<Message>()
             .HasKey(m => m.Id);
+        // Id é sempre gerado no domínio (Conversation.AddMessage -> Guid.NewGuid()),
+        // nunca pela BD. Sem isto, o EF pode assumir incorretamente que uma Message
+        // nova (com Id já preenchido, adicionada via conversation.Messages.Add) já
+        // existe na BD e gerar um UPDATE em vez de um INSERT.
+        modelBuilder.Entity<Message>()
+            .Property(m => m.Id)
+            .ValueGeneratedNever();
         modelBuilder.Entity<Message>()
             .Property(m => m.Role)
             .HasMaxLength(50)
