@@ -18,7 +18,7 @@ Projeto pessoal, um único utilizador, sem autenticação no MVP.
 - Falar sempre em Português
 - Avaliar sempre as respostas antes de as apresentar
 - Avaliar sempre como o código e o ficheiro foram implementados. Ao escrever ficheiros MD, usar comentários XML doc no C# e JSDoc no TypeScript para documentar o código
-- Quero aprender neste projeto portanto, sempre que te pedir código dos sprints que cries um file md ou mais em docs (depois digo-te qual direção específica) e nesse file md vais colocar todo o pseudocódigo mas mais alargado, onde vais dizer que tipo de XML/JSDoc coloco e comentários coloco
+- Quero aprender neste projeto portanto, sempre que te pedir código dos sprints que cries um file md ou mais em docs (depois digo-te qual direção específica) e nesse file md vais colocar todo o pseudocódigo mas mais alargado, onde vais dizer que tipo de XML/JSDoc coloco e comentários coloco a explicar Why e metodos e classes em inglês.
 - Só editas código ou files se eu pedir especificamente.
 
 ## PROTECTED FILES — NUNCA LER OU ESCREVER

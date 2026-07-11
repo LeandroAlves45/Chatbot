@@ -6,11 +6,11 @@ Sprint 0 concluído. Sprint 1 (MVP Core, backend) com os 4 endpoints implementad
 
 ## Próximos Passos (após finalizar testes manuais do Sprint 1)
 
-1. Corrigir `ImageUrl` de `string.Empty` para `null` em `SendMessageUseCase.cs:60` (mensagens do assistente nunca têm imagem — inconsistência semântica sinalizada em code review de 2026-07-10, ainda não aplicada).
-2. Correr os testes automatizados do ficheiro `docs/sprints/sprint1/08-testing-checklist.md` (`dotnet test`) — ainda não confirmado nesta sessão se foram escritos/correm.
-3. Completar o smoke test manual completo do `docs/sprints/sprint1/09-smoke-test-sprint1.md` (falta: prova de persistência após reiniciar a API, teste de conversa inexistente devolve 404).
-4. Decidir se `local@chatbot.com` (seed) fica como está ou se alinha com `local@chatbot.dev` mencionado no doc do Sprint 0 (não bloqueante, só inconsistência de documentação).
-5. Planear o sprint seguinte: frontend (Chat UI React) ainda não foi iniciado — pasta `frontend/` continua vazia.
+1. Corrigir `ImageUrl` de `string.Empty` para `null` em `SendMessageUseCase.cs:60` (mensagens do assistente nunca têm imagem — inconsistência semântica sinalizada em code review de 2026-07-10, já foi aplicada).
+2. Correr os testes automatizados do ficheiro `docs/sprints/sprint1/08-testing-checklist.md` (`dotnet test`) — ainda não confirmado nesta sessão se foram escritos/correm. (Ficou concluido)
+3. Completar o smoke test manual completo do `docs/sprints/sprint1/09-smoke-test-sprint1.md` (falta: prova de persistência após reiniciar a API, teste de conversa inexistente devolve 404). (Ficou concluido)
+4. Decidir se `local@chatbot.com` (seed) fica como está ou se alinha com `local@chatbot.dev` mencionado no doc do Sprint 0 (não bloqueante, só inconsistência de documentação). (Ficou decidido)
+5. Planear o sprint seguinte: frontend (Chat UI React) ainda não foi iniciado — pasta `frontend/` continua vazia. (Próximo passo.)
 
 ## Gotchas / Notas Importantes
 
