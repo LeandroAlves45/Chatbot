@@ -18,8 +18,16 @@ Projeto pessoal, um único utilizador, sem autenticação no MVP.
 - Falar sempre em Português
 - Avaliar sempre as respostas antes de as apresentar
 - Avaliar sempre como o código e o ficheiro foram implementados. Ao escrever ficheiros MD, usar comentários XML doc no C# e JSDoc no TypeScript para documentar o código
-- Quero aprender neste projeto portanto, sempre que te pedir código dos sprints que cries um file md ou mais em docs (depois digo-te qual direção específica) e nesse file md vais colocar todo o pseudocódigo mas mais alargado, onde vais dizer que tipo de XML/JSDoc coloco e comentários coloco a explicar Why e metodos e classes em inglês.
+- Quero aprender neste projeto portanto, sempre que te pedir código dos sprints que cries um file md ou mais em docs (depois digo-te qual direção específica) e nesse file md vais colocar todo o pseudocódigo mas mais alargado, onde vais dizer que tipo de XML/JSDoc coloco e comentários coloco e métodos e classes em inglês.
 - Só editas código ou files se eu pedir especificamente.
+- No final de cada sessão cria um file md em '.claude/memory/Sessions/' e coloca os pontos fundamentais da sessão
+- Compacta sempre que atingir 50% da sessão
+- Sugere mudar para os diferentes planos dependendo da task pedida.
+- Sempre que eu precisar de tomar uma decisão técnica, oferece-me a melhor sugestão tendo em conta
+  os trade-offs baseado em critérios técnicos, de DRY e Clean Code
+- Podes rodar comandos no terminal, exceto comandos destrutivos mencionados em hooks ou outro file relevante.
+- Sempre que um finalizamos um sprint ou te pedir para pedir files md coloca uma checklist e depois
+  de finaliza coloca "Finalizado"
 
 ## PROTECTED FILES — NUNCA LER OU ESCREVER
 
@@ -33,10 +41,8 @@ Se uma tarefa exigir tocar nestes ficheiros, parar e pedir ao utilizador para o 
 
 ### 1. Plan Mode Default
 
-- Entrar em plan mode para qualquer tarefa não trivial (3+ passos ou
-  decisões arquiteturais)
-- Se algo correr mal, PARAR e replanear imediatamente -
-  não insistir no caminho errado
+- Entrar em plan mode para qualquer tarefa não trivial (3+ passos ou decisões arquiteturais)
+- Se algo correr mal, PARAR e replanear imediatamente - não insistir no caminho errado
 - Usar plan mode também para passos de verificação, não só para construir
 - Escrever specs detalhadas à partida para reduzir ambiguidade
 
@@ -49,8 +55,11 @@ Se uma tarefa exigir tocar nestes ficheiros, parar e pedir ao utilizador para o 
 
 ### 3. Self-improvement Loop
 
-- Depois de QUALQUER correção do utilizador: atualizar 'tasks/lessons.md'
-  com o padrão do erro
+- Ao final e cada sessão, captura todos os erros, desafios e pontos de fricção encontrados que encontraste
+  e coloca dentro de '.claude/memory/Memory.md'
+- Depois de QUALQUER correção do utilizador: atualizar '.claude/tasks/correction.md' com o padrão do erro
+- Se o problema da SKILL, ajusta a skill para o projeto
+- Sempre usa o folder '.claude' no começo da sessão
 - Escrever regras próprias que previnam o mesmo erro
 - Iterar sem piedade nas lições até a taxa de erro baixar
 - Rever lessons no início da sessão para o projeto relevante
@@ -78,17 +87,15 @@ Se uma tarefa exigir tocar nestes ficheiros, parar e pedir ao utilizador para o 
 
 ## Task Management
 
-1. **Plan First**: Escrever o plano em 'tasks/todo.md' com items marcáveis
+1. **Plan First**: Escrever o plano em '.cluade/tasks/todo.md' com items marcáveis
 2. **Verify Plan**: Confirmar com o utilizador antes de implementar
 3. **Track Progress**: Marcar items como concluídos à medida que avança
 4. **Explain Changes**: Resumo de alto nível a cada passo
-5. **Document Results**: Adicionar secção de review a 'tasks/todo.md'
-6. **Capture Lessons**: Atualizar 'tasks/lessons.md' depois de correções
+5. **Document Results**: Adicionar secção de review a '.claude/tasks/todo.md'
+6. **Capture Lessons**: Atualizar '.claude/tasks/lessons.md' depois de correções
 
 ## Core Principles
 
-- **Simplicity First**: Cada alteração o mais simples possível. Impacto
-  mínimo no código
+- **Simplicity First**: Cada alteração o mais simples possível. Impacto mínimo no código
 - **No Laziness**: Encontrar causas raiz. Sem soluções temporárias. Padrão de senior developer
-- **Minimal Impact**: Alterações tocam apenas no necessário. Evitar
-  introduzir bugs
+- **Minimal Impact**: Alterações tocam apenas no necessário. Evitar introduzir bugs

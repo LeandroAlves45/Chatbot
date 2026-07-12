@@ -5,9 +5,11 @@ obj/
 *.suo
 .vs/
 
-# Node / React (Chatbot.Frontend)
-node_modules/
-dist/
+# Node / React
+node_modules
+dist
+dist-ssr
+*.local
 .vite/
 
 # Ambiente
@@ -24,12 +26,24 @@ dist/
 # Logs
 *.log
 logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Sistema operativo / editor
 .DS_Store
 Thumbs.db
 .vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 # Documentation
 docs/
 tasks/
+
+# Claude-mem context
+.cursor/rules/claude-mem-context.mdc

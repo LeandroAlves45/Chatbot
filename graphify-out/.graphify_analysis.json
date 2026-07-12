@@ -1,0 +1,865 @@
+{
+  "communities": {
+    "0": [
+      "abstractvalidator",
+      "backend_application_dtos_dtos",
+      "backend_application_dtos_dtos_application_dtos_conversationresponse",
+      "backend_application_dtos_dtos_application_dtos_createconversationrequest",
+      "backend_application_dtos_dtos_application_dtos_messageresponse",
+      "backend_application_dtos_dtos_application_dtos_sendmessagerequest",
+      "backend_application_dtos_dtos_application_dtos_sendmessageresponse",
+      "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase",
+      "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase_executeasync",
+      "backend_application_usecases_createconversationusecase_cs_cancellationtoken",
+      "backend_application_usecases_createconversationusecase_cs_task",
+      "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
+      "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "backend_application_usecases_sendmessageusecase_cs_cancellationtoken",
+      "backend_application_usecases_sendmessageusecase_cs_guid",
+      "backend_application_usecases_sendmessageusecase_cs_task",
+      "backend_application_validators_createconversationrequestvalidator_application_validators_createconversationrequestvalidator",
+      "backend_application_validators_sendmessagerequestvalidator_application_validators_sendmessagerequestvalidator",
+      "backend_application_validators_sendmessagerequestvalidator_cs_string",
+      "backend_domain_interfaces_ianthropicservice_cs_cancellationtoken",
+      "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
+      "backend_domain_interfaces_ianthropicservice_cs_task",
+      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice",
+      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync",
+      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_add",
+      "backend_domain_interfaces_iunitofwork",
+      "backend_domain_interfaces_iunitofwork_cs_cancellationtoken",
+      "backend_domain_interfaces_iunitofwork_cs_task",
+      "backend_domain_interfaces_iunitofwork_domain_interfaces_iunitofwork",
+      "backend_domain_interfaces_iunitofwork_domain_interfaces_iunitofwork_savechangesasync",
+      "backend_infrastructure_database_unitofwork_cs_cancellationtoken",
+      "backend_infrastructure_database_unitofwork_cs_task",
+      "backend_infrastructure_database_unitofwork_infrastructure_database_unitofwork",
+      "backend_infrastructure_database_unitofwork_infrastructure_database_unitofwork_savechangesasync",
+      "backend_tests_unit_usecases_createconversationusecasetests_cs_fact",
+      "backend_tests_unit_usecases_createconversationusecasetests_cs_task",
+      "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests",
+      "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests_executeasync_withvalidtitle_shouldreturnresultsuccesswithtitle",
+      "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
+      "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withconversation_shouldcallanthropicandpersistbothmessages",
+      "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withnoconversation_shouldreturnresultfailurewithmessage",
+      "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints",
+      "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
+      "webapplication"
+    ],
+    "1": [
+      "claude_settings",
+      "claude_settings_hooks",
+      "claude_settings_hooks_notification",
+      "claude_settings_hooks_posttooluse",
+      "claude_settings_hooks_pretooluse",
+      "claude_settings_hooks_sessionstart",
+      "claude_settings_permissions",
+      "claude_settings_permissions_allow",
+      "claude_settings_schema",
+      "ref_bash_docker_build",
+      "ref_bash_docker_compose_down",
+      "ref_bash_docker_compose_logs",
+      "ref_bash_docker_compose_up",
+      "ref_bash_dotnet_build",
+      "ref_bash_dotnet_ef",
+      "ref_bash_dotnet_format",
+      "ref_bash_dotnet_restore",
+      "ref_bash_dotnet_run",
+      "ref_bash_dotnet_test",
+      "ref_bash_dotnet_watch",
+      "ref_bash_gh_issue",
+      "ref_bash_gh_pr",
+      "ref_bash_gh_run",
+      "ref_bash_git_add",
+      "ref_bash_git_branch",
+      "ref_bash_git_checkout",
+      "ref_bash_git_commit",
+      "ref_bash_git_diff",
+      "ref_bash_git_fetch",
+      "ref_bash_git_log",
+      "ref_bash_git_stash",
+      "ref_bash_git_switch",
+      "ref_bash_npm_install",
+      "ref_bash_npm_run_build",
+      "ref_bash_npm_run_dev",
+      "ref_bash_npm_run_lint",
+      "ref_bash_npm_run_test",
+      "ref_bash_npm_run_typecheck"
+    ],
+    "2": [
+      "backend_application_usecases_createconversationusecase",
+      "backend_application_usecases_getconversationsusecase",
+      "backend_application_usecases_getmessagesusecase",
+      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
+      "backend_application_usecases_sendmessageusecase",
+      "backend_application_validators_createconversationrequestvalidator",
+      "backend_application_validators_sendmessagerequestvalidator",
+      "backend_domain_interfaces_ianthropicservice",
+      "backend_domain_interfaces_iconversationrepository",
+      "backend_domain_interfaces_imessagerepository",
+      "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository",
+      "backend_infrastructure_database_chatbotdbcontext",
+      "backend_infrastructure_database_unitofwork",
+      "backend_infrastructure_externalservices_anthropicservice",
+      "backend_infrastructure_repositories_conversationrepository",
+      "backend_infrastructure_repositories_messagerepository",
+      "backend_infrastructure_repositories_messagerepository_infrastructure_repositories_messagerepository",
+      "backend_tests_unit_usecases_createconversationusecasetests",
+      "backend_tests_unit_usecases_getconversationsusecasetests",
+      "backend_tests_unit_usecases_getmessagesusecasetests",
+      "backend_tests_unit_usecases_sendmessageusecasetests",
+      "backend_webapi_endpoints_conversationendpoints",
+      "backend_webapi_filters_validationfilter",
+      "backend_webapi_program",
+      "csharp_namespace:07c248f7658b582e",
+      "csharp_namespace:1414244457060a87",
+      "csharp_namespace:2488b83f70616623",
+      "csharp_namespace:2d7d071d774e74a5",
+      "csharp_namespace:3707127dfa35c0b7",
+      "csharp_namespace:3dda07eef4c1e8c7",
+      "csharp_namespace:887e17e0abdfb52b",
+      "csharp_namespace:8d9a3890802d764e",
+      "csharp_namespace:97ca8c104b3cab9d",
+      "csharp_namespace:a0abfc5f7b392255",
+      "csharp_namespace:a900b7241df61815",
+      "csharp_namespace:ae66df19a08362e3",
+      "csharp_namespace:c4d9ddff5954bb98"
+    ],
+    "3": [
+      "backend_application_application",
+      "backend_application_application_csproj_framework_net10_0",
+      "backend_application_application_csproj_sdk_microsoft_net_sdk",
+      "backend_chatbot",
+      "backend_domain_domain",
+      "backend_domain_domain_csproj_framework_net10_0",
+      "backend_domain_domain_csproj_sdk_microsoft_net_sdk",
+      "backend_infrastructure_infrastructure",
+      "backend_infrastructure_infrastructure_csproj_framework_net10_0",
+      "backend_infrastructure_infrastructure_csproj_nuget_microsoft_entityframeworkcore_design",
+      "backend_infrastructure_infrastructure_csproj_sdk_microsoft_net_sdk",
+      "backend_tests_tests",
+      "backend_tests_tests_csproj_framework_net10_0",
+      "backend_tests_tests_csproj_sdk_microsoft_net_sdk",
+      "backend_webapi_webapi",
+      "backend_webapi_webapi_csproj_framework_net10_0",
+      "backend_webapi_webapi_csproj_nuget_microsoft_entityframeworkcore_design",
+      "nuget_anthropic",
+      "nuget_coverlet_collector",
+      "nuget_fluentvalidation_dependencyinjectionextensions",
+      "nuget_microsoft_aspnetcore_openapi",
+      "nuget_microsoft_entityframeworkcore",
+      "nuget_microsoft_entityframeworkcore_inmemory",
+      "nuget_microsoft_extensions_configuration_environmentvariables",
+      "nuget_microsoft_extensions_configuration_usersecrets",
+      "nuget_microsoft_net_test_sdk",
+      "nuget_moq",
+      "nuget_npgsql_entityframeworkcore_postgresql",
+      "nuget_serilog_aspnetcore",
+      "nuget_serilog_sinks_console",
+      "nuget_swashbuckle_aspnetcore",
+      "nuget_system_security_cryptography_xml",
+      "nuget_xunit",
+      "nuget_xunit_runner_visualstudio",
+      "sdk_microsoft_net_sdk_web"
+    ],
+    "4": [
+      "backend_application_common_result",
+      "backend_application_common_result_application_common_result",
+      "backend_application_common_result_application_common_result_failure",
+      "backend_application_common_result_application_common_result_success",
+      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase",
+      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase_executeasync",
+      "backend_application_usecases_getconversationsusecase_cs_cancellationtoken",
+      "backend_application_usecases_getconversationsusecase_cs_ireadonlylist",
+      "backend_application_usecases_getconversationsusecase_cs_task",
+      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase_executeasync",
+      "backend_application_usecases_getmessagesusecase_cs_cancellationtoken",
+      "backend_application_usecases_getmessagesusecase_cs_guid",
+      "backend_application_usecases_getmessagesusecase_cs_ireadonlylist",
+      "backend_application_usecases_getmessagesusecase_cs_task",
+      "backend_domain_interfaces_iconversationrepository_cs_cancellationtoken",
+      "backend_domain_interfaces_iconversationrepository_cs_guid",
+      "backend_domain_interfaces_iconversationrepository_cs_ireadonlylist",
+      "backend_domain_interfaces_iconversationrepository_cs_task",
+      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository",
+      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getallbyuseridasync",
+      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidasync",
+      "backend_tests_unit_usecases_getconversationsusecasetests_cs_fact",
+      "backend_tests_unit_usecases_getconversationsusecasetests_cs_task",
+      "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests",
+      "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests_executeasync_withmanyconversations_shouldreturneveryconversationbyorder",
+      "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests_executeasync_withnoconversations_returnsemptysuccessresult",
+      "backend_tests_unit_usecases_getmessagesusecasetests_cs_fact",
+      "backend_tests_unit_usecases_getmessagesusecasetests_cs_task",
+      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests",
+      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_returnsresultfailure_foranonexistentconversation",
+      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_withexistingconversation_returnsmessagefromrepository"
+    ],
+    "5": [
+      "claude_skills_mcp_builder_scripts_connections",
+      "claude_skills_mcp_builder_scripts_connections_create_connection",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnection",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnection_aenter",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnection_aexit",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnection_call_tool",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnection_create_context",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnection_init",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnection_list_tools",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionhttp",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionhttp_create_context",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionhttp_init",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionsse",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionsse_create_context",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionsse_init",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionstdio",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionstdio_create_context",
+      "claude_skills_mcp_builder_scripts_connections_mcpconnectionstdio_init",
+      "claude_skills_mcp_builder_scripts_connections_py_abc",
+      "claude_skills_mcp_builder_scripts_connections_py_any",
+      "claude_skills_mcp_builder_scripts_connections_rationale_1",
+      "claude_skills_mcp_builder_scripts_connections_rationale_101",
+      "claude_skills_mcp_builder_scripts_connections_rationale_120",
+      "claude_skills_mcp_builder_scripts_connections_rationale_14",
+      "claude_skills_mcp_builder_scripts_connections_rationale_22",
+      "claude_skills_mcp_builder_scripts_connections_rationale_25",
+      "claude_skills_mcp_builder_scripts_connections_rationale_49",
+      "claude_skills_mcp_builder_scripts_connections_rationale_56",
+      "claude_skills_mcp_builder_scripts_connections_rationale_68",
+      "claude_skills_mcp_builder_scripts_connections_rationale_74",
+      "claude_skills_mcp_builder_scripts_connections_rationale_89"
+    ],
+    "6": [
+      "cursor_skills_mcp_builder_scripts_connections",
+      "cursor_skills_mcp_builder_scripts_connections_create_connection",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnection",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnection_aenter",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnection_aexit",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnection_call_tool",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnection_create_context",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnection_init",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnection_list_tools",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionhttp",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionhttp_create_context",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionhttp_init",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionsse",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionsse_create_context",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionsse_init",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionstdio",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionstdio_create_context",
+      "cursor_skills_mcp_builder_scripts_connections_mcpconnectionstdio_init",
+      "cursor_skills_mcp_builder_scripts_connections_py_abc",
+      "cursor_skills_mcp_builder_scripts_connections_py_any",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_1",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_101",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_120",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_14",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_22",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_25",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_49",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_56",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_68",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_74",
+      "cursor_skills_mcp_builder_scripts_connections_rationale_89"
+    ],
+    "7": [
+      "backend_domain_entities_conversation",
+      "backend_domain_entities_conversation_cs_datetime",
+      "backend_domain_entities_conversation_cs_guid",
+      "backend_domain_entities_conversation_cs_icollection",
+      "backend_domain_entities_conversation_domain_entities_conversation",
+      "backend_domain_entities_user",
+      "backend_domain_entities_user_cs_datetime",
+      "backend_domain_entities_user_cs_guid",
+      "backend_domain_entities_user_cs_icollection",
+      "backend_domain_entities_user_domain_entities_user",
+      "backend_infrastructure_database_chatbotdbcontext_cs_modelbuilder",
+      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext",
+      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext_onmodelcreating",
+      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext_seeddefaultuser",
+      "backend_infrastructure_database_chatbotdbcontextfactory",
+      "backend_infrastructure_database_chatbotdbcontextfactory_infrastructure_database_chatbotdbcontextfactory",
+      "backend_infrastructure_database_chatbotdbcontextfactory_infrastructure_database_chatbotdbcontextfactory_createdbcontext",
+      "backend_infrastructure_repositories_conversationrepository_cs_cancellationtoken",
+      "backend_infrastructure_repositories_conversationrepository_cs_guid",
+      "backend_infrastructure_repositories_conversationrepository_cs_ireadonlylist",
+      "backend_infrastructure_repositories_conversationrepository_cs_task",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_add",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_getallbyuseridasync",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_getbyidasync",
+      "dbcontext",
+      "dbset",
+      "idesigntimedbcontextfactory"
+    ],
+    "8": [
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_cs_migrationbuilder",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_designer",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_designer_cs_modelbuilder",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_designer_infrastructure_database_migrations_initialcreate",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_designer_infrastructure_database_migrations_initialcreate_buildtargetmodel",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_infrastructure_database_migrations_initialcreate",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_infrastructure_database_migrations_initialcreate_down",
+      "backend_infrastructure_database_migrations_20260708184615_initialcreate_infrastructure_database_migrations_initialcreate_up",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_cs_migrationbuilder",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_designer",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_designer_cs_modelbuilder",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_designer_infrastructure_database_migrations_addvaluegeneratednevertoids",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_designer_infrastructure_database_migrations_addvaluegeneratednevertoids_buildtargetmodel",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_infrastructure_database_migrations_addvaluegeneratednevertoids",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_infrastructure_database_migrations_addvaluegeneratednevertoids_down",
+      "backend_infrastructure_database_migrations_20260710162820_addvaluegeneratednevertoids_infrastructure_database_migrations_addvaluegeneratednevertoids_up",
+      "backend_infrastructure_database_migrations_chatbotdbcontextmodelsnapshot",
+      "backend_infrastructure_database_migrations_chatbotdbcontextmodelsnapshot_cs_modelbuilder",
+      "backend_infrastructure_database_migrations_chatbotdbcontextmodelsnapshot_infrastructure_database_migrations_chatbotdbcontextmodelsnapshot",
+      "backend_infrastructure_database_migrations_chatbotdbcontextmodelsnapshot_infrastructure_database_migrations_chatbotdbcontextmodelsnapshot_buildmodel",
+      "csharp_namespace:2d0e02242d326b96",
+      "migration",
+      "modelsnapshot"
+    ],
+    "9": [
+      "anthropicclient",
+      "backend_domain_entities_message",
+      "backend_domain_entities_message_cs_datetime",
+      "backend_domain_entities_message_cs_guid",
+      "backend_domain_entities_message_domain_entities_message",
+      "backend_domain_interfaces_imessagerepository_cs_cancellationtoken",
+      "backend_domain_interfaces_imessagerepository_cs_guid",
+      "backend_domain_interfaces_imessagerepository_cs_ireadonlylist",
+      "backend_domain_interfaces_imessagerepository_cs_task",
+      "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository_getbyconversationidasync",
+      "backend_infrastructure_externalservices_anthropicservice_cs_cancellationtoken",
+      "backend_infrastructure_externalservices_anthropicservice_cs_ireadonlylist",
+      "backend_infrastructure_externalservices_anthropicservice_cs_string",
+      "backend_infrastructure_externalservices_anthropicservice_cs_task",
+      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice",
+      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_callclaudeasync",
+      "backend_infrastructure_repositories_messagerepository_cs_cancellationtoken",
+      "backend_infrastructure_repositories_messagerepository_cs_guid",
+      "backend_infrastructure_repositories_messagerepository_cs_ireadonlylist",
+      "backend_infrastructure_repositories_messagerepository_cs_task",
+      "backend_infrastructure_repositories_messagerepository_infrastructure_repositories_messagerepository_getbyconversationidasync"
+    ],
+    "10": [
+      "claude_skills_mcp_builder_scripts_evaluation",
+      "claude_skills_mcp_builder_scripts_evaluation_agent_loop",
+      "claude_skills_mcp_builder_scripts_evaluation_evaluate_single_task",
+      "claude_skills_mcp_builder_scripts_evaluation_extract_xml_content",
+      "claude_skills_mcp_builder_scripts_evaluation_main",
+      "claude_skills_mcp_builder_scripts_evaluation_parse_env_vars",
+      "claude_skills_mcp_builder_scripts_evaluation_parse_evaluation_file",
+      "claude_skills_mcp_builder_scripts_evaluation_parse_headers",
+      "claude_skills_mcp_builder_scripts_evaluation_py_anthropic",
+      "claude_skills_mcp_builder_scripts_evaluation_py_any",
+      "claude_skills_mcp_builder_scripts_evaluation_py_path",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_1",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_162",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_225",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_276",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_291",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_57",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_80",
+      "claude_skills_mcp_builder_scripts_evaluation_rationale_93",
+      "claude_skills_mcp_builder_scripts_evaluation_run_evaluation"
+    ],
+    "11": [
+      "cursor_skills_mcp_builder_scripts_evaluation",
+      "cursor_skills_mcp_builder_scripts_evaluation_agent_loop",
+      "cursor_skills_mcp_builder_scripts_evaluation_evaluate_single_task",
+      "cursor_skills_mcp_builder_scripts_evaluation_extract_xml_content",
+      "cursor_skills_mcp_builder_scripts_evaluation_main",
+      "cursor_skills_mcp_builder_scripts_evaluation_parse_env_vars",
+      "cursor_skills_mcp_builder_scripts_evaluation_parse_evaluation_file",
+      "cursor_skills_mcp_builder_scripts_evaluation_parse_headers",
+      "cursor_skills_mcp_builder_scripts_evaluation_py_anthropic",
+      "cursor_skills_mcp_builder_scripts_evaluation_py_any",
+      "cursor_skills_mcp_builder_scripts_evaluation_py_path",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_1",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_162",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_225",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_276",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_291",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_57",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_80",
+      "cursor_skills_mcp_builder_scripts_evaluation_rationale_93",
+      "cursor_skills_mcp_builder_scripts_evaluation_run_evaluation"
+    ],
+    "12": [
+      "claude_settings_permissions_deny",
+      "ref_edit_backend_infrastructure_database_migrations",
+      "ref_edit_docker_compose_yml",
+      "ref_edit_env",
+      "ref_edit_key",
+      "ref_edit_pem",
+      "ref_edit_secrets",
+      "ref_read_env",
+      "ref_read_key",
+      "ref_read_pem",
+      "ref_read_secrets",
+      "ref_write_env",
+      "ref_write_key",
+      "ref_write_pem",
+      "ref_write_secrets"
+    ],
+    "13": [
+      "backend_webapi_properties_launchsettings",
+      "backend_webapi_properties_launchsettings_environmentvariables_aspnetcore_environment",
+      "backend_webapi_properties_launchsettings_http_applicationurl",
+      "backend_webapi_properties_launchsettings_http_commandname",
+      "backend_webapi_properties_launchsettings_http_dotnetrunmessages",
+      "backend_webapi_properties_launchsettings_http_environmentvariables",
+      "backend_webapi_properties_launchsettings_http_launchbrowser",
+      "backend_webapi_properties_launchsettings_profiles",
+      "backend_webapi_properties_launchsettings_profiles_http",
+      "backend_webapi_properties_launchsettings_schema"
+    ],
+    "14": [
+      "claude_skills_pdf_scripts_extract_form_field_info",
+      "claude_skills_pdf_scripts_extract_form_field_info_get_field_info",
+      "claude_skills_pdf_scripts_extract_form_field_info_get_full_annotation_field_id",
+      "claude_skills_pdf_scripts_extract_form_field_info_make_field_dict",
+      "claude_skills_pdf_scripts_extract_form_field_info_py_pdfreader",
+      "claude_skills_pdf_scripts_extract_form_field_info_write_field_info",
+      "claude_skills_pdf_scripts_fill_fillable_fields",
+      "claude_skills_pdf_scripts_fill_fillable_fields_fill_pdf_fields",
+      "claude_skills_pdf_scripts_fill_fillable_fields_monkeypatch_pydpf_method",
+      "claude_skills_pdf_scripts_fill_fillable_fields_validation_error_for_field_value"
+    ],
+    "15": [
+      "cursor_hooks_common",
+      "cursor_hooks_common_check_dependencies",
+      "cursor_hooks_common_ensure_worker_running",
+      "cursor_hooks_common_get_project_name",
+      "cursor_hooks_common_get_worker_port",
+      "cursor_hooks_common_is_empty",
+      "cursor_hooks_common_json_get",
+      "cursor_hooks_common_read_json_input",
+      "cursor_hooks_common_sh__entry",
+      "cursor_hooks_common_url_encode"
+    ],
+    "16": [
+      "cursor_skills_pdf_scripts_extract_form_field_info",
+      "cursor_skills_pdf_scripts_extract_form_field_info_get_field_info",
+      "cursor_skills_pdf_scripts_extract_form_field_info_get_full_annotation_field_id",
+      "cursor_skills_pdf_scripts_extract_form_field_info_make_field_dict",
+      "cursor_skills_pdf_scripts_extract_form_field_info_py_pdfreader",
+      "cursor_skills_pdf_scripts_extract_form_field_info_write_field_info",
+      "cursor_skills_pdf_scripts_fill_fillable_fields",
+      "cursor_skills_pdf_scripts_fill_fillable_fields_fill_pdf_fields",
+      "cursor_skills_pdf_scripts_fill_fillable_fields_monkeypatch_pydpf_method",
+      "cursor_skills_pdf_scripts_fill_fillable_fields_validation_error_for_field_value"
+    ],
+    "17": [
+      "backend_domain_entities_conversation_domain_entities_conversation_addmessage",
+      "backend_tests_unit_domain_conversationtests",
+      "backend_tests_unit_domain_conversationtests_cs_fact",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_toaddmessage_updateupdatedat",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withemptycontent_throwsargumentexception",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withinvalidrole_throwsargumentexception",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withroleandvalidcontent_addsmessagetothelist",
+      "csharp_namespace:e1f862ceab32d7e3"
+    ],
+    "18": [
+      "backend_webapi_middleware_errorhandlingmiddleware",
+      "backend_webapi_middleware_errorhandlingmiddleware_cs_task",
+      "backend_webapi_middleware_errorhandlingmiddleware_webapi_middleware_errorhandlingmiddleware",
+      "backend_webapi_middleware_errorhandlingmiddleware_webapi_middleware_errorhandlingmiddleware_invokeasync",
+      "csharp_namespace:44c5177805f1e710",
+      "httpcontext",
+      "ilogger",
+      "requestdelegate"
+    ],
+    "19": [
+      "backend_webapi_filters_validationfilter_webapi_filters_validationfilter",
+      "backend_webapi_filters_validationfilter_webapi_filters_validationfilter_invokeasync",
+      "endpointfilterdelegate",
+      "endpointfilterinvocationcontext",
+      "iendpointfilter",
+      "ivalidator",
+      "valuetask"
+    ],
+    "20": [
+      "backend_domain_constants_defaultuser",
+      "backend_domain_constants_defaultuser_cs_guid",
+      "backend_domain_constants_defaultuser_cs_string",
+      "backend_domain_constants_defaultuser_domain_constants_defaultuser"
+    ],
+    "21": [
+      "claude_skills_pdf_scripts_extract_form_structure",
+      "claude_skills_pdf_scripts_extract_form_structure_extract_form_structure",
+      "claude_skills_pdf_scripts_extract_form_structure_main",
+      "claude_skills_pdf_scripts_extract_form_structure_rationale_1"
+    ],
+    "22": [
+      "claude_skills_pdf_scripts_fill_pdf_form_with_annotations",
+      "claude_skills_pdf_scripts_fill_pdf_form_with_annotations_fill_pdf_form",
+      "claude_skills_pdf_scripts_fill_pdf_form_with_annotations_transform_from_image_coords",
+      "claude_skills_pdf_scripts_fill_pdf_form_with_annotations_transform_from_pdf_coords"
+    ],
+    "23": [
+      "claude_skills_webapp_testing_scripts_with_server",
+      "claude_skills_webapp_testing_scripts_with_server_is_server_ready",
+      "claude_skills_webapp_testing_scripts_with_server_main",
+      "claude_skills_webapp_testing_scripts_with_server_rationale_24"
+    ],
+    "24": [
+      "cursor_skills_pdf_scripts_extract_form_structure",
+      "cursor_skills_pdf_scripts_extract_form_structure_extract_form_structure",
+      "cursor_skills_pdf_scripts_extract_form_structure_main",
+      "cursor_skills_pdf_scripts_extract_form_structure_rationale_1"
+    ],
+    "25": [
+      "cursor_skills_pdf_scripts_fill_pdf_form_with_annotations",
+      "cursor_skills_pdf_scripts_fill_pdf_form_with_annotations_fill_pdf_form",
+      "cursor_skills_pdf_scripts_fill_pdf_form_with_annotations_transform_from_image_coords",
+      "cursor_skills_pdf_scripts_fill_pdf_form_with_annotations_transform_from_pdf_coords"
+    ],
+    "26": [
+      "cursor_skills_webapp_testing_scripts_with_server",
+      "cursor_skills_webapp_testing_scripts_with_server_is_server_ready",
+      "cursor_skills_webapp_testing_scripts_with_server_main",
+      "cursor_skills_webapp_testing_scripts_with_server_rationale_24"
+    ],
+    "27": [
+      "claude_hooks_block_dangerous_commands",
+      "claude_hooks_block_dangerous_commands_deny",
+      "claude_hooks_block_dangerous_commands_sh__entry"
+    ],
+    "28": [
+      "claude_hooks_context_recovery_adjusted",
+      "claude_hooks_context_recovery_adjusted_find_project_root",
+      "claude_hooks_context_recovery_adjusted_sh__entry"
+    ],
+    "29": [
+      "claude_hooks_protect_files_adjusted",
+      "claude_hooks_protect_files_adjusted_emit",
+      "claude_hooks_protect_files_adjusted_sh__entry"
+    ],
+    "30": [
+      "claude_hooks_session_start",
+      "claude_hooks_session_start_find_project_root",
+      "claude_hooks_session_start_sh__entry"
+    ],
+    "31": [
+      "claude_skills_brainstorming_scripts_helper",
+      "claude_skills_brainstorming_scripts_helper_connect",
+      "claude_skills_brainstorming_scripts_helper_sendevent"
+    ],
+    "32": [
+      "claude_skills_pdf_scripts_check_bounding_boxes",
+      "claude_skills_pdf_scripts_check_bounding_boxes_get_bounding_box_messages",
+      "claude_skills_pdf_scripts_check_bounding_boxes_rectandfield"
+    ],
+    "33": [
+      "cursor_skills_brainstorming_scripts_helper",
+      "cursor_skills_brainstorming_scripts_helper_connect",
+      "cursor_skills_brainstorming_scripts_helper_sendevent"
+    ],
+    "34": [
+      "cursor_skills_pdf_scripts_check_bounding_boxes",
+      "cursor_skills_pdf_scripts_check_bounding_boxes_get_bounding_box_messages",
+      "cursor_skills_pdf_scripts_check_bounding_boxes_rectandfield"
+    ],
+    "35": [
+      "claude_hooks_format_on_save",
+      "claude_hooks_format_on_save_sh__entry"
+    ],
+    "36": [
+      "claude_hooks_scan_secrets_adjusted",
+      "claude_hooks_scan_secrets_adjusted_sh__entry"
+    ],
+    "37": [
+      "claude_hooks_warn_large_files_adjusted",
+      "claude_hooks_warn_large_files_adjusted_sh__entry"
+    ],
+    "38": [
+      "claude_skills_brainstorming_scripts_start_server",
+      "claude_skills_brainstorming_scripts_start_server_sh__entry"
+    ],
+    "39": [
+      "claude_skills_brainstorming_scripts_stop_server",
+      "claude_skills_brainstorming_scripts_stop_server_sh__entry"
+    ],
+    "40": [
+      "claude_skills_pdf_scripts_convert_pdf_to_images",
+      "claude_skills_pdf_scripts_convert_pdf_to_images_convert"
+    ],
+    "41": [
+      "claude_skills_pdf_scripts_create_validation_image",
+      "claude_skills_pdf_scripts_create_validation_image_create_validation_image"
+    ],
+    "42": [
+      "claude_skills_webapp_testing_examples_console_logging",
+      "claude_skills_webapp_testing_examples_console_logging_handle_console_message"
+    ],
+    "43": [
+      "cursor_hooks_context_inject",
+      "cursor_hooks_context_inject_sh__entry"
+    ],
+    "44": [
+      "cursor_hooks_save_file_edit",
+      "cursor_hooks_save_file_edit_sh__entry"
+    ],
+    "45": [
+      "cursor_hooks_save_observation",
+      "cursor_hooks_save_observation_sh__entry"
+    ],
+    "46": [
+      "cursor_hooks_session_init",
+      "cursor_hooks_session_init_sh__entry"
+    ],
+    "47": [
+      "cursor_hooks_session_summary",
+      "cursor_hooks_session_summary_sh__entry"
+    ],
+    "48": [
+      "cursor_skills_brainstorming_scripts_start_server",
+      "cursor_skills_brainstorming_scripts_start_server_sh__entry"
+    ],
+    "49": [
+      "cursor_skills_brainstorming_scripts_stop_server",
+      "cursor_skills_brainstorming_scripts_stop_server_sh__entry"
+    ],
+    "50": [
+      "cursor_skills_pdf_scripts_convert_pdf_to_images",
+      "cursor_skills_pdf_scripts_convert_pdf_to_images_convert"
+    ],
+    "51": [
+      "cursor_skills_pdf_scripts_create_validation_image",
+      "cursor_skills_pdf_scripts_create_validation_image_create_validation_image"
+    ],
+    "52": [
+      "cursor_skills_webapp_testing_examples_console_logging",
+      "cursor_skills_webapp_testing_examples_console_logging_handle_console_message"
+    ],
+    "53": [
+      "claude_skills_pdf_scripts_check_fillable_fields"
+    ],
+    "54": [
+      "claude_skills_webapp_testing_examples_element_discovery"
+    ],
+    "55": [
+      "claude_skills_webapp_testing_examples_static_html_automation"
+    ],
+    "56": [
+      "cursor_skills_pdf_scripts_check_fillable_fields"
+    ],
+    "57": [
+      "cursor_skills_webapp_testing_examples_element_discovery"
+    ],
+    "58": [
+      "cursor_skills_webapp_testing_examples_static_html_automation"
+    ]
+  },
+  "cohesion": {
+    "0": 0.05314009661835749,
+    "1": 0.05263157894736842,
+    "2": 0.13063063063063063,
+    "3": 0.06554621848739496,
+    "4": 0.08817204301075268,
+    "5": 0.09247311827956989,
+    "6": 0.09247311827956989,
+    "7": 0.09788359788359788,
+    "8": 0.09,
+    "9": 0.09523809523809523,
+    "10": 0.1736842105263158,
+    "11": 0.1736842105263158,
+    "12": 0.13333333333333333,
+    "13": 0.2,
+    "14": 0.3111111111111111,
+    "15": 0.2,
+    "16": 0.3111111111111111,
+    "17": 0.3888888888888889,
+    "18": 0.25,
+    "19": 0.2857142857142857,
+    "20": 0.5,
+    "21": 0.6666666666666666,
+    "22": 0.8333333333333334,
+    "23": 0.6666666666666666,
+    "24": 0.6666666666666666,
+    "25": 0.8333333333333334,
+    "26": 0.6666666666666666,
+    "27": 1.0,
+    "28": 0.6666666666666666,
+    "29": 1.0,
+    "30": 0.6666666666666666,
+    "31": 0.6666666666666666,
+    "32": 1.0,
+    "33": 0.6666666666666666,
+    "34": 1.0,
+    "35": 1.0,
+    "36": 1.0,
+    "37": 1.0,
+    "38": 1.0,
+    "39": 1.0,
+    "40": 1.0,
+    "41": 1.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0,
+    "45": 1.0,
+    "46": 1.0,
+    "47": 1.0,
+    "48": 1.0,
+    "49": 1.0,
+    "50": 1.0,
+    "51": 1.0,
+    "52": 1.0,
+    "53": 1.0,
+    "54": 1.0,
+    "55": 1.0,
+    "56": 1.0,
+    "57": 1.0,
+    "58": 1.0
+  },
+  "gods": [
+    {
+      "id": "claude_settings_permissions_allow",
+      "label": "allow",
+      "degree": 30
+    },
+    {
+      "id": "csharp_namespace:97ca8c104b3cab9d",
+      "label": "Domain.Entities",
+      "degree": 19
+    },
+    {
+      "id": "csharp_namespace:a900b7241df61815",
+      "label": "Domain.Interfaces",
+      "degree": 17
+    },
+    {
+      "id": "claude_settings_permissions_deny",
+      "label": "deny",
+      "degree": 15
+    },
+    {
+      "id": "backend_domain_entities_conversation_domain_entities_conversation",
+      "label": "Conversation",
+      "degree": 14
+    },
+    {
+      "id": "claude_skills_mcp_builder_scripts_connections_mcpconnection",
+      "label": "MCPConnection",
+      "degree": 13
+    },
+    {
+      "id": "cursor_skills_mcp_builder_scripts_connections_mcpconnection",
+      "label": "MCPConnection",
+      "degree": 13
+    },
+    {
+      "id": "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext",
+      "label": "ChatbotDbContext",
+      "degree": 13
+    },
+    {
+      "id": "csharp_namespace:2488b83f70616623",
+      "label": "Application.DTOs",
+      "degree": 12
+    },
+    {
+      "id": "backend_infrastructure_infrastructure",
+      "label": "Infrastructure",
+      "degree": 12
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "create_connection()",
+      "source_files": [
+        ".claude/skills/mcp-builder/scripts/evaluation.py",
+        ".claude/skills/mcp-builder/scripts/connections.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "main()",
+      "target": "create_connection()",
+      "source_files": [
+        ".cursor/skills/mcp-builder/scripts/evaluation.py",
+        ".cursor/skills/mcp-builder/scripts/connections.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "fill_pdf_fields()",
+      "target": "get_field_info()",
+      "source_files": [
+        ".claude/skills/pdf/scripts/fill_fillable_fields.py",
+        ".claude/skills/pdf/scripts/extract_form_field_info.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "fill_pdf_fields()",
+      "target": "get_field_info()",
+      "source_files": [
+        ".cursor/skills/pdf/scripts/fill_fillable_fields.py",
+        ".cursor/skills/pdf/scripts/extract_form_field_info.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "CreateConversationUseCase",
+      "target": "IConversationRepository",
+      "source_files": [
+        "backend/Application/UseCases/CreateConversationUseCase.cs",
+        "backend/Domain/Interfaces/IConversationRepository.cs"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `Infrastructure.Database` connect `Domain.Entities` to `Infrastructure.Database.Migrations`, `Conversation`?",
+      "why": "High betweenness centrality (0.036) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Message` connect `Message` to `.ExecuteAsync`, `.AddMessage`, `Domain.Entities`, `Conversation`?",
+      "why": "High betweenness centrality (0.025) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Conversation` connect `Conversation` to `.ExecuteAsync`, `.AddMessage`, `.ExecuteAsync`, `Message`?",
+      "why": "High betweenness centrality (0.024) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `context-recovery-ADJUSTED.sh script`, `format-on-save.sh script`, `scan-secrets-ADJUSTED.sh script` to the rest of the system?",
+      "why": "141 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `.ExecuteAsync` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.05314009661835749 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `allow` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Domain.Entities` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13063063063063063 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

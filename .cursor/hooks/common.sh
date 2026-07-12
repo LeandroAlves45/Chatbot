@@ -6,12 +6,22 @@
 check_dependencies() {
   local missing=0
   for cmd in jq curl; do
-    if ! command -v "$cmd" &>/dev/null; then
-      echo "Warning: $cmd not found - claude-mem hooks will not function" >&2
-      missing=1
+    if command -v "$cmd" &>/dev/null || command -v "${cmd}.exe" &>/dev/null; then
+      continue
     fi
+    echo "Warning: $cmd not found - claude-mem hooks will not function" >&2
+    missing=1
   done
   return $missing
+}
+
+# Prefer Windows curl.exe when Git Bash shims are unavailable.
+run_curl() {
+  if command -v curl &>/dev/null; then
+    curl "$@"
+  else
+    curl.exe "$@"
+  fi
 }
 
 # Read JSON from stdin safely
@@ -29,9 +39,20 @@ read_json_input() {
   echo "$input"
 }
 
+# Resolve home directory (Git Bash sets HOME; Windows hooks may only have USERPROFILE).
+get_user_home() {
+  if [ -n "$HOME" ]; then
+    echo "${HOME//\\//}"
+  elif [ -n "$USERPROFILE" ]; then
+    echo "${USERPROFILE//\\//}"
+  else
+    echo "/tmp"
+  fi
+}
+
 # Get worker port from settings
 get_worker_port() {
-  local settings_file="$HOME/.claude-mem/settings.json"
+  local settings_file="$(get_user_home)/.claude-mem/settings.json"
   local port=37777
   if [ -f "$settings_file" ]; then
     local configured_port
@@ -50,7 +71,7 @@ ensure_worker_running() {
   local interval=0.2
   local i=0
   while [ $i -lt $retries ]; do
-    if curl -s --max-time 1 "http://127.0.0.1:${port}/api/readiness" &>/dev/null; then
+    if run_curl -s --max-time 1 "http://127.0.0.1:${port}/api/readiness" &>/dev/null; then
       return 0
     fi
     sleep $interval
@@ -84,6 +105,60 @@ get_project_name() {
   workspace_root="${workspace_root%/}"
   # Return basename
   basename "$workspace_root" 2>/dev/null || echo "unknown"
+}
+
+# External directory for auto-generated hook files (outside the project repo).
+get_external_context_dir() {
+  local workspace_root="${1:-$PWD}"
+  local norm="${workspace_root//\\//}"
+  norm="${norm#*:}"
+  norm="${norm#/}"
+  norm="${norm//\//-}"
+  norm="${norm// /-}"
+  norm="${norm//_/-}"
+  echo "$(get_user_home)/.cursor/claude-mem/${norm}"
+}
+
+# Resolve Cursor CLI (PATH or default Windows install location).
+get_cursor_cli() {
+  if command -v cursor &>/dev/null; then
+    echo "cursor"
+    return 0
+  fi
+  local win_path="${LOCALAPPDATA}/Programs/cursor/resources/app/bin/cursor.cmd"
+  if [ -f "$win_path" ]; then
+    echo "$win_path"
+    return 0
+  fi
+  return 1
+}
+
+# Open context in a separate Cursor window once per conversation (avoids tab jumps in project).
+open_context_in_cursor_window() {
+  local context_file="$1"
+  local conversation_id="$2"
+  [ -z "$conversation_id" ] || [ ! -f "$context_file" ] && return 0
+
+  local cursor_cli
+  cursor_cli=$(get_cursor_cli) || return 0
+
+  local marker_dir="${context_file%/*}"
+  local marker_file="${marker_dir}/.cursor-window-session"
+  if [ -f "$marker_file" ]; then
+    local last_id
+    last_id=$(cat "$marker_file" 2>/dev/null)
+    [ "$last_id" = "$conversation_id" ] && return 0
+  fi
+
+  "$cursor_cli" --new-window "$context_file" &>/dev/null &
+  echo "$conversation_id" > "$marker_file" 2>/dev/null
+}
+
+# Remove legacy in-repo rules file from older hook versions.
+remove_legacy_context_rule() {
+  local workspace_root_norm="$1"
+  local legacy_file="${workspace_root_norm}/.cursor/rules/claude-mem-context.mdc"
+  [ -f "$legacy_file" ] && rm -f "$legacy_file" 2>/dev/null
 }
 
 # Safely extract a JSON field

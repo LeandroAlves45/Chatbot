@@ -1,0 +1,78 @@
+/**
+ * Caixa de envio: textarea auto-resize + botão de enviar
+ * Usado no chat e EmptyState
+ */
+import { useState, useRef } from 'react';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { ArrowUpIcon } from 'lucide-react';
+
+export interface ChatInputProps {
+  // onSend por prop (e não chamar o store diretamente): no chat envia mensagem,
+  // no EmptyState cria conversa + envia — o comportamento difere, o visual não.
+  onSend: (content: string) => Promise<void>;
+  isDisabled: boolean;
+}
+
+export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
+  const [content, setContent] = useState('');
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  function handleInput(e: React.ChangeEvent<HTMLTextAreaElement>) {
+    setContent(e.target.value);
+    // Auto-resize: encolher e crescer contéudo até 160px (design)
+    textareaRef.current!.style.height = 'auto';
+    textareaRef.current!.style.height = Math.min(textareaRef.current!.scrollHeight, 160) + 'px';
+  }
+
+  async function handleSend() {
+    const trimmedContent = content.trim();
+    if (!trimmedContent && isDisabled) return;
+    setContent('');
+    try {
+      await onSend(trimmedContent);
+    } catch {
+      setContent(trimmedContent);
+    }
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>): void {
+    // Enter envia / Shift+Enter novo parágrafo: convenção natural de chat
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  }
+
+  return (
+    <div className="shrink-0 px-7 pb-5 pt-3">
+      <div className="mx-auto max-w-[760px]">
+        <div className="flex items-end gap-2.5 rounded-[14px] border border-white/10 bg-surface
+          py-2.5 pl-4 pr-2.5 transition-colors focus-within:border-brand/40 hover:border-brand/40">
+          <Textarea
+            rows={1}
+            placeholder="Como posso ajudar-te hoje?"
+            className="max-h-40 min-h-[22px] flex-1 resize-none bg-transparent py-2
+            text-[14.5px] leading-normal outline-none placeholder:text-text-muted"
+            value={content}
+            onChange={(e) => handleInput(e)}
+            onKeyDown={handleKeyDown}
+            disabled={isDisabled}
+          />
+          <Button
+            type="button"
+            disabled={isDisabled || !content.trim()}
+            className="h-9 w-9 shrink-0 rounded-[10px] bg-brand hover:bg-brand-hover"
+            onClick={handleSend}
+            aria-label="Enviar mensagem"
+          >
+            <ArrowUpIcon />
+          </Button>
+        </div>
+        <p className="mt-2 text-center text-[11px] text-text-muted">
+          Claude é uma IA e pode cometer erros. Por favor, verifique as respostas.
+        </p>
+      </div>
+    </div>
+  );
+}
