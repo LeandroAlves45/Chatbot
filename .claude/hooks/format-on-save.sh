@@ -17,8 +17,11 @@ case "$FILE_PATH" in
     command -v dotnet >/dev/null 2>&1 && dotnet format --include "$FILE_PATH" >/dev/null 2>&1
     ;;
   *.ts|*.tsx|*.js|*.jsx|*.json|*.css)
-    if [ -f "$CLAUDE_PROJECT_DIR/Chatbot.Frontend/node_modules/.bin/prettier" ]; then
+    # Try multiple paths for prettier: CLAUDE_PROJECT_DIR, local path, then npx
+    if [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -f "$CLAUDE_PROJECT_DIR/Chatbot.Frontend/node_modules/.bin/prettier" ]; then
       "$CLAUDE_PROJECT_DIR/Chatbot.Frontend/node_modules/.bin/prettier" --write "$FILE_PATH" >/dev/null 2>&1
+    elif [ -d "./Chatbot.Frontend/node_modules/.bin" ] && [ -f "./Chatbot.Frontend/node_modules/.bin/prettier" ]; then
+      "./Chatbot.Frontend/node_modules/.bin/prettier" --write "$FILE_PATH" >/dev/null 2>&1
     elif command -v npx >/dev/null 2>&1; then
       npx --no-install prettier --write "$FILE_PATH" >/dev/null 2>&1
     fi

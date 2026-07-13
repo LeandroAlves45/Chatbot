@@ -15,22 +15,38 @@ find_project_root() {
 }
 
 ROOT=$(find_project_root)
-BRANCH=$(git -C "$ROOT" branch --show-current 2>/dev/null)
-LAST_COMMIT=$(git -C "$ROOT" log --oneline -1 2>/dev/null)
 
 echo "=== Chatbot Project ==="
 echo "Stack: .NET 10 / ASP.NET Core / EF Core / PostgreSQL + React 19 / TypeScript / Vite"
-[ -n "$BRANCH" ] && echo "Branch atual: $BRANCH"
-[ -n "$LAST_COMMIT" ] && echo "Ultimo commit: $LAST_COMMIT"
-if [ -f "$ROOT/.claude/MEMORY.md" ]; then
+
+# Git commands only if in a git repository
+if [ -d "$ROOT/.git" ]; then
+  BRANCH=$(git -C "$ROOT" rev-parse --abbrev-ref HEAD 2>/dev/null)
+  if [ -n "$BRANCH" ] && [ "$BRANCH" != "HEAD" ]; then
+    echo "Branch atual: $BRANCH"
+  fi
+
+  LAST_COMMIT=$(git -C "$ROOT" log --oneline -1 2>/dev/null)
+  if [ -n "$LAST_COMMIT" ]; then
+    echo "Ultimo commit: $LAST_COMMIT"
+  fi
+fi
+
+# Memory - verifica antes de tentar ler
+MEMORY_FILE="$ROOT/.claude/MEMORY.md"
+if [ -f "$MEMORY_FILE" ]; then
   echo ""
   echo "--- MEMORY.md ---"
-  cat "$ROOT/.claude/MEMORY.md"
+  cat "$MEMORY_FILE"
 fi
-if [ -f "$ROOT/tasks/todo.md" ]; then
+
+# Todo - verifica antes de tentar ler
+TODO_FILE="$ROOT/tasks/todo.md"
+if [ -f "$TODO_FILE" ]; then
   echo ""
   echo "--- tasks/todo.md ---"
-  cat "$ROOT/tasks/todo.md"
+  cat "$TODO_FILE"
 fi
+
 echo "========================================"
 exit 0
