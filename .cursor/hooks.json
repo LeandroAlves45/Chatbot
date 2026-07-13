@@ -1,6 +1,17 @@
 {
   "version": 1,
   "hooks": {
+    "preToolUse": [
+      {
+        "command": ".cursor/hooks/cursor-protect-files.ps1",
+        "matcher": "Write|StrReplace|Edit"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/cursor-block-dangerous.ps1"
+      }
+    ],
     "beforeSubmitPrompt": [
       {
         "command": ".cursor/hooks/run-hook.cmd session-init.sh"

@@ -5,14 +5,14 @@
     "semantic_hash": "11d486a88bf6d7d805c9d829e4bda2a9"
   },
   ".claude/hooks/context-recovery-ADJUSTED.sh": {
-    "mtime": 1783507732.1666846,
-    "ast_hash": "d081a411ac34c67cb99ad6098e879d35",
-    "semantic_hash": "d081a411ac34c67cb99ad6098e879d35"
+    "mtime": 1783936723.8243697,
+    "ast_hash": "16b4e04266ce3c702f26667ddb14bedf",
+    "semantic_hash": ""
   },
   ".claude/hooks/format-on-save.sh": {
-    "mtime": 1783448049.1918736,
-    "ast_hash": "5aa5e30b4d5a5defec2abebe97f62c3b",
-    "semantic_hash": "5aa5e30b4d5a5defec2abebe97f62c3b"
+    "mtime": 1783936762.1693628,
+    "ast_hash": "a05a4a1a0a3f6219415eb659062a79d2",
+    "semantic_hash": ""
   },
   ".claude/hooks/protect-files-ADJUSTED.sh": {
     "mtime": 1783507732.181731,
@@ -25,9 +25,9 @@
     "semantic_hash": "0d6346d7aae02ddbfd4b693e375b2bd6"
   },
   ".claude/hooks/session-start.sh": {
-    "mtime": 1783448135.9718993,
-    "ast_hash": "f1c8c77974cbbbd1c98c059016be9729",
-    "semantic_hash": "f1c8c77974cbbbd1c98c059016be9729"
+    "mtime": 1783936741.2537935,
+    "ast_hash": "e9ce0b087a3f16c31f8049bf7a89c1f7",
+    "semantic_hash": ""
   },
   ".claude/hooks/warn-large-files-ADJUSTED.sh": {
     "mtime": 1783448136.153181,
@@ -35,9 +35,9 @@
     "semantic_hash": "9063c16bf22f759eae1afd0b876f4116"
   },
   ".claude/settings.json": {
-    "mtime": 1783507732.1792147,
-    "ast_hash": "f2029013176a0b36ddcf99d889525f57",
-    "semantic_hash": "f2029013176a0b36ddcf99d889525f57"
+    "mtime": 1783961120.2881248,
+    "ast_hash": "167379ec88514c8c8a8d6ba52a3f2cd1",
+    "semantic_hash": ""
   },
   ".claude/skills/brainstorming/scripts/helper.js": {
     "mtime": 1777202373.0247712,
@@ -145,39 +145,39 @@
     "semantic_hash": "01c7c8d2b96019e3f88f18bb945d2abe"
   },
   ".cursor/hooks.json": {
-    "mtime": 1781112676.402175,
-    "ast_hash": "30a3c2b3a216475390afa49b4b96a29e",
-    "semantic_hash": "30a3c2b3a216475390afa49b4b96a29e"
+    "mtime": 1783960152.8084219,
+    "ast_hash": "eeee1aeb31cd8fd67600d9051828f99d",
+    "semantic_hash": ""
   },
   ".cursor/hooks/common.sh": {
-    "mtime": 1781112615.2903798,
-    "ast_hash": "9d4036787893ff53698ef311aa357421",
-    "semantic_hash": "9d4036787893ff53698ef311aa357421"
+    "mtime": 1783865905.0268486,
+    "ast_hash": "24677ff9f8b72dac4b27a85e946be90b",
+    "semantic_hash": ""
   },
   ".cursor/hooks/context-inject.sh": {
-    "mtime": 1783450684.4530964,
-    "ast_hash": "dcf16c9c6ccb2e960f9ebb34c93abb07",
-    "semantic_hash": "dcf16c9c6ccb2e960f9ebb34c93abb07"
+    "mtime": 1783866071.4446106,
+    "ast_hash": "b9238454c9535b120f401fbdae1165bb",
+    "semantic_hash": ""
   },
   ".cursor/hooks/save-file-edit.sh": {
-    "mtime": 1783454413.2821224,
-    "ast_hash": "cf059d4a673a60196b0a27a5038cacd3",
-    "semantic_hash": "cf059d4a673a60196b0a27a5038cacd3"
+    "mtime": 1783866045.5229104,
+    "ast_hash": "c74f96968eed9fcadb1148904c591f9b",
+    "semantic_hash": ""
   },
   ".cursor/hooks/save-observation.sh": {
-    "mtime": 1783092946.0005023,
-    "ast_hash": "75cb72f0414ec4451bb9df0dc87887f5",
-    "semantic_hash": "75cb72f0414ec4451bb9df0dc87887f5"
+    "mtime": 1783866059.380959,
+    "ast_hash": "c48a8c2e2d9ac67b5e5a4ef7505e00ed",
+    "semantic_hash": ""
   },
   ".cursor/hooks/session-init.sh": {
-    "mtime": 1781112625.5843265,
-    "ast_hash": "9b79d3c63260fe6f52d6d74f6b0509e4",
-    "semantic_hash": "9b79d3c63260fe6f52d6d74f6b0509e4"
+    "mtime": 1783867645.4852583,
+    "ast_hash": "4e90a3cccdf4ec63ed4c29d314a48109",
+    "semantic_hash": ""
   },
   ".cursor/hooks/session-summary.sh": {
-    "mtime": 1783091616.5715382,
-    "ast_hash": "a6897da41f17bd374cc32c775f4d6a94",
-    "semantic_hash": "a6897da41f17bd374cc32c775f4d6a94"
+    "mtime": 1783866067.1450522,
+    "ast_hash": "2bcb0748da68ff430ff0997160e8d6d2",
+    "semantic_hash": ""
   },
   ".cursor/skills/brainstorming/scripts/helper.js": {
     "mtime": 1782481416.082378,
@@ -508,5 +508,1460 @@
     "mtime": 1783697623.7137353,
     "ast_hash": "ef91c69408a9f7485fc5bda267830c99",
     "semantic_hash": "ef91c69408a9f7485fc5bda267830c99"
+  },
+  ".claude/hooks/run-hook.ps1": {
+    "mtime": 1783960992.03517,
+    "ast_hash": "b1ff790a9b49d3ff77c683e606a12a92",
+    "semantic_hash": ""
+  },
+  ".claude/skills/graphify-pseudocode/scripts/pseudocode_generator.py": {
+    "mtime": 1783778561.2232628,
+    "ast_hash": "2c19c15e14a8bcc8c2735cd6d969c2fd",
+    "semantic_hash": ""
+  },
+  ".cursor/hooks/cursor-block-dangerous.ps1": {
+    "mtime": 1783960074.7418668,
+    "ast_hash": "3dc3af11636dbf4963b84863fa9b66c8",
+    "semantic_hash": ""
+  },
+  ".cursor/hooks/cursor-protect-files.ps1": {
+    "mtime": 1783960066.6078668,
+    "ast_hash": "420527a75a2f67310e16ca58ab26e917",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/graphify-pseudocode/scripts/pseudocode_generator.py": {
+    "mtime": 1783778561.2232628,
+    "ast_hash": "2c19c15e14a8bcc8c2735cd6d969c2fd",
+    "semantic_hash": ""
+  },
+  "frontend/components.json": {
+    "mtime": 1783784279.879207,
+    "ast_hash": "d2922b530154b9895e967519bcd21142",
+    "semantic_hash": ""
+  },
+  "frontend/eslint.config.js": {
+    "mtime": 1783878925.351429,
+    "ast_hash": "158ecba57c9091ad255dfce0f80d650b",
+    "semantic_hash": ""
+  },
+  "frontend/package.json": {
+    "mtime": 1783862286.3208852,
+    "ast_hash": "c5ad563e42d1f697cbc0f23199991d4a",
+    "semantic_hash": ""
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1783942019.498924,
+    "ast_hash": "6f514decaf88362bd4e0f6e6c7d6de51",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/ChatHeader.tsx": {
+    "mtime": 1783873992.0892584,
+    "ast_hash": "393aa05660adee5021a82d0c1076fa25",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/ChatInput.tsx": {
+    "mtime": 1783961166.9821322,
+    "ast_hash": "018e9b9008c949ed6808661ff52ab3b1",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/EmptyState.tsx": {
+    "mtime": 1783880668.31969,
+    "ast_hash": "4c9d9812525c32de8cb5cf45154b4cfe",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/ErrorBanner.tsx": {
+    "mtime": 1783877438.6341074,
+    "ast_hash": "f0c28505a6a6849bca6c97fb331efa05",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/MessageBubble.tsx": {
+    "mtime": 1783880310.0875473,
+    "ast_hash": "e9e2467d7d90ccfe035a3d3c32a321cf",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/MessageList.tsx": {
+    "mtime": 1783874584.3224652,
+    "ast_hash": "f4c6cf24774860ff05fb94853e2b971f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/TypingIndicator.tsx": {
+    "mtime": 1783875236.1815186,
+    "ast_hash": "c25f0e1e3ff2f1169461b8b2aad1948c",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/conversation/ConversationListItem.tsx": {
+    "mtime": 1783880723.7029204,
+    "ast_hash": "a398eec76478687d6e69d1294ac28aa6",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/layout/Sidebar.tsx": {
+    "mtime": 1783880624.8890777,
+    "ast_hash": "110a5d8c932463d94a78b328c976302f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/avatar.tsx": {
+    "mtime": 1783784520.7065384,
+    "ast_hash": "8b41492907a73176027427a3f0fd2302",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/button.tsx": {
+    "mtime": 1783784466.890375,
+    "ast_hash": "e04ce5251d6b0dd04020988126c905e9",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/scroll-area.tsx": {
+    "mtime": 1783861417.0473156,
+    "ast_hash": "e8847eaea17da77ac022483421b342b9",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/skeleton.tsx": {
+    "mtime": 1783873612.8201344,
+    "ast_hash": "0e6e825c43d858d98c9903f4da975382",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/textarea.tsx": {
+    "mtime": 1783957017.2855518,
+    "ast_hash": "5f804efaf838553a6efff53cfa2d1684",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/format-date.ts": {
+    "mtime": 1783879902.8769696,
+    "ast_hash": "d9bdfe7e5366bd367635df03fa7cfaf6",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/format-message-content.ts": {
+    "mtime": 1783880023.230851,
+    "ast_hash": "da87c3c06c39f61d3d51864f43ad3c79",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/utils.ts": {
+    "mtime": 1783784468.0401456,
+    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
+    "semantic_hash": ""
+  },
+  "frontend/src/main.tsx": {
+    "mtime": 1783781909.4253106,
+    "ast_hash": "787e5a07efeb2bf6209d5937195f2f68",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/api.ts": {
+    "mtime": 1783861278.004161,
+    "ast_hash": "01de9b3eacf0d73b10eb24d166025a09",
+    "semantic_hash": ""
+  },
+  "frontend/src/stores/chat-store.ts": {
+    "mtime": 1783880623.83793,
+    "ast_hash": "7cf3f6a9b6ec3450285242e333787475",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/components/ChatInput.test.tsx": {
+    "mtime": 1783962174.0282803,
+    "ast_hash": "ad2eb67f3ab6d796ea0488958db76f39",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/components/MessageBubble.test.tsx": {
+    "mtime": 1783961958.5490532,
+    "ast_hash": "dcb5cc79105f4f7bd0ffee941742fe6b",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/lib/format-date.test.ts": {
+    "mtime": 1783881807.1634946,
+    "ast_hash": "9419fdd25a95ba88e6f63190dfe99229",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/setup.ts": {
+    "mtime": 1783785005.0699527,
+    "ast_hash": "70b5b57f0e128374dc6837bb37f369a7",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/stores/chat-stores.test.ts": {
+    "mtime": 1783957518.2728617,
+    "ast_hash": "67661e9f5fd80f7a84b1a5b8e5f76fe9",
+    "semantic_hash": ""
+  },
+  "frontend/src/types/api.ts": {
+    "mtime": 1783861297.1468408,
+    "ast_hash": "26da73772fbf673215c5b7a41a9d0bdb",
+    "semantic_hash": ""
+  },
+  "frontend/src/vite-env.d.ts": {
+    "mtime": 1783784780.371372,
+    "ast_hash": "90b58525df0fb9e00dbb0ede6c4e6a7e",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.app.json": {
+    "mtime": 1783785197.4457748,
+    "ast_hash": "b5229d7adb95bf59cae50a2ca1db3a52",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1783785125.4578412,
+    "ast_hash": "d9eb0eba385d6ee4dfd15aa73cb9441e",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.node.json": {
+    "mtime": 1783783661.375928,
+    "ast_hash": "47cad3cead7fa17cdf7753ff99cf5eda",
+    "semantic_hash": ""
+  },
+  "frontend/vite.config.ts": {
+    "mtime": 1783861758.27693,
+    "ast_hash": "416d77c57a7fee3f4d61aad8c4495c9c",
+    "semantic_hash": ""
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1783861026.2816193,
+    "ast_hash": "5270ad16adb0fd88f846403e249f8a08",
+    "semantic_hash": ""
+  },
+  ".claude/agents/code_quality.md": {
+    "mtime": 1779536976.2481663,
+    "ast_hash": "fb34d114fed57bce6c08cd87333ef1e2",
+    "semantic_hash": ""
+  },
+  ".claude/agents/database_migrations.md": {
+    "mtime": 1779536976.236516,
+    "ast_hash": "ea4793a97f81b52f64ff6eeb571c64b6",
+    "semantic_hash": ""
+  },
+  ".claude/agents/design-handoff-component-communication-specialist.md": {
+    "mtime": 1782479674.799286,
+    "ast_hash": "5eb821abc7431fbd0f66f236d2e8bdab",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineering-api-design-specialist.md": {
+    "mtime": 1782479672.4860168,
+    "ast_hash": "3b88591d3e5ba27725667f9705426980",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineering-build-system-optimization-engineer.md": {
+    "mtime": 1782479672.8624775,
+    "ast_hash": "77ad5f678bbc36c87c627931a49c72a3",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineering-caching-session-architect.md": {
+    "mtime": 1782479673.7128334,
+    "ast_hash": "bb76c08a580925e4d9f97bfa42fb7b86",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineering-database-query-optimizer.md": {
+    "mtime": 1782479673.9392896,
+    "ast_hash": "0f229830e10c0454d6c479701e7a056a",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineering-e2e-testing-specialist.md": {
+    "mtime": 1782479674.11122,
+    "ast_hash": "16cd5a71d16d67a203dc322de1c94d8f",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineering-frontend-performance-auditor.md": {
+    "mtime": 1782479674.2260294,
+    "ast_hash": "be41cd5d2d30af141d8f1093f6b61f53",
+    "semantic_hash": ""
+  },
+  ".claude/agents/engineering-legacy-code-refactor-specialist.md": {
+    "mtime": 1782479674.3704727,
+    "ast_hash": "33d476d2db11b4d76c6cead640e2f154",
+    "semantic_hash": ""
+  },
+  ".claude/agents/error_handling.md": {
+    "mtime": 1779536976.229739,
+    "ast_hash": "ade07bdc79cdff4fe06b17173f3dc54e",
+    "semantic_hash": ""
+  },
+  ".claude/agents/frontend.md": {
+    "mtime": 1779536976.2240226,
+    "ast_hash": "e30f187674a70bc0dfbf846f521f325e",
+    "semantic_hash": ""
+  },
+  ".claude/agents/perfomance_reviewer.md": {
+    "mtime": 1779536976.2481663,
+    "ast_hash": "fb34d114fed57bce6c08cd87333ef1e2",
+    "semantic_hash": ""
+  },
+  ".claude/agents/security-api-security-specialist.md": {
+    "mtime": 1782479674.512176,
+    "ast_hash": "6c27e2fbdeb7eaefd634de4668dbe271",
+    "semantic_hash": ""
+  },
+  ".claude/agents/security-sast-dast-code-scanning-specialist.md": {
+    "mtime": 1782479674.630003,
+    "ast_hash": "e823fc7e4c470142de19c21f0109a9e3",
+    "semantic_hash": ""
+  },
+  ".claude/agents/security.md": {
+    "mtime": 1779536976.217684,
+    "ast_hash": "2d304cc87651ed6e993fa5da6e991fd5",
+    "semantic_hash": ""
+  },
+  ".claude/agents/security_reviewer.md": {
+    "mtime": 1779536976.26184,
+    "ast_hash": "be2b75a13aacb4b1fc64170dd5eb5144",
+    "semantic_hash": ""
+  },
+  ".claude/agents/testing.md": {
+    "mtime": 1779536976.2115657,
+    "ast_hash": "2c6fe54c77fbc06f94363047e8824e73",
+    "semantic_hash": ""
+  },
+  ".claude/architecture.md": {
+    "mtime": 1783507732.1837304,
+    "ast_hash": "0b97a67af0e73a27af2c2ee6186f098a",
+    "semantic_hash": ""
+  },
+  ".claude/clean-architecture-guide.md": {
+    "mtime": 1783507732.1892476,
+    "ast_hash": "92b8a5155fe6ee0d3c51b6ddc2a5c162",
+    "semantic_hash": ""
+  },
+  ".claude/database-schema.md": {
+    "mtime": 1783448249.8483207,
+    "ast_hash": "9ed51403ca4017f315fb7d9ac92f344c",
+    "semantic_hash": ""
+  },
+  ".claude/memory/MEMORY.md": {
+    "mtime": 1783961829.5803819,
+    "ast_hash": "26c1eeffca6015b99518af4acba0a941",
+    "semantic_hash": ""
+  },
+  ".claude/memory/gotcha_anthropic_sdk_shape.md": {
+    "mtime": 1783609858.6807342,
+    "ast_hash": "aed03151897cc39377b9f67e3fae3b7c",
+    "semantic_hash": ""
+  },
+  ".claude/memory/gotcha_ef_design_startup_project.md": {
+    "mtime": 1783519809.5832891,
+    "ast_hash": "2f280e330a8158df52d85aa342cd543e",
+    "semantic_hash": ""
+  },
+  ".claude/memory/gotcha_efcore_client_generated_guid_concurrency.md": {
+    "mtime": 1783701487.7158186,
+    "ast_hash": "2a822d1ef38e4b71d8a70c614c4235c9",
+    "semantic_hash": ""
+  },
+  ".claude/memory/gotcha_openapi_vulnerability.md": {
+    "mtime": 1783519506.6667006,
+    "ast_hash": "80c81469385e51acdeec6e5b936d9355",
+    "semantic_hash": ""
+  },
+  ".claude/memory/gotcha_smart_app_control.md": {
+    "mtime": 1783538147.24996,
+    "ast_hash": "b89e68f4254091b0ed8ba17ac6eea62c",
+    "semantic_hash": ""
+  },
+  ".claude/project.md": {
+    "mtime": 1783507732.1847298,
+    "ast_hash": "7356a13440b716391343650675dd8e35",
+    "semantic_hash": ""
+  },
+  ".claude/rules/code-quality.md": {
+    "mtime": 1779536586.5271623,
+    "ast_hash": "00dc4db2ba11ba4300cb1877e2ff43b1",
+    "semantic_hash": ""
+  },
+  ".claude/rules/database.md": {
+    "mtime": 1783507732.1942542,
+    "ast_hash": "f6eb8e2cffab7df58b34150fb8129c80",
+    "semantic_hash": ""
+  },
+  ".claude/rules/error-handling.md": {
+    "mtime": 1783507732.18573,
+    "ast_hash": "8bda4d9015c13c946333bfc28df60233",
+    "semantic_hash": ""
+  },
+  ".claude/rules/security.md": {
+    "mtime": 1783507732.1782138,
+    "ast_hash": "6d615919f4188b53655f2ef6192888d8",
+    "semantic_hash": ""
+  },
+  ".claude/rules/testing.md": {
+    "mtime": 1779536628.7378764,
+    "ast_hash": "2c6fe54c77fbc06f94363047e8824e73",
+    "semantic_hash": ""
+  },
+  ".claude/security-conventions.md": {
+    "mtime": 1783450941.1601312,
+    "ast_hash": "a9df40f04c5c6c62eb4eaedbdb5ed67b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/api-contract/SKILL.md": {
+    "mtime": 1782482924.2098465,
+    "ast_hash": "53236a544977732b00e13f7ca83feeee",
+    "semantic_hash": ""
+  },
+  ".claude/skills/brainstorming/SKILL.md": {
+    "mtime": 1777202373.0247712,
+    "ast_hash": "02d86f11c496ece51327cca35491c45c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/brainstorming/scripts/frame-template.html": {
+    "mtime": 1777202373.0247712,
+    "ast_hash": "bae2f359c254d1563ecdd2b7396d545f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/brainstorming/spec-document-reviewer-prompt.md": {
+    "mtime": 1777202373.0267718,
+    "ast_hash": "ea74c0f2369ae553c62f36af4ed3d424",
+    "semantic_hash": ""
+  },
+  ".claude/skills/brainstorming/visual-companion.md": {
+    "mtime": 1777202373.027772,
+    "ast_hash": "98407f42a43e3c3e3aae399376821e7e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/caveman/SKILL.md": {
+    "mtime": 1781184795.011214,
+    "ast_hash": "1bf744be0764153190232d025bbe835b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/code-quality/SKILL.md": {
+    "mtime": 1779536976.2415318,
+    "ast_hash": "00dc4db2ba11ba4300cb1877e2ff43b1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/code-review-Leandro/SKILL.md": {
+    "mtime": 1780916176.9583168,
+    "ast_hash": "aff33d68cb985b7b691b2ab7d2e1699d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/code-simplifier/agents/code-simplifier.md": {
+    "mtime": 1781184368.719232,
+    "ast_hash": "920d602d146d26070b2465bd883cd338",
+    "semantic_hash": ""
+  },
+  ".claude/skills/database-migrations/SKILL.md": {
+    "mtime": 1783507732.1706915,
+    "ast_hash": "08554ed921a52b77267d1e7c3a7db9ef",
+    "semantic_hash": ""
+  },
+  ".claude/skills/debug-fix/SKILL.md": {
+    "mtime": 1779975722.8904052,
+    "ast_hash": "42baafec8207d7501a272322b8f3e221",
+    "semantic_hash": ""
+  },
+  ".claude/skills/debug-fix/debug_fix.md": {
+    "mtime": 1779975722.8904052,
+    "ast_hash": "1196054a83a0895d97456dc76328e08f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/design-is/SKILL.md": {
+    "mtime": 1783448775.3562615,
+    "ast_hash": "23ec0b7f4c33b081a63f92dc507d863b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/doc-reviewer/SKILL.md": {
+    "mtime": 1779536976.2548065,
+    "ast_hash": "22ae1f3a0fc007e26ea71459543e59dd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/error-handling/SKILL.md": {
+    "mtime": 1783448824.9555216,
+    "ast_hash": "f951b768023488f785e563ce7a0cca7f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/feature-dev/README.md": {
+    "mtime": 1781184368.7461555,
+    "ast_hash": "36fd0b3ab963d5881f52abb538004c28",
+    "semantic_hash": ""
+  },
+  ".claude/skills/feature-dev/agents/code-architect.md": {
+    "mtime": 1781184368.7461555,
+    "ast_hash": "6097967bfcb3d45fba6aabdffac9a8ac",
+    "semantic_hash": ""
+  },
+  ".claude/skills/feature-dev/agents/code-explorer.md": {
+    "mtime": 1781184368.747662,
+    "ast_hash": "551e3ab01edaae2c5e082f42ca63028e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/feature-dev/agents/code-reviewer.md": {
+    "mtime": 1781184368.747662,
+    "ast_hash": "ef1ff21d60d0b7c1a13b09f5f58d39ca",
+    "semantic_hash": ""
+  },
+  ".claude/skills/feature-dev/commands/feature-dev.md": {
+    "mtime": 1781184368.7486684,
+    "ast_hash": "b31209c1841c2491acd037fb19c97b8e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/find-skills/SKILL.md": {
+    "mtime": 1777202223.647401,
+    "ast_hash": "efcaee1dd97ebac4f2f4071585cff6b5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/frontend-designer/SKILL.md": {
+    "mtime": 1779536976.2690399,
+    "ast_hash": "f0d2fcbebe2b09b340f80e14ee28c325",
+    "semantic_hash": ""
+  },
+  ".claude/skills/frontend/SKILL.md": {
+    "mtime": 1779536976.2240226,
+    "ast_hash": "e30f187674a70bc0dfbf846f521f325e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/graphify-pseudocode/README.md": {
+    "mtime": 1783778561.254145,
+    "ast_hash": "2f8fd75ea8de2389f96a33226e2b3ff9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/graphify-pseudocode/SKILL.md": {
+    "mtime": 1783778561.173421,
+    "ast_hash": "82deb2abecde3cac2bc0f15cb3715aa8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mcp-builder/LICENSE.txt": {
+    "mtime": 1777202352.6987567,
+    "ast_hash": "b895df9142976f87a996eaf2e50fcfc0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mcp-builder/SKILL.md": {
+    "mtime": 1777202352.6999478,
+    "ast_hash": "9905c569b29714bfaa92f0caabc231fd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mcp-builder/reference/evaluation.md": {
+    "mtime": 1777202352.7009661,
+    "ast_hash": "c20f36eb6a9e8f0e7bdbe625a54f4396",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mcp-builder/reference/mcp_best_practices.md": {
+    "mtime": 1777202352.7009661,
+    "ast_hash": "40b4b4097253fe25a37bc1cd8c8e4728",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mcp-builder/reference/node_mcp_server.md": {
+    "mtime": 1777202352.7019663,
+    "ast_hash": "a25cf11720e6f4e956aeb3e02e0aa651",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mcp-builder/reference/python_mcp_server.md": {
+    "mtime": 1777202352.7019663,
+    "ast_hash": "b6e242e5cf7bc8d30abc7bbd4d9a21ec",
+    "semantic_hash": ""
+  },
+  ".claude/skills/mcp-builder/scripts/requirements.txt": {
+    "mtime": 1777202352.703962,
+    "ast_hash": "6b5eb2873ee0dd7a24a96d89cced5c38",
+    "semantic_hash": ""
+  },
+  ".claude/skills/pdf/LICENSE.txt": {
+    "mtime": 1777202437.4187799,
+    "ast_hash": "03077c38ac09b5515927eb4d5cf12484",
+    "semantic_hash": ""
+  },
+  ".claude/skills/pdf/SKILL.md": {
+    "mtime": 1777202437.4187799,
+    "ast_hash": "8609b5c38f8cc19061b2a459080b5b43",
+    "semantic_hash": ""
+  },
+  ".claude/skills/pdf/forms.md": {
+    "mtime": 1777202437.4197745,
+    "ast_hash": "6e2413286cceefab10fab9cd1cb59c97",
+    "semantic_hash": ""
+  },
+  ".claude/skills/pdf/reference.md": {
+    "mtime": 1777202437.4208257,
+    "ast_hash": "e648d10ba8cb9629ed12312b6da4279e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/performance-reviewer/SKILL.md": {
+    "mtime": 1783448943.4076295,
+    "ast_hash": "8335d9f5391ac9d791b7d444b28349b4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/plan-code-builder/README.md": {
+    "mtime": 1780482212.636987,
+    "ast_hash": "5ba93a4060b3239134eaa04b70a1eed1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/plan-code-builder/SKILL.md": {
+    "mtime": 1780482212.6424544,
+    "ast_hash": "f0b7bd484d51ed542b27b35bccc9a5d4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/plan-code-builder/examples/authentication_api_example.md": {
+    "mtime": 1780482212.6516395,
+    "ast_hash": "83b15d34fec4abd687a97f5c8d84e0d7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/plan-code-builder/references/validation-checklist.md": {
+    "mtime": 1780482212.673982,
+    "ast_hash": "8fda8a4847a5b02d6da45b8c1d682a6e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/security-reviewer/SKILL.md": {
+    "mtime": 1779536976.26184,
+    "ast_hash": "be2b75a13aacb4b1fc64170dd5eb5144",
+    "semantic_hash": ""
+  },
+  ".claude/skills/security/SKILL.md": {
+    "mtime": 1782484732.8729336,
+    "ast_hash": "76a1d19624d11138b5014f13f88b4ea4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/security/multi-tenant-architecture.md": {
+    "mtime": 1782482945.321034,
+    "ast_hash": "892ed23c10822a4738dd179b25de79a4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/SKILL.md": {
+    "mtime": 1777202243.8806245,
+    "ast_hash": "706cfe604fa4831c4e93ff0718defcb1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/agents/openai.yml": {
+    "mtime": 1777202243.8816228,
+    "ast_hash": "a93201a1b378a868c0795edbf1ae751c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/cli.md": {
+    "mtime": 1777202243.8836248,
+    "ast_hash": "f5f08750de55adf6d8b2c97ccb8badf6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/customization.md": {
+    "mtime": 1777202243.8846295,
+    "ast_hash": "7454b40655ce6bcbbfa8fa3804b66fbe",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/mcp.md": {
+    "mtime": 1777202243.8856254,
+    "ast_hash": "3336303da4658cd6554da844f81842c7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/rules/base-vs-radix.md": {
+    "mtime": 1777202243.8856254,
+    "ast_hash": "582481904d3c35aae4125153db97fc37",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/rules/composition.md": {
+    "mtime": 1777202243.8871305,
+    "ast_hash": "3e1ca9394ace05ebe5a7e90fe4608e98",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/rules/forms.md": {
+    "mtime": 1777202243.8871305,
+    "ast_hash": "41155ed5a844952613e717a5add76606",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/rules/icons.md": {
+    "mtime": 1777202243.8881428,
+    "ast_hash": "56b5a01599f8c03c90f248c5e5e01f67",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/rules/styling.md": {
+    "mtime": 1777202243.8891487,
+    "ast_hash": "1873b34282624ef89b08d3d9263bf98d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/SKILL.md": {
+    "mtime": 1783507732.1912465,
+    "ast_hash": "9306f45db7a0539dc0c653d5320d69e4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/_contributing.md": {
+    "mtime": 1777202188.4302723,
+    "ast_hash": "32c800fa6621705288dc651da22c9366",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/_sections.md": {
+    "mtime": 1777202188.4302723,
+    "ast_hash": "8547fba7fd9fae3b6be916c6f55b0f62",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/_template.md": {
+    "mtime": 1777202188.4312718,
+    "ast_hash": "74ec7e2bdd6c8ddbb354fcceec038bc2",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/advanced-full-text-search.md": {
+    "mtime": 1777202188.4312718,
+    "ast_hash": "327f8367de51b0982b963f2928184c35",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md": {
+    "mtime": 1777202188.4312718,
+    "ast_hash": "413ba907ff4408d6fd3545f839101ebf",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/conn-idle-timeout.md": {
+    "mtime": 1777202188.432267,
+    "ast_hash": "8bbe8b609d5241351672cefc19036db6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/conn-limits.md": {
+    "mtime": 1777202188.432267,
+    "ast_hash": "661b3efcf0e35136352b3923ff265d5c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/conn-pooling.md": {
+    "mtime": 1777202188.432267,
+    "ast_hash": "c90dab7d0ab47443b41f17d5bc9f04b3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/conn-prepared-statements.md": {
+    "mtime": 1777202188.4332666,
+    "ast_hash": "b53eb9dea11d6da338a8b6f9e67a3622",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/data-batch-inserts.md": {
+    "mtime": 1777202188.4332666,
+    "ast_hash": "6801a3a2d414dfd6a4c79970a37e795d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/data-n-plus-one.md": {
+    "mtime": 1777202188.4342668,
+    "ast_hash": "c3ed0702a116d654602120bd5cd7713e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/data-pagination.md": {
+    "mtime": 1777202188.4342668,
+    "ast_hash": "59be210a420d34780949ce16d5b4a8d5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/data-upsert.md": {
+    "mtime": 1777202188.4342668,
+    "ast_hash": "3ae132bce8b5368e1e4a426d55ca4567",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/lock-advisory.md": {
+    "mtime": 1777202188.4352672,
+    "ast_hash": "ff943eb307d8b6e12cc6ab2bcb6e2d18",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md": {
+    "mtime": 1777202188.4352672,
+    "ast_hash": "685b04bcae3a0720e84f1507d243e959",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/lock-short-transactions.md": {
+    "mtime": 1777202188.4352672,
+    "ast_hash": "3c947d59e0359f3b236bf2ad1da52c61",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/lock-skip-locked.md": {
+    "mtime": 1777202188.4362671,
+    "ast_hash": "098d38542f44b656aa55923f06db74c1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md": {
+    "mtime": 1777202188.4362671,
+    "ast_hash": "1fd19c373a0ff272129edd215a96e3a1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md": {
+    "mtime": 1777202188.4362671,
+    "ast_hash": "2f0cab7f72ad9dfe2cba469aaaacc733",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md": {
+    "mtime": 1777202188.4362671,
+    "ast_hash": "25e738451079707ac54d21364b5538e1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/query-composite-indexes.md": {
+    "mtime": 1777202188.4376101,
+    "ast_hash": "5017f09940ed04b5b3ad836e426d9084",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/query-covering-indexes.md": {
+    "mtime": 1777202188.4376101,
+    "ast_hash": "fd05c38771229d97f2d4065d0af0df70",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/query-index-types.md": {
+    "mtime": 1777202188.4376101,
+    "ast_hash": "e2395c6ef69ea2f147c9ab1d18c7f879",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/query-missing-indexes.md": {
+    "mtime": 1777202188.4386103,
+    "ast_hash": "786767ec677862bad060fc1b4ae0a94f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/query-partial-indexes.md": {
+    "mtime": 1777202188.4386103,
+    "ast_hash": "249d8fccca68c332e946b499531f21d8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/schema-constraints.md": {
+    "mtime": 1777202188.4386103,
+    "ast_hash": "476ca283cfda6c5517d94c25c41de775",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/schema-data-types.md": {
+    "mtime": 1777202188.43961,
+    "ast_hash": "cd65e34969ebce0bce84f622f5072477",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md": {
+    "mtime": 1777202188.43961,
+    "ast_hash": "8b99b21a07cadd2d85c6c16f416b5464",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md": {
+    "mtime": 1777202188.4406111,
+    "ast_hash": "632ea53a0da6fe7651e354f3744d998e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/schema-partitioning.md": {
+    "mtime": 1777202188.4406111,
+    "ast_hash": "0f2fe9016bf9aa79dd30d7d6a4a03358",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/schema-primary-keys.md": {
+    "mtime": 1777202188.4406111,
+    "ast_hash": "a732b1a95b6c231d47af14b715c6b9b0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/security-privileges.md": {
+    "mtime": 1777202188.44161,
+    "ast_hash": "e6fbc325f8f3af1cab3e1cb99d9f146a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/security-rls-basics.md": {
+    "mtime": 1777202188.44161,
+    "ast_hash": "82ee8b214f39f78c9e88061b6f890508",
+    "semantic_hash": ""
+  },
+  ".claude/skills/supabase-postgres-best-practices/references/security-rls-performance.md": {
+    "mtime": 1777202188.44161,
+    "ast_hash": "c506171f00f9f350382f2d85ca21dcfd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/testing/SKILL.md": {
+    "mtime": 1783507732.1604803,
+    "ast_hash": "b823f895b39a7477b9aa8a477a01fdf4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/webapp-testing/LICENSE.txt": {
+    "mtime": 1777203426.8362617,
+    "ast_hash": "b895df9142976f87a996eaf2e50fcfc0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/webapp-testing/SKILL.md": {
+    "mtime": 1777203426.8372676,
+    "ast_hash": "3becd8cd21604694b63809e483bc31a7",
+    "semantic_hash": ""
+  },
+  ".claude/sprints.md": {
+    "mtime": 1783507732.1666846,
+    "ast_hash": "567e40c86423af8c84ed6762a44e311c",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/code_quality.md": {
+    "mtime": 1782481433.0592794,
+    "ast_hash": "fb34d114fed57bce6c08cd87333ef1e2",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/database_migrations.md": {
+    "mtime": 1782481433.5334442,
+    "ast_hash": "ea4793a97f81b52f64ff6eeb571c64b6",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/design-handoff-component-communication-specialist.md": {
+    "mtime": 1782481434.0651696,
+    "ast_hash": "5eb821abc7431fbd0f66f236d2e8bdab",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/engineering-api-design-specialist.md": {
+    "mtime": 1782481434.5691187,
+    "ast_hash": "3b88591d3e5ba27725667f9705426980",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/engineering-build-system-optimization-engineer.md": {
+    "mtime": 1782481434.9754937,
+    "ast_hash": "77ad5f678bbc36c87c627931a49c72a3",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/engineering-caching-session-architect.md": {
+    "mtime": 1782481435.3395298,
+    "ast_hash": "bb76c08a580925e4d9f97bfa42fb7b86",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/engineering-database-query-optimizer.md": {
+    "mtime": 1782481435.741885,
+    "ast_hash": "0f229830e10c0454d6c479701e7a056a",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/engineering-e2e-testing-specialist.md": {
+    "mtime": 1782481436.2113526,
+    "ast_hash": "16cd5a71d16d67a203dc322de1c94d8f",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/engineering-frontend-performance-auditor.md": {
+    "mtime": 1782481436.7896473,
+    "ast_hash": "be41cd5d2d30af141d8f1093f6b61f53",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/engineering-legacy-code-refactor-specialist.md": {
+    "mtime": 1782481437.3309524,
+    "ast_hash": "33d476d2db11b4d76c6cead640e2f154",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/error_handling.md": {
+    "mtime": 1782481437.8030553,
+    "ast_hash": "ade07bdc79cdff4fe06b17173f3dc54e",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/frontend.md": {
+    "mtime": 1782481438.314757,
+    "ast_hash": "e30f187674a70bc0dfbf846f521f325e",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/perfomance_reviewer.md": {
+    "mtime": 1782481438.6964145,
+    "ast_hash": "fb34d114fed57bce6c08cd87333ef1e2",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/security-api-security-specialist.md": {
+    "mtime": 1782481439.9396334,
+    "ast_hash": "6c27e2fbdeb7eaefd634de4668dbe271",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/security-sast-dast-code-scanning-specialist.md": {
+    "mtime": 1782481440.281137,
+    "ast_hash": "e823fc7e4c470142de19c21f0109a9e3",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/security.md": {
+    "mtime": 1782481439.1293256,
+    "ast_hash": "2d304cc87651ed6e993fa5da6e991fd5",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/security_reviewer.md": {
+    "mtime": 1782481439.5896792,
+    "ast_hash": "be2b75a13aacb4b1fc64170dd5eb5144",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/testing.md": {
+    "mtime": 1782481440.6446073,
+    "ast_hash": "2c6fe54c77fbc06f94363047e8824e73",
+    "semantic_hash": ""
+  },
+  ".cursor/architecture.md": {
+    "mtime": 1783507732.1807292,
+    "ast_hash": "0b97a67af0e73a27af2c2ee6186f098a",
+    "semantic_hash": ""
+  },
+  ".cursor/clean-architecture-guide.md": {
+    "mtime": 1783507732.1752067,
+    "ast_hash": "92b8a5155fe6ee0d3c51b6ddc2a5c162",
+    "semantic_hash": ""
+  },
+  ".cursor/database-schema.md": {
+    "mtime": 1783449322.7289453,
+    "ast_hash": "9ed51403ca4017f315fb7d9ac92f344c",
+    "semantic_hash": ""
+  },
+  ".cursor/project.md": {
+    "mtime": 1783507732.1604803,
+    "ast_hash": "7356a13440b716391343650675dd8e35",
+    "semantic_hash": ""
+  },
+  ".cursor/security-conventions.md": {
+    "mtime": 1783450941.151132,
+    "ast_hash": "a9df40f04c5c6c62eb4eaedbdb5ed67b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/api-contract/SKILL.md": {
+    "mtime": 1782484934.8013203,
+    "ast_hash": "53236a544977732b00e13f7ca83feeee",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/brainstorming/SKILL.md": {
+    "mtime": 1782481416.0213087,
+    "ast_hash": "02d86f11c496ece51327cca35491c45c",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/brainstorming/scripts/frame-template.html": {
+    "mtime": 1782481416.0549953,
+    "ast_hash": "bae2f359c254d1563ecdd2b7396d545f",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/brainstorming/spec-document-reviewer-prompt.md": {
+    "mtime": 1782481416.1250598,
+    "ast_hash": "ea74c0f2369ae553c62f36af4ed3d424",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/brainstorming/visual-companion.md": {
+    "mtime": 1782481416.1115725,
+    "ast_hash": "98407f42a43e3c3e3aae399376821e7e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/caveman/SKILL.md": {
+    "mtime": 1781184795.011214,
+    "ast_hash": "1bf744be0764153190232d025bbe835b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/code-quality/SKILL.md": {
+    "mtime": 1779536976.2415318,
+    "ast_hash": "00dc4db2ba11ba4300cb1877e2ff43b1",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/code-review-Leandro/SKILL.md": {
+    "mtime": 1780916176.9583168,
+    "ast_hash": "aff33d68cb985b7b691b2ab7d2e1699d",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/code-simplifier/agents/code-simplifier.md": {
+    "mtime": 1782481418.1844723,
+    "ast_hash": "920d602d146d26070b2465bd883cd338",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/database-migrations/SKILL.md": {
+    "mtime": 1783507732.1711981,
+    "ast_hash": "08554ed921a52b77267d1e7c3a7db9ef",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/debug-fix/SKILL.md": {
+    "mtime": 1779975722.8904052,
+    "ast_hash": "42baafec8207d7501a272322b8f3e221",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/debug-fix/debug_fix.md": {
+    "mtime": 1779975722.8904052,
+    "ast_hash": "1196054a83a0895d97456dc76328e08f",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/design-is/SKILL.md": {
+    "mtime": 1783448961.9965098,
+    "ast_hash": "23ec0b7f4c33b081a63f92dc507d863b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/doc-reviewer/SKILL.md": {
+    "mtime": 1779536976.2548065,
+    "ast_hash": "22ae1f3a0fc007e26ea71459543e59dd",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/error-handling/SKILL.md": {
+    "mtime": 1783449004.2094586,
+    "ast_hash": "f951b768023488f785e563ce7a0cca7f",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/feature-dev/README.md": {
+    "mtime": 1782481421.2001548,
+    "ast_hash": "36fd0b3ab963d5881f52abb538004c28",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/feature-dev/agents/code-architect.md": {
+    "mtime": 1782481421.1703684,
+    "ast_hash": "6097967bfcb3d45fba6aabdffac9a8ac",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/feature-dev/agents/code-explorer.md": {
+    "mtime": 1782481421.1563377,
+    "ast_hash": "551e3ab01edaae2c5e082f42ca63028e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/feature-dev/agents/code-reviewer.md": {
+    "mtime": 1782481421.184634,
+    "ast_hash": "ef1ff21d60d0b7c1a13b09f5f58d39ca",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/feature-dev/commands/feature-dev.md": {
+    "mtime": 1782481421.2527208,
+    "ast_hash": "b31209c1841c2491acd037fb19c97b8e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/find-skills/SKILL.md": {
+    "mtime": 1777202223.647401,
+    "ast_hash": "efcaee1dd97ebac4f2f4071585cff6b5",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/frontend-designer/SKILL.md": {
+    "mtime": 1779536976.2690399,
+    "ast_hash": "f0d2fcbebe2b09b340f80e14ee28c325",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/frontend/SKILL.md": {
+    "mtime": 1779536976.2240226,
+    "ast_hash": "e30f187674a70bc0dfbf846f521f325e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/graphify-pseudocode/README.md": {
+    "mtime": 1783778561.254145,
+    "ast_hash": "2f8fd75ea8de2389f96a33226e2b3ff9",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/graphify-pseudocode/SKILL.md": {
+    "mtime": 1783778561.173421,
+    "ast_hash": "82deb2abecde3cac2bc0f15cb3715aa8",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/mcp-builder/LICENSE.txt": {
+    "mtime": 1782481423.7661555,
+    "ast_hash": "b895df9142976f87a996eaf2e50fcfc0",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/mcp-builder/SKILL.md": {
+    "mtime": 1782481424.046548,
+    "ast_hash": "9905c569b29714bfaa92f0caabc231fd",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/mcp-builder/reference/evaluation.md": {
+    "mtime": 1782481423.8978984,
+    "ast_hash": "c20f36eb6a9e8f0e7bdbe625a54f4396",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/mcp-builder/reference/mcp_best_practices.md": {
+    "mtime": 1782481423.8051343,
+    "ast_hash": "40b4b4097253fe25a37bc1cd8c8e4728",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/mcp-builder/reference/node_mcp_server.md": {
+    "mtime": 1782481423.829701,
+    "ast_hash": "a25cf11720e6f4e956aeb3e02e0aa651",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/mcp-builder/reference/python_mcp_server.md": {
+    "mtime": 1782481423.8572004,
+    "ast_hash": "b6e242e5cf7bc8d30abc7bbd4d9a21ec",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/mcp-builder/scripts/requirements.txt": {
+    "mtime": 1782481424.0190103,
+    "ast_hash": "6b5eb2873ee0dd7a24a96d89cced5c38",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/pdf/LICENSE.txt": {
+    "mtime": 1782481424.969257,
+    "ast_hash": "03077c38ac09b5515927eb4d5cf12484",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/pdf/SKILL.md": {
+    "mtime": 1782481425.0005827,
+    "ast_hash": "8609b5c38f8cc19061b2a459080b5b43",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/pdf/forms.md": {
+    "mtime": 1782481424.9518535,
+    "ast_hash": "6e2413286cceefab10fab9cd1cb59c97",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/pdf/reference.md": {
+    "mtime": 1782481424.985088,
+    "ast_hash": "e648d10ba8cb9629ed12312b6da4279e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/performance-reviewer/SKILL.md": {
+    "mtime": 1783449004.7896912,
+    "ast_hash": "8335d9f5391ac9d791b7d444b28349b4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/plan-code-builder/README.md": {
+    "mtime": 1782481426.7450964,
+    "ast_hash": "5ba93a4060b3239134eaa04b70a1eed1",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/plan-code-builder/SKILL.md": {
+    "mtime": 1782481426.7046022,
+    "ast_hash": "f0b7bd484d51ed542b27b35bccc9a5d4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/plan-code-builder/examples/authentication_api_example.md": {
+    "mtime": 1782481426.7294085,
+    "ast_hash": "83b15d34fec4abd687a97f5c8d84e0d7",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/plan-code-builder/references/validation-checklist.md": {
+    "mtime": 1782481426.6875656,
+    "ast_hash": "8fda8a4847a5b02d6da45b8c1d682a6e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/security-reviewer/SKILL.md": {
+    "mtime": 1779536976.26184,
+    "ast_hash": "be2b75a13aacb4b1fc64170dd5eb5144",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/security/SKILL.md": {
+    "mtime": 1779536976.217684,
+    "ast_hash": "2d304cc87651ed6e993fa5da6e991fd5",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/security/multi-tenant-architecture.md": {
+    "mtime": 1782484947.0882483,
+    "ast_hash": "892ed23c10822a4738dd179b25de79a4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/SKILL.md": {
+    "mtime": 1782481429.08416,
+    "ast_hash": "706cfe604fa4831c4e93ff0718defcb1",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/agents/openai.yml": {
+    "mtime": 1782481429.107788,
+    "ast_hash": "a93201a1b378a868c0795edbf1ae751c",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/cli.md": {
+    "mtime": 1782481429.0217342,
+    "ast_hash": "f5f08750de55adf6d8b2c97ccb8badf6",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/customization.md": {
+    "mtime": 1782481429.0504987,
+    "ast_hash": "7454b40655ce6bcbbfa8fa3804b66fbe",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/mcp.md": {
+    "mtime": 1782481429.0686371,
+    "ast_hash": "3336303da4658cd6554da844f81842c7",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/rules/base-vs-radix.md": {
+    "mtime": 1782481429.183441,
+    "ast_hash": "582481904d3c35aae4125153db97fc37",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/rules/composition.md": {
+    "mtime": 1782481429.1979861,
+    "ast_hash": "3e1ca9394ace05ebe5a7e90fe4608e98",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/rules/forms.md": {
+    "mtime": 1782481429.2140388,
+    "ast_hash": "41155ed5a844952613e717a5add76606",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/rules/icons.md": {
+    "mtime": 1782481429.2566245,
+    "ast_hash": "56b5a01599f8c03c90f248c5e5e01f67",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/rules/styling.md": {
+    "mtime": 1782481429.287329,
+    "ast_hash": "1873b34282624ef89b08d3d9263bf98d",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/SKILL.md": {
+    "mtime": 1783507732.1529505,
+    "ast_hash": "9306f45db7a0539dc0c653d5320d69e4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/_contributing.md": {
+    "mtime": 1782481430.8513622,
+    "ast_hash": "32c800fa6621705288dc651da22c9366",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/_sections.md": {
+    "mtime": 1782481430.770605,
+    "ast_hash": "8547fba7fd9fae3b6be916c6f55b0f62",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/_template.md": {
+    "mtime": 1782481430.7856348,
+    "ast_hash": "74ec7e2bdd6c8ddbb354fcceec038bc2",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/advanced-full-text-search.md": {
+    "mtime": 1782481430.9254122,
+    "ast_hash": "327f8367de51b0982b963f2928184c35",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md": {
+    "mtime": 1782481430.374046,
+    "ast_hash": "413ba907ff4408d6fd3545f839101ebf",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/conn-idle-timeout.md": {
+    "mtime": 1782481430.702073,
+    "ast_hash": "8bbe8b609d5241351672cefc19036db6",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/conn-limits.md": {
+    "mtime": 1782481430.8819416,
+    "ast_hash": "661b3efcf0e35136352b3923ff265d5c",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/conn-pooling.md": {
+    "mtime": 1782481430.8959625,
+    "ast_hash": "c90dab7d0ab47443b41f17d5bc9f04b3",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/conn-prepared-statements.md": {
+    "mtime": 1782481430.7353027,
+    "ast_hash": "b53eb9dea11d6da338a8b6f9e67a3622",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/data-batch-inserts.md": {
+    "mtime": 1782481430.3946583,
+    "ast_hash": "6801a3a2d414dfd6a4c79970a37e795d",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/data-n-plus-one.md": {
+    "mtime": 1782481430.4153783,
+    "ast_hash": "c3ed0702a116d654602120bd5cd7713e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/data-pagination.md": {
+    "mtime": 1782481430.432436,
+    "ast_hash": "59be210a420d34780949ce16d5b4a8d5",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/data-upsert.md": {
+    "mtime": 1782481430.7170887,
+    "ast_hash": "3ae132bce8b5368e1e4a426d55ca4567",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/lock-advisory.md": {
+    "mtime": 1782481430.4520135,
+    "ast_hash": "ff943eb307d8b6e12cc6ab2bcb6e2d18",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md": {
+    "mtime": 1782481430.4703221,
+    "ast_hash": "685b04bcae3a0720e84f1507d243e959",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/lock-short-transactions.md": {
+    "mtime": 1782481430.489117,
+    "ast_hash": "3c947d59e0359f3b236bf2ad1da52c61",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/lock-skip-locked.md": {
+    "mtime": 1782481430.5084827,
+    "ast_hash": "098d38542f44b656aa55923f06db74c1",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md": {
+    "mtime": 1782481430.5300324,
+    "ast_hash": "1fd19c373a0ff272129edd215a96e3a1",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md": {
+    "mtime": 1782481430.8174903,
+    "ast_hash": "2f0cab7f72ad9dfe2cba469aaaacc733",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md": {
+    "mtime": 1782481430.5470898,
+    "ast_hash": "25e738451079707ac54d21364b5538e1",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/query-composite-indexes.md": {
+    "mtime": 1782481430.5647216,
+    "ast_hash": "5017f09940ed04b5b3ad836e426d9084",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/query-covering-indexes.md": {
+    "mtime": 1782481430.5819578,
+    "ast_hash": "fd05c38771229d97f2d4065d0af0df70",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/query-index-types.md": {
+    "mtime": 1782481430.598985,
+    "ast_hash": "e2395c6ef69ea2f147c9ab1d18c7f879",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/query-missing-indexes.md": {
+    "mtime": 1782481430.6171393,
+    "ast_hash": "786767ec677862bad060fc1b4ae0a94f",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/query-partial-indexes.md": {
+    "mtime": 1782481430.634178,
+    "ast_hash": "249d8fccca68c332e946b499531f21d8",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/schema-constraints.md": {
+    "mtime": 1782481430.6525404,
+    "ast_hash": "476ca283cfda6c5517d94c25c41de775",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/schema-data-types.md": {
+    "mtime": 1782481430.6700108,
+    "ast_hash": "cd65e34969ebce0bce84f622f5072477",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md": {
+    "mtime": 1782481430.6864128,
+    "ast_hash": "8b99b21a07cadd2d85c6c16f416b5464",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md": {
+    "mtime": 1782481430.3509326,
+    "ast_hash": "632ea53a0da6fe7651e354f3744d998e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/schema-partitioning.md": {
+    "mtime": 1782481430.7516532,
+    "ast_hash": "0f2fe9016bf9aa79dd30d7d6a4a03358",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/schema-primary-keys.md": {
+    "mtime": 1782481430.8007956,
+    "ast_hash": "a732b1a95b6c231d47af14b715c6b9b0",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/security-privileges.md": {
+    "mtime": 1782481430.8356197,
+    "ast_hash": "e6fbc325f8f3af1cab3e1cb99d9f146a",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/security-rls-basics.md": {
+    "mtime": 1782481430.8668752,
+    "ast_hash": "82ee8b214f39f78c9e88061b6f890508",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/supabase-postgres-best-practices/references/security-rls-performance.md": {
+    "mtime": 1782481430.9118333,
+    "ast_hash": "c506171f00f9f350382f2d85ca21dcfd",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/testing/SKILL.md": {
+    "mtime": 1783507732.1827295,
+    "ast_hash": "b823f895b39a7477b9aa8a477a01fdf4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/webapp-testing/LICENSE.txt": {
+    "mtime": 1782481432.4806314,
+    "ast_hash": "b895df9142976f87a996eaf2e50fcfc0",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/webapp-testing/SKILL.md": {
+    "mtime": 1782481432.4979138,
+    "ast_hash": "3becd8cd21604694b63809e483bc31a7",
+    "semantic_hash": ""
+  },
+  ".cursor/sprints.md": {
+    "mtime": 1783507732.1782138,
+    "ast_hash": "567e40c86423af8c84ed6762a44e311c",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1783539063.7786784,
+    "ast_hash": "660f7113c8ca5976bbd9d483fd0d69cb",
+    "semantic_hash": ""
+  },
+  "frontend/index.html": {
+    "mtime": 1783860894.8368604,
+    "ast_hash": "86980a27b5cabc588098d7090137b67d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/assets/shadcn-small.png": {
+    "mtime": 1777202243.8826234,
+    "ast_hash": "72349c6b7f303e6be598a2196391291b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/shadcn/assets/shadcn.png": {
+    "mtime": 1777202243.8826234,
+    "ast_hash": "cb56bf002d36bb860c3d320a23bd871a",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/assets/shadcn-small.png": {
+    "mtime": 1782481429.1291852,
+    "ast_hash": "72349c6b7f303e6be598a2196391291b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/shadcn/assets/shadcn.png": {
+    "mtime": 1782481429.1445482,
+    "ast_hash": "cb56bf002d36bb860c3d320a23bd871a",
+    "semantic_hash": ""
+  },
+  "frontend/public/logo.png": {
+    "mtime": 1783776779.2102325,
+    "ast_hash": "303d37d173659ad35656716234238d58",
+    "semantic_hash": ""
   }
 }

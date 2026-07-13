@@ -2,7 +2,7 @@
  * Caixa de envio: textarea auto-resize + botão de enviar
  * Usado no chat e EmptyState
  */
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { ArrowUpIcon } from 'lucide-react';
@@ -16,18 +16,18 @@ export interface ChatInputProps {
 
 export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
   const [content, setContent] = useState('');
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   function handleInput(e: React.ChangeEvent<HTMLTextAreaElement>) {
     setContent(e.target.value);
     // Auto-resize: encolher e crescer contéudo até 160px (design)
-    textareaRef.current!.style.height = 'auto';
-    textareaRef.current!.style.height = Math.min(textareaRef.current!.scrollHeight, 160) + 'px';
+    const el = e.currentTarget;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
   }
 
   async function handleSend() {
     const trimmedContent = content.trim();
-    if (!trimmedContent && isDisabled) return;
+    if (!trimmedContent || isDisabled) return;
     setContent('');
     try {
       await onSend(trimmedContent);

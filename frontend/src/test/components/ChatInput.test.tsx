@@ -1,0 +1,224 @@
+/**
+ * Testes do ChatInput — componente puro via props.
+ * onSend é vi.fn(): fronteira do contrato público, não mock de sistema.
+ */
+
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { ChatInput } from '@/components/chat/ChatInput';
+
+/**
+ * Helper para renderizar o componente com os props fornecidos.
+ */
+interface RenderChatInputOptions {
+  onSend?: (content: string) => Promise<void>;
+  isDisabled?: boolean;
+}
+
+function renderChatInput(options?: RenderChatInputOptions) {
+  const onSend = options?.onSend ?? vi.fn().mockResolvedValue(undefined);
+  const isDisabled = options?.isDisabled ?? false;
+
+  render(<ChatInput onSend={onSend} isDisabled={isDisabled} />);
+
+  return {
+    onSend,
+    textarea: screen.getByPlaceholderText('Como posso ajudar-te hoje?'),
+    sendButton: screen.getByRole('button', { name: 'Enviar mensagem' }),
+  };
+}
+
+interface Deferred<T> {
+  promise: Promise<T>;
+  resolve: (value: T) => void;
+  reject: (reason?: unknown) => void;
+}
+
+function deferredPromise<T>(): Deferred<T> {
+  let resolve!: (value: T) => void;
+  let reject!: (reason?: unknown) => void;
+
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
+async function typeAndSend(textarea: HTMLElement, content: string) {
+  const user = userEvent.setup();
+  await user.type(textarea, content);
+  await user.keyboard('{Enter}');
+}
+
+describe('ChatInput', () => {
+  it('should calls onSend with trimmed content when Enter is pressed', async () => {
+    // Arrange
+    const onSend = vi.fn().mockResolvedValue(undefined);
+    const { textarea } = renderChatInput({ onSend });
+
+    // Act
+    await typeAndSend(textarea, ' Olá ');
+
+    // Assert
+    expect(onSend).toHaveBeenCalledOnce();
+    expect(onSend).toHaveBeenCalledWith('Olá');
+  });
+
+  it('should calls onSend when send button is clicked', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const onSend = vi.fn().mockResolvedValue(undefined);
+    const { textarea, sendButton } = renderChatInput({ onSend });
+
+    // Act
+    await user.type(textarea, ' Olá ');
+    await user.click(sendButton);
+
+    // Assert
+    await waitFor(() => {
+      expect(onSend).toHaveBeenCalledWith('Olá');
+    });
+  });
+
+  it('should inserts a newline instead of sending on Shift + Enter', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const onSend = vi.fn();
+    const { textarea } = renderChatInput({ onSend });
+
+    // Act
+    await user.type(textarea, ' linha 1 ');
+    await user.keyboard('{Shift>}{Enter}{/Shift}');
+    await user.type(textarea, ' linha 2 ');
+
+    // Assert
+    expect(onSend).not.toHaveBeenCalled();
+    expect(textarea).toHaveValue(' linha 1 \n linha 2 ');
+  });
+
+  it('should does not send empty messages on Enter', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const onSend = vi.fn();
+    const { textarea } = renderChatInput({ onSend });
+
+    // Act
+    await user.type(textarea, '   ');
+    await user.keyboard('{Enter}');
+
+    // Assert
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('should does not send when textarea is empty and Enter is pressed', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const onSend = vi.fn();
+    const { textarea } = renderChatInput({ onSend });
+
+    // Act
+    await user.click(textarea);
+    await user.keyboard('{Enter}');
+
+    // Assert
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('should disables send button when content is only whitespace', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const { textarea, sendButton } = renderChatInput({ isDisabled: false });
+
+    // Act
+    await user.type(textarea, '   ');
+
+    // Assert
+    expect(sendButton).toBeDisabled();
+  });
+
+  it('should clears textarea after a successful send', async () => {
+    // Arrange
+    const { textarea } = renderChatInput({
+      onSend: vi.fn().mockResolvedValue(undefined),
+    });
+
+    await typeAndSend(textarea, ' Olá ');
+
+    // Assert
+    expect(textarea).toHaveValue('');
+  });
+
+  it('should restores the text when onSend rejects', async () => {
+    // Arrange
+    const onSend = vi.fn().mockRejectedValue(new Error('Falhou'));
+    const { textarea } = renderChatInput({ onSend });
+
+    // Act
+    await typeAndSend(textarea, ' Olá ');
+
+    // Assert
+    await waitFor(() => {
+      expect(textarea).toHaveValue('Olá');
+    });
+  });
+
+  it('should clears textarea optimistically even when onSend is slow', async () => {
+    // Arrange
+    const { promise } = deferredPromise<void>();
+    const onSend = vi.fn().mockReturnValue(promise);
+    const { textarea } = renderChatInput({ onSend });
+
+    // Act
+    await typeAndSend(textarea, ' Olá ');
+
+    // Assert
+    expect(textarea).toHaveValue('');
+  });
+
+  it('should disables the send button while disabled prop is true', () => {
+    // Arrange
+    const { sendButton } = renderChatInput({ isDisabled: true });
+
+    // Assert
+    expect(sendButton).toBeDisabled();
+  });
+
+  it('should disables the textarea while disabled prop is true', async () => {
+    // Arrange
+    const { textarea } = renderChatInput({ isDisabled: true });
+
+    // Assert
+    expect(textarea).toBeDisabled();
+  });
+
+  it('should does not call onSend when disabled and Enter is pressed', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const onSend = vi.fn();
+    const { textarea } = renderChatInput({ onSend, isDisabled: true });
+
+    // Act
+    await user.type(textarea, ' Olá ');
+    await user.keyboard('{Enter}');
+
+    // Assert
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('should renders disclaimer text', () => {
+    // Arrange
+    renderChatInput();
+
+    // Assert
+    expect(screen.getByText(/Claude é uma IA/)).toBeInTheDocument();
+  });
+
+  it('should renders send button with accessible label', async () => {
+    // Arrange
+    renderChatInput();
+
+    // Assert
+    expect(screen.getByRole('button', { name: 'Enviar mensagem' })).toBeInTheDocument();
+  });
+});

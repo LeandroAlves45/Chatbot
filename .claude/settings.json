@@ -61,42 +61,6 @@
     ]
   },
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-hook.ps1\" \"protect-files-ADJUSTED.sh\"",
-            "timeout": 5000,
-            "statusMessage": "Checking file protections..."
-          },
-          {
-            "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-hook.ps1\" \"warn-large-files-ADJUSTED.sh\"",
-            "timeout": 5000,
-            "statusMessage": "Checking for build artifacts..."
-          },
-          {
-            "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-hook.ps1\" \"scan-secrets-ADJUSTED.sh\"",
-            "timeout": 5000,
-            "statusMessage": "Scanning for secrets..."
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-hook.ps1\" \"block-dangerous-commands.sh\"",
-            "timeout": 5000,
-            "statusMessage": "Checking command safety..."
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",

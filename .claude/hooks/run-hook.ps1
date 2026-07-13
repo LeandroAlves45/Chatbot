@@ -49,23 +49,22 @@ function Read-HookInput {
 
 function Write-Decision {
   param(
-    [Parameter(Mandatory = $true)]
-    [ValidateSet("deny", "ask")]
-    [string]$Decision,
-    [Parameter(Mandatory = $true)]
+    [ValidateSet("deny", "ask")][string]$Decision,
     [string]$Reason
   )
+  @{
+    permission    = $Decision
+    user_message  = $Reason
+    agent_message = $Reason
+  } | ConvertTo-Json -Compress
+  if ($Decision -eq "deny") { exit 2 }
+  exit 0
+}
 
-  $payload = @{
-    hookSpecificOutput = @{
-      hookEventName = "PreToolUse"
-      permissionDecision = $Decision
-      permissionDecisionReason = $Reason
-    }
-  }
-
-  $payload | ConvertTo-Json -Compress -Depth 5
-  exit 2
+function Exit-Allow {
+  # Cursor lê estes hooks via settings; Claude Code ignora stdout em allow.
+  Write-Output '{"permission":"allow"}'
+  exit 0
 }
 
 function Get-ToolInputValue {
@@ -117,7 +116,7 @@ function Invoke-ProtectFiles {
 
   $filePath = Get-ToolInputValue $InputObject "file_path"
   if ([string]::IsNullOrWhiteSpace($filePath)) {
-    exit 0
+    Exit-Allow
   }
 
   $baseName = Get-BaseNameForMatch $filePath
@@ -173,7 +172,7 @@ function Invoke-ProtectFiles {
     Write-Decision "ask" "Editing docker-compose. Infrastructure changes require review."
   }
 
-  exit 0
+  Exit-Allow
 }
 
 function Invoke-WarnLargeFiles {
@@ -181,7 +180,7 @@ function Invoke-WarnLargeFiles {
 
   $filePath = Get-ToolInputValue $InputObject "file_path"
   if ([string]::IsNullOrWhiteSpace($filePath)) {
-    exit 0
+    Exit-Allow
   }
 
   $path = Normalize-PathForMatch $filePath
@@ -210,14 +209,14 @@ function Invoke-WarnLargeFiles {
     Write-Decision "deny" "Cannot write compiled bytecode files."
   }
 
-  exit 0
+  Exit-Allow
 }
 
 function Invoke-ScanSecrets {
   param([object]$InputObject)
 
   if ($null -eq $InputObject) {
-    exit 0
+    Exit-Allow
   }
 
   $toolName = ""
@@ -231,11 +230,11 @@ function Invoke-ScanSecrets {
   } elseif ($toolName -eq "Edit") {
     $content = Get-ToolInputValue $InputObject "new_string"
   } else {
-    exit 0
+    Exit-Allow
   }
 
   if ([string]::IsNullOrWhiteSpace($content)) {
-    exit 0
+    Exit-Allow
   }
 
   $secretFindings = New-Object System.Collections.Generic.List[string]
@@ -271,7 +270,7 @@ function Invoke-ScanSecrets {
     Write-Decision "ask" ("Possible secret detected in content: " + (($secretFindings | ForEach-Object { "$_;" }) -join "") + " Review carefully before allowing.")
   }
 
-  exit 0
+  Exit-Allow
 }
 
 function Invoke-BlockDangerousCommands {
@@ -279,7 +278,7 @@ function Invoke-BlockDangerousCommands {
 
   $command = Get-ToolInputValue $InputObject "command"
   if ([string]::IsNullOrWhiteSpace($command)) {
-    exit 0
+    Exit-Allow
   }
 
   if ($command -like "*rm -rf /*" -or $command -like "*rm -rf ~*" -or $command -like "*rm -rf .*") {
@@ -301,7 +300,7 @@ function Invoke-BlockDangerousCommands {
     Write-Decision "deny" "Fork bomb blocked."
   }
 
-  exit 0
+  Exit-Allow
 }
 
 function Invoke-FormatOnSave {
