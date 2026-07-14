@@ -1,0 +1,417 @@
+{
+  "backend/Application/Application.csproj": {
+    "mtime": 1783689823.2542644,
+    "ast_hash": "dfc6143be15ef50b5f0257cd7d222a42",
+    "semantic_hash": ""
+  },
+  "backend/Application/Common/Result.cs": {
+    "mtime": 1783606675.494506,
+    "ast_hash": "5913c3b90089ca2491e4267d926b17ba",
+    "semantic_hash": ""
+  },
+  "backend/Application/DTOs/Dtos.cs": {
+    "mtime": 1783610306.7942922,
+    "ast_hash": "d3d92c588437402eb7b1d28e897765e3",
+    "semantic_hash": ""
+  },
+  "backend/Application/UseCases/CreateConversationUseCase.cs": {
+    "mtime": 1783689923.6618388,
+    "ast_hash": "33c7d99c970e6b942354e7a16e8a18c1",
+    "semantic_hash": ""
+  },
+  "backend/Application/UseCases/GetConversationsUseCase.cs": {
+    "mtime": 1783691018.7398353,
+    "ast_hash": "e9fc531b390fd1143bf226980e3e42a5",
+    "semantic_hash": ""
+  },
+  "backend/Application/UseCases/GetMessagesUseCase.cs": {
+    "mtime": 1783691044.7285008,
+    "ast_hash": "acd35cd3b48308b91dace6cd79ca1082",
+    "semantic_hash": ""
+  },
+  "backend/Application/UseCases/SendMessageUseCase.cs": {
+    "mtime": 1783701453.6439137,
+    "ast_hash": "f603e86bf8a057d7f93d94dea473bcbe",
+    "semantic_hash": ""
+  },
+  "backend/Application/Validators/CreateConversationRequestValidator.cs": {
+    "mtime": 1783697187.7912292,
+    "ast_hash": "bc55e4855d76b2f4c856d81fa5f187aa",
+    "semantic_hash": ""
+  },
+  "backend/Application/Validators/SendMessageRequestValidator.cs": {
+    "mtime": 1783699771.0869334,
+    "ast_hash": "320728e0532fc7c5b0e3aaaba694e798",
+    "semantic_hash": ""
+  },
+  "backend/Chatbot.slnx": {
+    "mtime": 1783518740.2456043,
+    "ast_hash": "575aada2b2d79c316e094bff894e9a1a",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Constants/DefaultUser.cs": {
+    "mtime": 1783518113.7861955,
+    "ast_hash": "4213965df117d52d5364edd777b37d99",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Domain.csproj": {
+    "mtime": 1783453239.0014522,
+    "ast_hash": "46b0780bd56312ea2d1bab391f179e89",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Entities/Conversation.cs": {
+    "mtime": 1783690891.6233907,
+    "ast_hash": "6d0d485c9137c4e1a99871aff0e96ca6",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Entities/Message.cs": {
+    "mtime": 1783518175.8628647,
+    "ast_hash": "5faf8a7b393ceacd3d63c12b360b57c8",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Entities/User.cs": {
+    "mtime": 1783512617.5785236,
+    "ast_hash": "c1a000637654e4ea0cae842422ddc7ac",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Interfaces/IAnthropicService.cs": {
+    "mtime": 1783606499.1149604,
+    "ast_hash": "bd73988770cb6ca64937d78899c659dc",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Interfaces/IConversationRepository.cs": {
+    "mtime": 1783607560.347561,
+    "ast_hash": "c9ec4efc19864ae925cf2b674d0a70f4",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Interfaces/IMessageRepository.cs": {
+    "mtime": 1783606467.0920453,
+    "ast_hash": "811849fe18d667c0d6ab78e74c32ba44",
+    "semantic_hash": ""
+  },
+  "backend/Domain/Interfaces/IUnitOfWork.cs": {
+    "mtime": 1783602481.9468145,
+    "ast_hash": "c828ce5093d8db9a8ee70d49be498cab",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/ChatbotDbContext.cs": {
+    "mtime": 1783700754.5728664,
+    "ast_hash": "be636b599bbbe28e1879546f897dce85",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/ChatbotDbContextFactory.cs": {
+    "mtime": 1783520696.3017025,
+    "ast_hash": "4527f6610a00ad840f07b91c80a40494",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/Migrations/20260708184615_InitialCreate.Designer.cs": {
+    "mtime": 1783536375.966324,
+    "ast_hash": "d26c37910f3f190240943b9830323dbd",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/Migrations/20260708184615_InitialCreate.cs": {
+    "mtime": 1783536375.9581609,
+    "ast_hash": "171f9c99f7def5813fd1e8528a4b2f12",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/Migrations/20260710162820_AddValueGeneratedNeverToIds.Designer.cs": {
+    "mtime": 1783700900.9660206,
+    "ast_hash": "603023abfb9aeee95e8716a4c9ee891a",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/Migrations/20260710162820_AddValueGeneratedNeverToIds.cs": {
+    "mtime": 1783700900.9577186,
+    "ast_hash": "9dca5066e020568bbdc2dd490c2c930e",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/Migrations/ChatbotDbContextModelSnapshot.cs": {
+    "mtime": 1783700900.975291,
+    "ast_hash": "33a72f26fbb6a8d74255bc9b347f62be",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Database/UnitOfWork.cs": {
+    "mtime": 1783608173.370335,
+    "ast_hash": "b50b45b8f153a77f5a5b4a814b5f74f8",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/ExternalServices/AnthropicService.cs": {
+    "mtime": 1783697644.2842357,
+    "ast_hash": "67c5555dbb0ae6e94b3d4b0012271c7b",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Infrastructure.csproj": {
+    "mtime": 1783521036.3353987,
+    "ast_hash": "7a9fce365079e0a901bc11b528ba01bb",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Repositories/ConversationRepository.cs": {
+    "mtime": 1783610006.5940578,
+    "ast_hash": "1a8e0028fddc140b6a10065d5b7bea05",
+    "semantic_hash": ""
+  },
+  "backend/Infrastructure/Repositories/MessageRepository.cs": {
+    "mtime": 1783609992.0520563,
+    "ast_hash": "d983fad3fb15a1664ede58f5a9276c98",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Tests.csproj": {
+    "mtime": 1783454688.0241766,
+    "ast_hash": "053d9669c184e66d2f2d13e3d34d6382",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Unit/Domain/ConversationTests.cs": {
+    "mtime": 1783704237.3978527,
+    "ast_hash": "560d437a822d19a1d64439677aa6586b",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Unit/UseCases/CreateConversationUseCaseTests.cs": {
+    "mtime": 1783775172.967093,
+    "ast_hash": "9f4f09b6574eef2d302337b738ddd929",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Unit/UseCases/GetConversationsUseCaseTests.cs": {
+    "mtime": 1783775552.1840572,
+    "ast_hash": "ace693dd847848ca8f572d23c109d381",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Unit/UseCases/GetMessagesUseCaseTests.cs": {
+    "mtime": 1783775210.2833073,
+    "ast_hash": "03724a0b9e1aa91234d15d3c4d01d48b",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs": {
+    "mtime": 1783775228.7552705,
+    "ast_hash": "56b67bafa604b6629b60379082b4f158",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/Endpoints/ConversationEndpoints.cs": {
+    "mtime": 1783696785.8893526,
+    "ast_hash": "d3a25bb81099f38a3db79fe08086cfe3",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/Filters/ValidationFilter.cs": {
+    "mtime": 1783696948.4154282,
+    "ast_hash": "f84d11fbbc8f4588e7848f8ae598c9d4",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/Middleware/ErrorHandlingMiddleware.cs": {
+    "mtime": 1783693327.5956428,
+    "ast_hash": "cff83d6d9ca4f569c0b2623a4c3c033c",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/Program.cs": {
+    "mtime": 1783699004.8643658,
+    "ast_hash": "cba1ed2073910da66b9974f63d5cc662",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/Properties/launchSettings.json": {
+    "mtime": 1783596545.7516363,
+    "ast_hash": "b73fe630025fbc301a04d227e41b705d",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/WebApi.csproj": {
+    "mtime": 1783698189.5634494,
+    "ast_hash": "14e3c6e09a66acf084f9b0cefe2377c2",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/appsettings.Development.json": {
+    "mtime": 1783701465.6660008,
+    "ast_hash": "804b473502a4c415cf75db61c56c32aa",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/appsettings.json": {
+    "mtime": 1783697623.7137353,
+    "ast_hash": "ef91c69408a9f7485fc5bda267830c99",
+    "semantic_hash": ""
+  },
+  "frontend/components.json": {
+    "mtime": 1783784279.879207,
+    "ast_hash": "d2922b530154b9895e967519bcd21142",
+    "semantic_hash": ""
+  },
+  "frontend/eslint.config.js": {
+    "mtime": 1783878925.351429,
+    "ast_hash": "158ecba57c9091ad255dfce0f80d650b",
+    "semantic_hash": ""
+  },
+  "frontend/package.json": {
+    "mtime": 1783862286.3208852,
+    "ast_hash": "c5ad563e42d1f697cbc0f23199991d4a",
+    "semantic_hash": ""
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1783942019.498924,
+    "ast_hash": "6f514decaf88362bd4e0f6e6c7d6de51",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/ChatHeader.tsx": {
+    "mtime": 1783873992.0892584,
+    "ast_hash": "393aa05660adee5021a82d0c1076fa25",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/ChatInput.tsx": {
+    "mtime": 1783961166.9821322,
+    "ast_hash": "018e9b9008c949ed6808661ff52ab3b1",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/EmptyState.tsx": {
+    "mtime": 1783880668.31969,
+    "ast_hash": "4c9d9812525c32de8cb5cf45154b4cfe",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/ErrorBanner.tsx": {
+    "mtime": 1783877438.6341074,
+    "ast_hash": "f0c28505a6a6849bca6c97fb331efa05",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/MessageBubble.tsx": {
+    "mtime": 1783880310.0875473,
+    "ast_hash": "e9e2467d7d90ccfe035a3d3c32a321cf",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/MessageList.tsx": {
+    "mtime": 1783874584.3224652,
+    "ast_hash": "f4c6cf24774860ff05fb94853e2b971f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/TypingIndicator.tsx": {
+    "mtime": 1783875236.1815186,
+    "ast_hash": "c25f0e1e3ff2f1169461b8b2aad1948c",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/conversation/ConversationListItem.tsx": {
+    "mtime": 1783880723.7029204,
+    "ast_hash": "a398eec76478687d6e69d1294ac28aa6",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/layout/Sidebar.tsx": {
+    "mtime": 1783880624.8890777,
+    "ast_hash": "110a5d8c932463d94a78b328c976302f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/avatar.tsx": {
+    "mtime": 1783784520.7065384,
+    "ast_hash": "8b41492907a73176027427a3f0fd2302",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/button.tsx": {
+    "mtime": 1783784466.890375,
+    "ast_hash": "e04ce5251d6b0dd04020988126c905e9",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/scroll-area.tsx": {
+    "mtime": 1783861417.0473156,
+    "ast_hash": "e8847eaea17da77ac022483421b342b9",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/skeleton.tsx": {
+    "mtime": 1783873612.8201344,
+    "ast_hash": "0e6e825c43d858d98c9903f4da975382",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ui/textarea.tsx": {
+    "mtime": 1783957017.2855518,
+    "ast_hash": "5f804efaf838553a6efff53cfa2d1684",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/format-date.ts": {
+    "mtime": 1783879902.8769696,
+    "ast_hash": "d9bdfe7e5366bd367635df03fa7cfaf6",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/format-message-content.ts": {
+    "mtime": 1783880023.230851,
+    "ast_hash": "da87c3c06c39f61d3d51864f43ad3c79",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/utils.ts": {
+    "mtime": 1783784468.0401456,
+    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
+    "semantic_hash": ""
+  },
+  "frontend/src/main.tsx": {
+    "mtime": 1783781909.4253106,
+    "ast_hash": "787e5a07efeb2bf6209d5937195f2f68",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/api.ts": {
+    "mtime": 1783861278.004161,
+    "ast_hash": "01de9b3eacf0d73b10eb24d166025a09",
+    "semantic_hash": ""
+  },
+  "frontend/src/stores/chat-store.ts": {
+    "mtime": 1783880623.83793,
+    "ast_hash": "7cf3f6a9b6ec3450285242e333787475",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/components/ChatInput.test.tsx": {
+    "mtime": 1783962174.0282803,
+    "ast_hash": "ad2eb67f3ab6d796ea0488958db76f39",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/components/MessageBubble.test.tsx": {
+    "mtime": 1783961958.5490532,
+    "ast_hash": "dcb5cc79105f4f7bd0ffee941742fe6b",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/lib/format-date.test.ts": {
+    "mtime": 1783881807.1634946,
+    "ast_hash": "9419fdd25a95ba88e6f63190dfe99229",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/setup.ts": {
+    "mtime": 1783785005.0699527,
+    "ast_hash": "70b5b57f0e128374dc6837bb37f369a7",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/stores/chat-stores.test.ts": {
+    "mtime": 1783957518.2728617,
+    "ast_hash": "67661e9f5fd80f7a84b1a5b8e5f76fe9",
+    "semantic_hash": ""
+  },
+  "frontend/src/types/api.ts": {
+    "mtime": 1783861297.1468408,
+    "ast_hash": "26da73772fbf673215c5b7a41a9d0bdb",
+    "semantic_hash": ""
+  },
+  "frontend/src/vite-env.d.ts": {
+    "mtime": 1783784780.371372,
+    "ast_hash": "90b58525df0fb9e00dbb0ede6c4e6a7e",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.app.json": {
+    "mtime": 1783785197.4457748,
+    "ast_hash": "b5229d7adb95bf59cae50a2ca1db3a52",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1783785125.4578412,
+    "ast_hash": "d9eb0eba385d6ee4dfd15aa73cb9441e",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.node.json": {
+    "mtime": 1783783661.375928,
+    "ast_hash": "47cad3cead7fa17cdf7753ff99cf5eda",
+    "semantic_hash": ""
+  },
+  "frontend/vite.config.ts": {
+    "mtime": 1783861758.27693,
+    "ast_hash": "416d77c57a7fee3f4d61aad8c4495c9c",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1783539063.7786784,
+    "ast_hash": "660f7113c8ca5976bbd9d483fd0d69cb",
+    "semantic_hash": ""
+  },
+  "frontend/index.html": {
+    "mtime": 1783860894.8368604,
+    "ast_hash": "86980a27b5cabc588098d7090137b67d",
+    "semantic_hash": ""
+  },
+  "frontend/public/logo.png": {
+    "mtime": 1783776779.2102325,
+    "ast_hash": "303d37d173659ad35656716234238d58",
+    "semantic_hash": ""
+  }
+}

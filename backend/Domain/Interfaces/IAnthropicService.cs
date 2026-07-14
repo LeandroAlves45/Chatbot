@@ -9,8 +9,13 @@ namespace Domain.Interfaces;
 public interface IAnthropicService
 {
     /// <summary>
-    /// Envia o histórico de mensagens ao Claude e devolve o texto da resposta
-    /// Chamada síncrona -> aguarda a resposta completa (sem streaming para já)
+    /// Envia o histórico de mensagens ao Claude e devolve os pedaços (chunks)
+    /// de texto da resposta à medida que chegam (streaming).
+    /// Quem consome esta sequência é responsável por acumular o texto completo
+    /// se precisar dele.
     /// </summary>
-    Task<string> CallClaudeAsync(IReadOnlyList<Message> messages, CancellationToken cancellationToken = default);
+    IAsyncEnumerable<string> StreamClaudeAsync(
+        IReadOnlyList<Message> messages,
+        CancellationToken cancellationToken = default
+    );
 }

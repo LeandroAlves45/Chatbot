@@ -12,6 +12,11 @@ import type {
 } from '@/types/api';
 
 /**
+ * Variável privada do store para guardar o controller de streaming ativo.
+ */
+let activeStreamController: AbortController | null = null;
+
+/**
  * Forma completa do store: estado + ações
  */
 export interface ChatState {
@@ -62,8 +67,12 @@ export const useChatStore = create<ChatState>((set, get) => ({
    * Ativa uma conversa e carrega as suas mensagens
    */
   selectConversation: async (id: string) => {
-    // Clique repetido = no-op, evita refetch inútil
+    // Clique repetido = no-op, evita refetch e não cancela o stream atual
     if (id === get().activeConversationId) return;
+
+    // Cancela streaming em curso se o utilizador mudar de conversa a meio
+    activeStreamController?.abort();
+    activeStreamController = null;
 
     // Limpa as mensagens senão o utilizador vê as mensagens da conversa anterior durante o fetch
     set({ activeConversationId: id, messages: [], isLoadingMessages: true, error: null });
@@ -85,6 +94,9 @@ export const useChatStore = create<ChatState>((set, get) => ({
    * A conversa só nasce quando o utilizador envia a primeira mensagem (EmptyState).
    */
   startNewConversation: () => {
+    activeStreamController?.abort();
+    activeStreamController = null;
+
     set({
       activeConversationId: null,
       messages: [],
@@ -114,11 +126,13 @@ export const useChatStore = create<ChatState>((set, get) => ({
   },
 
   /**
-   * Envia mensagem na conversa ativa com update otimista:
-   *         1. mostra já a mensagem do utilizador (id temporário)
-   *         2. mostra TypingIndicator enquanto aguarda o Claude (síncrono, sem streaming)
-   *         3. substitui pela resposta real (userMessage + assistantMessage)
-   *        4. em falha: remove a otimista e relança para o input repor o texto
+   * Envia mensagem na conversa ativa, consumindo a resposta em streaming:
+   *   1. mostra já a mensagem do utilizador (id temporário)
+   *   2. cria uma mensagem "em construção" do assistant (content vazio)
+   *   3. a cada chunk recebido, cresce o content dessa mensagem
+   *   4. quando o streaming termina, substitui as duas mensagens temporárias
+   *      pelas versões reais da BD (userMessage + assistantMessage)
+   *   5. em erro: remove ambas as temporárias e relança para o input repor o texto
    */
   sendMessage: async (content: string) => {
     const conversationId = get().activeConversationId;
@@ -135,45 +149,100 @@ export const useChatStore = create<ChatState>((set, get) => ({
       imageUrl: null,
       createdAt: new Date().toISOString(),
     };
+
+    // 2) Mensagem "em construção" do assistant
+    const assistantDraftId = `streaming-${Date.now()}`;
+    const assistantDraft: MessageResponse = {
+      id: assistantDraftId,
+      role: 'assistant',
+      content: '',
+      imageUrl: null,
+      createdAt: new Date().toISOString(),
+    };
+
     set(state => ({
-      messages: [...state.messages, optimisticMessage],
+      messages: [...state.messages, optimisticMessage, assistantDraft],
       isSending: true,
       error: null,
     }));
+
+    // Permite cancelar o fetch se o utilizador mudar de conversa a meio
+    const controller = new AbortController();
+    activeStreamController = controller;
+    const streamOutcome = { errorMessage: null as string | null };
     
     try {
-      // 2) Espera síncrona: o TypingIndicator está visível via isSending
-      const response = await api.sendMessage(conversationId, { content });
+      // 3) Consome o streaming do Claude
+      await api.sendMessageStream(conversationId, { content }, {
 
-      // 3) Substituir a otimista pelas versões reais da DB
-      if (get().activeConversationId !== conversationId) {
-        set(state => ({
-          isSending: false,
-          conversations: moveToTop(state.conversations, conversationId),
-        }));
+        onChunk: (text) => {
+          // Guard: se entretanto o utilizador mudou de conversa, ignora chunks tardios
+          if (get().activeConversationId !== conversationId) return;
+          set(state => ({
+            messages: state.messages.map(m => 
+              m.id === assistantDraftId 
+                ? { ...m, content: m.content + text }
+                : m
+            ),
+          }))
+        },
+
+        onDone: (response) => {
+          if (get().activeConversationId !== conversationId) {
+            // Mudou de conversa a meio -> só reordena a sidebar, não mexe em 'messages'
+            set(state => ({
+              isSending: false,
+              conversations: moveToTop(state.conversations, conversationId),
+            }));
+            return;
+          }
+
+          set(state => ({
+            messages: [
+              ...state.messages.filter(m =>
+                m.id !== optimisticMessage.id && m.id !== assistantDraftId
+              ),
+              response.userMessage,
+              response.assistantMessage,
+            ],
+            isSending: false,
+            conversations: moveToTop(state.conversations, conversationId),
+          }));
+        },
+
+        onError: (message) => {
+          // 'message' já chega em português da camada services/api
+          // O rollback fica centralizado no catch para também restaurar o input.
+          streamOutcome.errorMessage = message;
+        },
+      }, controller.signal);
+
+      if (streamOutcome.errorMessage) {
+        throw new ApiError(0, streamOutcome.errorMessage);
+      }
+    } catch (err) {
+      // Mudar de conversa cancela o stream de forma esperada; não mostra erro
+      // nem repõe no input o texto de uma conversa que deixou de estar ativa.
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        set({ isSending: false });
         return;
       }
 
-      set(state => ({
-        messages: [
-          ...state.messages.filter(m => m.id !== optimisticMessage.id),
-          response.userMessage,
-          response.assistantMessage,
-        ],
-        isSending: false,
-        // Reordenar a sidebar, esta conversa agora é a mais recente
-        conversations: moveToTop(state.conversations, conversationId),
-      }));
-    } catch (err) {
-      // 4) Rollback da otimista: remove a otimista e relança para o input repor o texto
+      // 4) Erro de rede/fetch em si (não um "onError" do negócio) -> mesmo rollback
       if (get().activeConversationId === conversationId) {
         set(state => ({
-          messages: state.messages.filter(m => m.id !== optimisticMessage.id),
+          messages: state.messages.filter(m =>
+            m.id !== optimisticMessage.id && m.id !== assistantDraftId
+          ),
           error: toErrorMessage(err),
         }));
       }
       set({ isSending: false });
       throw err;
+    } finally {
+      if (activeStreamController === controller) {
+        activeStreamController = null;
+      }
     }
   },
 

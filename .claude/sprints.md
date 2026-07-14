@@ -75,31 +75,42 @@ Duração: 1 semana, 5 a 7 horas
 
 Objectivo: Streaming, imagens e experiência melhorada
 
+### Sprint 2.1 Streaming SSE — CONCLUÍDO (14 jul 2026)
+
 Entrega:
-Streaming de respostas tempo real. Upload e processamento de imagens. Animations. Conversation management (delete, rename). Error handling com feedback claro.
+Streaming SSE end-to-end. Resposta do Claude token-a-token. Persistência antecipada da mensagem do user. Erros traduzidos no frontend. Testes backend + frontend. Smoke test manual na UI confirmado.
+
+Concluído:
+- Backend: `StreamClaudeAsync`, `StreamEvent`, `PrepareAsync` + `StreamAssistantReplyAsync`, endpoint SSE nativo .NET 10
+- Frontend: `sendMessageStream`, store com mensagens otimistas e crescimento incremental
+- `dotnet test` + `npm run test` (72/72) a passar
+
+Sessão: `.claude/memory/Sessions/2026-07-14-sprint2-streaming-sse-completed.md`
+
+### Sprint 2 restante — PENDENTE
+
+Entrega:
+Upload e processamento de imagens. Animations. Conversation management (delete, rename). Toast notifications.
 
 Backend tasks:
-Server-Sent Events para streaming com IAsyncEnumerable
 Image upload com FormData
 Image validation (formato, tamanho)
 PATCH /conversations/{id} para rename
 DELETE /conversations/{id} para delete com cascade
-Error handling robusto com Result pattern
 Logging estruturado
 
 Frontend tasks:
-Fetch com ReadableStream para streaming
 Image upload input
 Motion animations para fade in/out mensagens
 Loading skeletons
 Toast notifications para erros
 Delete/rename conversation UI
 
-Sucesso:
-Resposta aparece palavra por palavra. Imagens carregam. Claude descreve imagens. Animations suaves. Delete funciona. Rename funciona. Erros têm feedback útil.
+Sucesso (quando completo):
+Imagens carregam. Claude descreve imagens. Animations suaves. Delete funciona. Rename funciona.
 
 Dependências:
-Sprint 1 completo. Motion library. Entender streaming HTTP.
+Sprint 2.1 completo. Motion library.
 
 ## Sprint 3 Performance e Cache
 

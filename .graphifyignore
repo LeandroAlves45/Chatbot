@@ -1,0 +1,5 @@
+.claude/
+.cursor/
+node_modules/
+bin/
+obj/

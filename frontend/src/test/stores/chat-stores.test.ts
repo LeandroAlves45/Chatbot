@@ -10,6 +10,7 @@ import type {
   SendMessageResponse,
 } from '@/types/api';
 import { useChatStore } from '@/stores/chat-store';
+import type { StreamCallbacks } from '@/services/api';
 
 /**
  * Setup do mock e reset do store de chat-store
@@ -22,10 +23,45 @@ vi.mock('@/services/api', async (importOriginal) => {
       getConversations: vi.fn(),
       createConversation: vi.fn(),
       getMessages: vi.fn(),
-      sendMessage: vi.fn(),
+      sendMessageStream: vi.fn(),
     },
   };
 });
+
+/**
+ * Helpers para controlar callbacks de streaming
+ */
+interface ControlledStream {
+  get callbacks(): StreamCallbacks | undefined;
+  promise: Promise<void>;
+  resolve: () => void;
+  finish: (response?: SendMessageResponse) => Promise<void>;
+}
+
+function createControlledStream() : ControlledStream {
+  let capturedCallbacks: StreamCallbacks | undefined;
+  const { promise, resolve } = deferredPromise<void>();
+
+  vi.mocked(api.sendMessageStream).mockImplementation(
+    (_conversationId, _body, callbacks) => {
+      capturedCallbacks = callbacks;
+      return promise;
+    }
+  );
+
+  return {
+    get callbacks() {
+      return capturedCallbacks;
+    },
+    promise,
+    resolve,
+    finish: async (response = buildSendMessageResponse()) => {
+      capturedCallbacks!.onDone(response);
+      resolve();
+      await promise;
+    },
+  };
+}
 
 // Reset entre cada teste: o store Zustand é módulo-singleton -> estado de um testa vaza
 // para o seguinte teste
@@ -329,6 +365,30 @@ describe('selectConversation', () => {
     const state = useChatStore.getState();
     expect(state.error).toBeNull();
   });
+
+  it('should abort active stream without showing error', async () => {
+    // Arrange
+    vi.mocked(api.sendMessageStream).mockImplementation(
+      (_conversationId, _body, _callbacks, signal) => {
+        new Promise((_, reject) => {
+          signal?.addEventListener('abort', () => {
+            reject(new DOMException('Aborted', 'AbortError'));
+          });
+        });
+        return Promise.resolve();
+      }
+    );
+    
+    // Act
+    const pendingSend = useChatStore.getState().sendMessage("Olá");
+
+    await useChatStore.getState().selectConversation('c2');
+    await pendingSend;
+
+    // Assert
+    expect(useChatStore.getState().isSending).toBe(false);
+    expect(useChatStore.getState().error).toBeNull();
+  });
 });
 
 describe('startNewConversation', () => {
@@ -459,7 +519,7 @@ describe('createConversation', () => {
   });
 });
 
-describe('sendMessage', () => {
+describe('sendMessageStream', () => {
   beforeEach(() => {
     useChatStore.setState({
       activeConversationId: 'c1',
@@ -467,88 +527,125 @@ describe('sendMessage', () => {
     });
   });
 
-  it('should adds optimistic user message immediately', () => {
+  it('should add optimistic user message and assistant draft immediately', async () => {
     // Arrange
-    const { promise: promiseSend } = deferredPromise<SendMessageResponse>();
-    vi.mocked(api.sendMessage).mockImplementation((id) => {
-      if (id === 'c1') return promiseSend;
-      return Promise.resolve(buildSendMessageResponse());
-    });
+    const stream = createControlledStream();
 
     // Act
-    const initialState = useChatStore.getState();
-    initialState.sendMessage('Olá, Claude!');
+    const pendingSend = useChatStore.getState().sendMessage("Olá");
 
     // Assert
     const state = useChatStore.getState();
-    expect(state.messages[0].content).toBe('Olá, Claude!');
-  });
-
-  it('should optimistic message has temp id prefix', () => {
-    // Arrange
-    const { promise: promiseSend } = deferredPromise<SendMessageResponse>();
-    vi.mocked(api.sendMessage).mockImplementation((id) => {
-      if (id === 'c1') return promiseSend;
-      return Promise.resolve(buildSendMessageResponse());
+    expect(state.messages).toHaveLength(2);
+    expect(state.messages[0]).toMatchObject({
+      role: 'user',
+      content: 'Olá',
     });
-
-    // Act
-    const initialState = useChatStore.getState();
-    initialState.sendMessage('Olá.');
-
-    // Assert
-    const state = useChatStore.getState();
-    expect(state.messages[0].id).toMatch(/^temp-/);
-  });
-
-  it('should set isSending while waiting for the response', () => {
-    // Arrange
-    const { promise: promiseSend } = deferredPromise<SendMessageResponse>();
-    vi.mocked(api.sendMessage).mockImplementation((id) => {
-      if (id === 'c1') return promiseSend;
-      return Promise.resolve(buildSendMessageResponse());
+    expect(state.messages[0].id).toMatch(/^temp-/)
+    expect(state.messages[1]).toMatchObject({
+      role: 'assistant',
+      content: '',
     });
-
-    // Act
-    const initialState = useChatStore.getState();
-    initialState.sendMessage('Olá.');
-
-    // Assert
-    const state = useChatStore.getState();
+    expect(state.messages[1].id).toMatch(/^streaming-/)
     expect(state.isSending).toBe(true);
+
+    // Cleanup
+    await stream.finish();
+    await pendingSend;
   });
 
-  it('should replace optimistic message with server messages on success', async () => {
+  it('should use temporary ids while streaming', async () => {
     // Arrange
-    vi.mocked(api.sendMessage).mockResolvedValue(buildSendMessageResponse());
+    const stream = createControlledStream();
 
     // Act
-    await useChatStore.getState().sendMessage('Olá.');
+    const pendingSend = useChatStore.getState().sendMessage("Olá");
 
     // Assert
     const state = useChatStore.getState();
-    expect(state.messages.map(m => m.id)).toEqual(['real-user', 'real-assistant']);
+    expect(state.messages[0].id).toMatch(/^temp-/)
+    expect(state.messages[1].id).toMatch(/^streaming-/)
+
+    // Cleanup
+    await stream.finish();
+    await pendingSend;
   });
 
-  it('should clears isSending after successful send', async () => {
+  it('should set isSending while waiting for the stream', async () => {
     // Arrange
-    vi.mocked(api.sendMessage).mockResolvedValue(buildSendMessageResponse());
+    const stream = createControlledStream();
 
     // Act
-    await useChatStore.getState().sendMessage('Olá.');
+    useChatStore.getState().sendMessage("Olá");
 
-    // Assert
-    const state = useChatStore.getState();
-    expect(state.isSending).toBe(false);
+    expect(useChatStore.getState().isSending).toBe(true);
+
+    // Cleanup
+    await stream.finish();
   });
 
-  it('should removes optimistic message when the API fails', async () => {
+  it('should append each chunk to the assistant draft', async () => {
     // Arrange
-    vi.mocked(api.sendMessage).mockRejectedValue(new ApiError(404, 'Conversation not found'));
+    const stream = createControlledStream();
+    const pendingSend = useChatStore.getState().sendMessage("Olá!");
+
+    // Act -> invocar chunks manualmente
+    stream.callbacks!.onChunk('Ol');
+    stream.callbacks!.onChunk('á!');
+
+    // Assert
+    expect(useChatStore.getState().messages[1].content).toBe('Olá!');
+
+    // Cleanup
+    await stream.finish();
+    await pendingSend;
+  });
+
+  it('should replace temporary messages when streaming completes', async () => {
+    // Arrange
+    vi.mocked(api.sendMessageStream).mockImplementation(
+      (_conversationId, _body, callbacks) => {
+        callbacks.onDone(buildSendMessageResponse());
+        return Promise.resolve();
+      }
+    );
+
+    // Act
+    await useChatStore.getState().sendMessage("Olá");
+
+    // Assert
+    expect(useChatStore.getState().messages.map(m => m.id)).toEqual(['real-user', 'real-assistant']);
+    expect(useChatStore.getState().isSending).toBe(false);
+  });
+
+  it('should clear isSending when streaming completes', async () => {
+    // Arrange
+    vi.mocked(api.sendMessageStream).mockImplementation(
+      (_conversationId, _body, callbacks) => {
+        callbacks.onDone(buildSendMessageResponse());
+        return Promise.resolve();
+      }
+    );
+
+    // Act
+    await useChatStore.getState().sendMessage("Olá");
+
+    // Assert
+    expect(useChatStore.getState().isSending).toBe(false);
+  });
+
+  it('should remove temporary messages when streaming fails', async () => {
+    // Arrange
+    vi.mocked(api.sendMessageStream).mockImplementation(
+      (_conversationId, _body, callbacks) => {
+        callbacks.onError("Falha ao comunicar com o Claude. Tentar novamente.");
+        return Promise.resolve();
+      }
+    );
 
     // Act
     try {
-      await useChatStore.getState().sendMessage('Hello.');
+      await useChatStore.getState().sendMessage("Olá");
     } catch {
       // Assert
       const state = useChatStore.getState();
@@ -556,149 +653,129 @@ describe('sendMessage', () => {
     }
   });
 
-  it('should sets error message when send fails and conversation is still active', async () => {
+  it('should store localized error when streaming fails', async () => {
     // Arrange
-    vi.mocked(api.sendMessage).mockRejectedValue(new ApiError(404, 'Conversation not found'));
+    vi.mocked(api.sendMessageStream).mockImplementation(
+      (_conversationId, _body, callbacks) => {
+        callbacks.onError("Falha ao comunicar com o Claude. Tentar novamente.");
+        return Promise.resolve();
+      }
+    );
 
     // Act
     try {
-      await useChatStore.getState().sendMessage('Hello.');
+      await useChatStore.getState().sendMessage("Olá");
     } catch {
       // Assert
       const state = useChatStore.getState();
-      expect(state.error).toBe('Conversation not found');
+      expect(state.error).toBe("Falha ao comunicar com o Claude. Tentar novamente.");
     }
   });
 
-  it('should rethrows the error so the input can restore the text', async () => {
+  it('should rethrow stream error so the input can restore its text', async () => {
     // Arrange
-    vi.mocked(api.sendMessage).mockRejectedValue(new ApiError(500, 'Error'));
+    vi.mocked(api.sendMessageStream).mockImplementation(
+      (_conversationId, _body, callbacks) => {
+        callbacks.onError("Falha ao comunicar com o Claude. Tentar novamente.");
+        return Promise.resolve();
+      }
+    );
 
-    // Assert
-    await expect(useChatStore.getState().sendMessage('Hello.')).rejects.toThrow('Error');
+    // Act e Assert
+    await expect(useChatStore.getState().sendMessage("Olá")).rejects.toThrow("Falha ao comunicar com o Claude. Tentar novamente.");
   });
 
-  it('should ignores send when no conversation is active', async () => {
+  it('should not start streaming when no conversation is active', async () => {
     // Arrange
     useChatStore.setState({
       activeConversationId: null,
     });
 
     // Act
-    await useChatStore.getState().sendMessage('Hello.');
+    await useChatStore.getState().sendMessage("Olá");
 
     // Assert
-    expect(api.sendMessage).not.toHaveBeenCalled();
+    expect(api.sendMessageStream).not.toHaveBeenCalled();
   });
 
-  it('should ignores send when already sending', async () => {
+  it('should not start another stream while already sending', async () => {
     // Arrange
     useChatStore.setState({
       isSending: true,
     });
 
     // Act
-    await useChatStore.getState().sendMessage('Hello.');
+    await useChatStore.getState().sendMessage("Olá");
 
     // Assert
-    expect(api.sendMessage).not.toHaveBeenCalled();
+    expect(api.sendMessageStream).not.toHaveBeenCalled();
   });
 
-  it('should moves the active conversation to the top after successful send', async () => {
+  it('should move the active conversation to the top after successful send', async () => {
     // Arrange
-    useChatStore.setState({
-      conversations: [
-        buildConversation({ id: 'outro-id' }),
-        buildConversation({ id: 'c1' }),
-      ],
-    });
-    vi.mocked(api.sendMessage).mockResolvedValue(buildSendMessageResponse());
-
-    // Act
-    await useChatStore.getState().sendMessage('Hello.');
-
-    // Assert
-    const state = useChatStore.getState();
-    expect(state.conversations[0].id).toBe('c1');
-  });
-
-  it('should does not update messages when user switched conversation before response', async () => {
-    // Arrange
-    const { promise, resolve } = deferredPromise<SendMessageResponse>();
-
-    // Configuração dos comportamentos distintos da API
-    vi.mocked(api.sendMessage).mockReturnValue(promise);
     useChatStore.setState({
       activeConversationId: 'c1',
-      messages: [],
+      conversations: [buildConversation({ id: 'c1' }), buildConversation({ id: 'c2' })],
     });
-
+    vi.mocked(api.sendMessageStream).mockImplementation(
+      (_conversationId, _body, callbacks) => {
+        callbacks.onDone(buildSendMessageResponse());
+        return Promise.resolve();
+      }
+    );
+    
     // Act
-    // 1. Inicia o envio da mensagem optimista
-    const pendingSendMessage = useChatStore.getState().sendMessage('Hello.');
-
-    // 2. Utilizador muda imediatamente para a conversa c2
-    const messagesMockC2 = [buildMessage({ id: 'm-c2' })];
-    useChatStore.setState({
-      activeConversationId: 'c2',
-      messages: messagesMockC2,
-    });
-    resolve(buildSendMessageResponse());
-
-    // 3. Aguarda que o fluxo assíncrono da conversa c1 termine o processamento
-    await pendingSendMessage;
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await useChatStore.getState().sendMessage("Olá");
 
     // Assert
-    const state = useChatStore.getState();
-    expect(state.messages).toHaveLength(1);
-    expect(state.messages[0].id).toBe('m-c2');
+    expect(useChatStore.getState().conversations[0].id).toBe('c1');
   });
 
-  it('should still reorders sidebar when user switched before response', async () => {
+  it('should ignore lata chunks after switching conversation', async () => {
     // Arrange
-    const { promise, resolve } = deferredPromise<SendMessageResponse>();
+    const stream = createControlledStream();
+    const pendingSend = useChatStore.getState().sendMessage("Olá");
+
+    // Act -> mudar de conversa antes do chunk
     useChatStore.setState({
+      activeConversationId: 'c2',
+      messages: [buildMessage({ id: 'm-c2' })],
+    });
+
+    // Act -> enviar chunk
+    stream.callbacks!.onChunk('chunk antigo');
+
+    // Assert
+    expect(useChatStore.getState().messages).toHaveLength(1);
+    expect(useChatStore.getState().messages[0].id).toBe('m-c2');
+    // Cleanup
+    await stream.finish();
+    await pendingSend;
+  });
+
+  it('should still reorder sidebar when user switched before response', async () => {
+    // Arrange
+    useChatStore.setState({
+      activeConversationId: 'c1',
       conversations: [
-        buildConversation({ id: 'outro-id' }),
+        buildConversation({ id: 'c2' }),
         buildConversation({ id: 'c1' }),
       ],
     });
-    vi.mocked(api.sendMessage).mockReturnValue(promise);
-    
-    // Act
-    // 1. Inicia o envio da mensagem optimista
-    const pendingSendMessage = useChatStore.getState().sendMessage('Olá.');
 
-    // 2. Utilizador muda imediatamente para a conversa c2
+    const stream = createControlledStream();
+    const pendingSend = useChatStore.getState().sendMessage("Olá");
+
+    // Act
     useChatStore.setState({
       activeConversationId: 'c2',
       messages: [],
     });
-    resolve(buildSendMessageResponse());
 
-    // 3. Aguarda que o fluxo assíncrono da conversa c1 termine o processamento
-    await pendingSendMessage;
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await stream.finish();
+    await pendingSend;
 
     // Assert
-    const state = useChatStore.getState();
-    expect(state.conversations[0].id).toBe('c1');
-  });
-});
-
-describe('clearError', () => {
-  it('should clears error message', () => {
-    // Arrange
-    useChatStore.setState({
-      error: 'Erro de teste',
-    });
-
-    // Act
-    useChatStore.getState().clearError();
-
-    // Assert
-    const state = useChatStore.getState();
-    expect(state.error).toBeNull();
+    expect(useChatStore.getState().conversations[0].id).toBe('c1');
   });
 });

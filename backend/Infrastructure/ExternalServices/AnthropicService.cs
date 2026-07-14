@@ -1,6 +1,6 @@
-using System;
-using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Domain.Interfaces;
+using Domain.Entities;
 using Microsoft.Extensions.Configuration;
 using Anthropic;
 using Anthropic.Core;
@@ -11,7 +11,8 @@ namespace Infrastructure.ExternalServices;
 
 /// <summary>
 /// Implementação IAnthropicService usando SDK oficial Anthropic
-/// Chamada síncrona: aguarda a resposta completa do Claude (sem streaming para já)
+/// Streaming: emite o texto da resposta à medida que o Claude a gera,
+/// em vez de esperar pela resposta completa
 /// </summary>
 public class AnthropicService : IAnthropicService
 {
@@ -42,9 +43,9 @@ public class AnthropicService : IAnthropicService
     }
 
     /// <inheritdoc />
-    public async Task<string> CallClaudeAsync(
+    public async IAsyncEnumerable<string> StreamClaudeAsync(
         IReadOnlyList<DomainMessage> messages,
-        CancellationToken cancellationToken = default
+        [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
         // Converte as entidades de Domain para o formato esperado pelo SDK
@@ -56,42 +57,30 @@ public class AnthropicService : IAnthropicService
             })
             .ToList();
 
-        try
+        var parameters = new MessageCreateParams
         {
-            var parameters = new MessageCreateParams
+            Model = _model,
+            MaxTokens = 4096,
+            Messages = anthropicMessages
+        };
+
+        // CreateStreaming devolve diretamente IAsyncEnumerable<RawMessageStreamEvent>.
+        // Não existe Stream=true. Como a sequência é lazy, falhas antes do primeiro
+        // chunk e falhas a meio surgem durante a iteração e propagam para SafelyStream
+        // no SendMessageUseCase, que remove os detalhes internos do SDK.
+
+        var sdkEvents = _anthropicClient.Messages.CreateStreaming(parameters, cancellationToken);
+
+        await foreach (var evt in sdkEvents.WithCancellation(cancellationToken))
+        {
+            // O SDK devolve vários tipos de evento (message_start, content_block_start,
+            // content_block_delta, content_block_stop, message_stop, ...).
+            // Só nos interessa o delta de texto — os outros tipos, ignora (continue).
+            if (evt.TryPickContentBlockDelta(out var deltaEvent)
+                && deltaEvent.Delta.TryPickText(out var textDelta))
             {
-                Model = _model,
-                MaxTokens = 4096,
-                Messages = anthropicMessages
-            };
-
-            var response = await _anthropicClient.Messages.Create(parameters, cancellationToken);
-
-            // A resposta do SDK vem em blocos de conteúdo (texto, imagens, etc.)
-            // Para o MVP só tratamos texto —> concatena os blocos de texto
-            var textBlocks = response.Content
-                .Select(c => c.Match(
-                    text => text.Text,
-                    thinking => (string?)null,
-                    redactedThinking => (string?)null,
-                    toolUse => (string?)null,
-                    serverToolUse => (string?)null,
-                    webSearchResult => (string?)null,
-                    webFetchResult => (string?)null,
-                    codeExecResult => (string?)null,
-                    bashExecResult => (string?)null,
-                    textEditorResult => (string?)null,
-                    toolSearchResult => (string?)null,
-                    containerUpload => (string?)null
-                ))
-                .Where(text => text is not null);
-
-            return string.Join(string.Empty, textBlocks);
-        }
-        catch (Exception ex)
-        {
-            // Não expor detalhes internos do erro da Anthropic ao cliente final
-            throw new InvalidOperationException("Failed to communicate with Claude", ex);
+                yield return textDelta.Text;
+            }
         }
     }
 }

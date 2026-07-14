@@ -2,6 +2,8 @@ using Application.UseCases;
 using Application.DTOs;
 using Application.Common;
 using WebApi.Filters;
+using System.Net.ServerSentEvents;
+using System.Runtime.CompilerServices;
 
 namespace WebApi.Endpoints;
 
@@ -59,14 +61,72 @@ public static class ConversationEndpoints
             Guid id,
             SendMessageRequest request,
             SendMessageUseCase useCase,
+            HttpContext httpContext,
             CancellationToken cancellationToken
         ) =>
         {
-            var result = await useCase.ExecuteAsync(id, request, cancellationToken);
-            return result.IsSuccess
-                ? Results.Ok(result.Value)
-                : Results.NotFound(new { error = result.ErrorMessage });
+            // Fase 1: preparação. Ainda é JSON normal — se falhar, devolvemos
+            // 404 como sempre, SEM termos escrito nenhum header de streaming ainda.
+            var preparationResult = await useCase.PrepareAsync(id, request, cancellationToken);
+
+            if (!preparationResult.IsSuccess)
+            {
+                return Results.NotFound(new { error = preparationResult.ErrorMessage });
+            }
+
+            // Fase 2: a partir daqui, sabemos que vamos streamar.
+            // O result nativo define Content-Type, cache headers, buffering e flush.
+            // "no" significa que evita buffering em proxies que o reconheçam.
+            httpContext.Response.Headers["X-Accel-Buffering"] = "no";
+
+            var sseEvents = ToSseStreamAsync(
+                useCase.StreamAssistantReplyAsync(preparationResult.Value, cancellationToken),
+                cancellationToken
+            );
+
+            return TypedResults.ServerSentEvents(sseEvents);
         })
         .AddEndpointFilter<ValidationFilter<SendMessageRequest>>();
+    }
+
+    /// <summary>
+    /// Converte a sequência da Application numa sequência de itens SSE nativos.
+    /// O tipo object permite que chunk, done e error tenham payloads JSON diferentes,
+    /// mantendo uma única sequência IAsyncEnumerable<SseItem<object>>.
+    /// </summary>
+    private static async IAsyncEnumerable<SseItem<object>> ToSseStreamAsync(
+        IAsyncEnumerable<StreamEvent<SendMessageResponse>> events,
+        [EnumeratorCancellation] CancellationToken cancellationToken
+    )
+    {
+        await foreach (var streamEvent in events.WithCancellation(cancellationToken))
+        {
+            var (eventName, payload) = ToSseItem(streamEvent);
+            yield return new SseItem<object>(payload, eventName);
+        }
+    }
+
+    /// <summary>
+    /// Traduz um StreamEvent da Application layer no par (nome do evento SSE, payload a serializar).
+    /// Fronteira explícita entre "conceito de domínio" (StreamEvent) e "conceito de transporte" (SSE) —
+    /// é só aqui, na WebApi, que sabemos que "Chunk" se chama "chunk" no protocolo SSE.
+    /// </summary>
+    private static (string EventName, object Payload) ToSseItem(
+        StreamEvent<SendMessageResponse> streamEvent)
+    {
+        return streamEvent.Kind switch
+        {
+            StreamEventKind.Chunk => ("chunk", new { text = streamEvent.ChunkText }),
+            StreamEventKind.Done => ("done", streamEvent.DonePayload!),
+            StreamEventKind.Error => ("error", new
+            {
+                error = new
+                {
+                    code = "STREAM_FAILED",
+                    message = streamEvent.ErrorMessage ?? "Failure to communicate with Claude"
+                }
+            }),
+            _ => throw new InvalidOperationException("StreamEventKind unknown")
+        };
     }
 }

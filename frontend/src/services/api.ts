@@ -13,6 +13,47 @@ import type {
 } from '@/types/api';
 
 /**
+ * Traduz erros técnicos do backend para português de Portugal.
+ */
+const HTTP_ERROR_MESSAGES: Readonly<Partial<Record<number, string>>> = {
+  400: 'Os dados fornecidos são inválidos.',
+  404: 'A conversa não foi encontrada.',
+  500: 'O servidor encontrou um erro inesperado. Tenta novamente.',
+};
+
+const STREAM_ERROR_MESSAGES: Readonly<Partial<Record<string, string>>> = {
+  STREAM_FAILED: 'Falha ao comunicar com o Claude. Tenta novamente.',
+};
+
+/**
+ * Converte um status HTTP numa mensagem segura em português para o utilizador.
+ * O texto recebido do backend é técnico e não é apresentado diretamente,
+ * porque segue a convenção interna em inglês.
+ */
+function toHttpErrorMessage(status: number): string {
+  return HTTP_ERROR_MESSAGES[status] ?? 'Ocorreu um erro inesperado. Tenta novamente.';
+}
+
+/**
+ * Converte o código estável de um evento SSE numa mensagem em português.
+ * A UI depende do code, não do texto técnico do backend.
+ */
+function toStreamErrorMessage(code: string): string {
+  return STREAM_ERROR_MESSAGES[code]
+    ?? 'O streaming foi interrompido. Tenta novamente.';
+}
+
+/**
+ * Callbacks invocados durante o streaming de uma resposta do Claude.
+ * onChunk pode ser chamado várias vezes; onDone ou onError são sempre
+ * a última chamada (mutuamente exclusivos — nunca os dois).
+ */
+export interface StreamCallbacks {
+  onChunk: (text: string) => void;
+  onDone: (response: SendMessageResponse) => void;
+  onError: (message: string) => void;
+}
+/**
  * Erro lançado quando a API responde com status não-2xx
  * (ex.: POST /api/conversations devolve 201 em sucesso).
  * Transporta o status HTTP e a mensagem de erro do backend. ({ error })
@@ -44,17 +85,10 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    let errorMessage = 'Ocorreu um erro inesperado';
-    try {
-      const body = await response.json();
-      if (body.error) {
-        errorMessage = body.error;
-      }
-    } catch {
-      // Body não-JSON (ex.: servidor caiu a meio) — mantém a mensagem default
-      // em vez de mascarar o erro original com um SyntaxError de parsing
-    }
-    throw new ApiError(response.status, errorMessage);
+    throw new ApiError(
+      response.status,
+      toHttpErrorMessage(response.status)
+    );
   }
 
   return response.json() as Promise<T>;
@@ -88,23 +122,91 @@ export async function getMessages(conversationId: string): Promise<MessageRespon
 }
 
 /**
- * POST /api/conversations/{id}/messages
- * Envia uma nova mensagem e espera pela resposta do LLM
- * Sprint 2 será em streaming, neste momento é síncrono
+ * POST /api/conversations/{id}/messages, consumido como stream SSE.
+ * Envia uma nova mensagem e espera pela resposta do LLM em streaming.
  */
-export async function sendMessage(
+export async function sendMessageStream(
   conversationId: string,
-  body: SendMessageRequest
-): Promise<SendMessageResponse> {
-  return request<SendMessageResponse>(`/api/conversations/${conversationId}/messages`, {
+  body: SendMessageRequest,
+  callbacks: StreamCallbacks,
+  signal?: AbortSignal
+): Promise<void> {
+
+  const response = await fetch(`${BASE_URL}/api/conversations/${conversationId}/messages`, {
     method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    signal,
   });
+
+  if (!response.ok) {
+    // Falha ANTES do streaming começar (404 conversa não encontrada, 400 validação)
+    // —> ainda é JSON normal, mas a UI não mostra o texto técnico do backend.
+    callbacks.onError(toHttpErrorMessage(response.status));
+    return;
+  }
+
+  if (!response.body) {
+    throw new ApiError(0, 'O servidor não devolveu um stream válido.');
+  }
+
+  // A partir daqui, o corpo é text/event-stream -> parsing manual
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    // stream: true -> lida corretamente com caracteres multi-byte cortados a meio entre chunks de rede
+    buffer += decoder.decode(value, { stream: true });
+
+    // Um bloco SSE completo termina em "\n\n" -> pode haver mais que um
+    // bloco completo no buffer de uma vez, ou nenhum ainda.
+    while (buffer.includes('\n\n')) {
+      const endIndex = buffer.indexOf('\n\n');
+      const bruteBlock = buffer.slice(0, endIndex);
+      buffer = buffer.slice(endIndex + 2);
+
+      const { event, data } = parseSseBlock(bruteBlock);
+      const payload = JSON.parse(data);
+
+      if (event === 'chunk') {
+        callbacks.onChunk(payload.text);
+      } else if (event === 'done') {
+        callbacks.onDone(payload);
+        return;
+      } else if (event === 'error') {
+        callbacks.onError(toStreamErrorMessage(payload.error.code));
+        return;
+      }
+    }
+  }
+}
+
+/**
+ * Faz o parsing de um bloco SSE bruto ("event: X\ndata: Y") nas suas duas
+ * partes. Função privada do módulo, testável isoladamente.
+ */
+function parseSseBlock(bruteBlock: string): { event: string, data: string } {
+
+  const lines = bruteBlock.split('\n');
+  let event = '';
+  let data = '';
+
+  for (const line of lines) {
+    if (line.startsWith('event:')) {
+      event = line.slice(7);
+    } else if (line.startsWith('data:')) {
+      data = line.slice(6);
+    }
+  }
+
+  return { event, data };
 }
 
 /**
  * Export agregado da camada API.
- * o store consome `api.sendMessage(...)` e os testes fazem
- * vi.mock('@/services/api') substituindo este objeto de uma só vez.
  */
-export const api = { getConversations, createConversation, getMessages, sendMessage };
+export const api = { getConversations, createConversation, getMessages, sendMessageStream };

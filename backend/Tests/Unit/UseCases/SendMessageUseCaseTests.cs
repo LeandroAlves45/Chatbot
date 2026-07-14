@@ -1,101 +1,285 @@
-using Xunit;
-using Moq;
+using Application.Common;
 using Application.UseCases;
 using Application.DTOs;
 using Domain.Interfaces;
 using Domain.Entities;
+using Xunit;
+using Moq;
+using System.Runtime.CompilerServices;
 
 namespace Tests.Unit.UseCases;
 
 public class SendMessageUseCaseTests
 {
-    [Fact]
-    public async Task ExecuteAsync_WithNoConversation_ShouldReturnResultFailureWithMessage()
+    // Preparação: mocks das dependências
+    private readonly Mock<IConversationRepository> mockRepo = new();
+    private readonly Mock<IUnitOfWork> mockUnitOfWork = new();
+    private readonly Mock<IAnthropicService> mockAnthropic = new();
+
+    // ─────────────────────────────────────────────
+    // Helpers
+    // ─────────────────────────────────────────────
+
+    private static Conversation CreateConversation() => new()
     {
-        // Arrange
-        var mockRepo = new Mock<IConversationRepository>();
-        var mockUnitOfWork = new Mock<IUnitOfWork>();
+        Id = Guid.NewGuid(),
+        UserId = Guid.NewGuid(),
+        Title = "Test Conversation",
+        Messages = [],
+        CreatedAt = DateTime.UtcNow,
+        UpdatedAt = DateTime.UtcNow
+    };
 
-        // Configura o método GetByIdAsync para retornar null
-        mockRepo.Setup(repo => repo.GetByIdAsync(
-            It.IsAny<Guid>(),
-            It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Conversation?)null);
+    private SendMessageUseCase CreateUseCase() => new(
+        mockRepo.Object,
+        mockAnthropic.Object,
+        mockUnitOfWork.Object
+    );
 
-        // Cria o mock do Repository de Anthropic
-        var mockAnthropic = new Mock<IAnthropicService>();
-
-        // Cria o UseCase real, injetando as 3 dependências do construtor
-        var useCase = new SendMessageUseCase(mockRepo.Object, mockAnthropic.Object, mockUnitOfWork.Object);
-
-        // Act
-        var result = await useCase.ExecuteAsync(Guid.NewGuid(), new SendMessageRequest("Hello", null));
-
-        // Assert
-        Assert.False(result.IsSuccess);
-        // Verifica que result.ErrorMessage contém "not found"
-        Assert.Contains("not found", result.ErrorMessage);
-        // Verifica que o mock do Repository de Anthropic nunca foi chamado com CallClaudeAsync
-        mockAnthropic.Verify(anthropic => anthropic.CallClaudeAsync(
-            It.IsAny<IReadOnlyList<Message>>(),
-            It.IsAny<CancellationToken>()),
-            Times.Never);
-    }
-
-    [Fact]
-    public async Task ExecuteAsync_WithConversation_ShouldCallAnthropicAndPersistBothMessages()
+    private async Task<SendMessageUseCase.StreamPreparation> PrepareValidAsync(
+        SendMessageUseCase useCase,
+        Conversation conversation)
     {
-        // Arrange
-        var conversation = new Conversation
-        {
-            Id = Guid.NewGuid(),
-            UserId = Guid.NewGuid(),
-            Title = "Test Conversation",
-            Messages = new List<Message>(),
-            UpdatedAt = DateTime.UtcNow
-        };
-
-        var mockRepo = new Mock<IConversationRepository>();
-
-        // Mock do UnitOfWork
-        var mockUnitOfWork = new Mock<IUnitOfWork>();
-
-        // Configura o método GetByIdAsync para retornar a conversa
-        mockRepo.Setup(repo => repo.GetByIdAsync(
-            conversation.Id,
-            It.IsAny<CancellationToken>()))
+        mockRepo
+            .Setup(repo => repo.GetByIdAsync(conversation.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(conversation);
 
-        // Cria o mock do Repository de Anthropic
-        var mockAnthropic = new Mock<IAnthropicService>();
+        mockUnitOfWork
+            .Setup(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(1);
 
-        // Configura o método CallClaudeAsync para retornar uma resposta
-        mockAnthropic.Setup(anthropic => anthropic.CallClaudeAsync(
-            It.IsAny<IReadOnlyList<Message>>(),
-            It.IsAny<CancellationToken>()))
-            .ReturnsAsync("Claude Response");
+        var result = await useCase.PrepareAsync(
+            conversation.Id,
+            new SendMessageRequest("Hello, world!", null),
+            CancellationToken.None);
 
-        // Cria o UseCase real, injetando os mocks das 3 dependências
-        var useCase = new SendMessageUseCase(
-            mockRepo.Object,
-            mockAnthropic.Object,
-            mockUnitOfWork.Object
-        );
+        return result.Value!;
+    }
+
+    private static async IAsyncEnumerable<string> FakeStream(
+        IReadOnlyList<string> chunks,
+        int? failAtIndex = null,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default
+    )
+    {
+        for (var index = 0; index <= chunks.Count; index++)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (failAtIndex == index)
+            {
+                throw new InvalidOperationException("Anthropic SDK secret");
+            }
+
+            if (index == chunks.Count)
+                yield break;
+
+            await Task.Yield();
+            yield return chunks[index];
+        }
+    }
+
+    private static async Task<IReadOnlyList<T>> CollectAsync<T>(IAsyncEnumerable<T> source)
+    {
+        var items = new List<T>();
+        await foreach (var item in source)
+        {
+            items.Add(item);
+        }
+        return items;
+    }
+
+
+    // ─────────────────────────────────────────────
+    // PrepareAsync
+    // ─────────────────────────────────────────────
+    [Fact]
+    public async Task PrepareAsync_WithNonExistingConversation_ShouldReturnFailure()
+    {
+        // Arrange
+        var conversationId = Guid.NewGuid();
+        mockRepo
+            .Setup(repo => repo.GetByIdAsync(conversationId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Conversation?)null);
+
+        var useCase = CreateUseCase();
 
         // Act
-        var result = await useCase.ExecuteAsync(
-            conversation.Id, new SendMessageRequest("Hello", null),
+        var result = await useCase.PrepareAsync(
+            conversationId,
+            new SendMessageRequest("Hello, world!", null),
             CancellationToken.None
         );
 
-        // Assert
-        Assert.True(result.IsSuccess);
-        Assert.NotNull(result.Value); // Informa o compilador e o teste que o Value não é nulo daqui para a frente
-        Assert.Contains("Hello", result.Value.UserMessage.Content);
-        Assert.Contains("Claude Response", result.Value.AssistantMessage.Content);
-        // Verifica se conversation.Messages tem contagem de 2 mensagens
-        Assert.Equal(2, conversation.Messages.Count);
-        // Verifica que o UnitOfWork foi chamado exatamente uma vez com SaveChangesAsync
+        // Assert -> resultado observável, sem testar detalhes
+        Assert.False(result.IsSuccess);
+    }
+
+    [Fact]
+    public async Task PrepareAsync_MustPersistUserMessage_ToTheRecordedConversation()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+
+        // Act
+        await PrepareValidAsync(useCase, conversation);
+
+        // Assert -> Verifica o estado da entidade, não apenas uma chamada ao mock
+        Assert.Collection(
+            conversation.Messages,
+            message =>
+            {
+                Assert.Equal("user", message.Role);
+                Assert.Equal("Hello, world!", message.Content);
+            }
+        );
+    }
+
+    [Fact]
+    public async Task PrepareAsync_MustPersistUserMessage_BeforeReturning()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+
+        // Act
+        await PrepareValidAsync(useCase, conversation);
+
+        // Assert -> neste teste a gravação antecipada é o comportamento esperado
         mockUnitOfWork.Verify(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    // ─────────────────────────────────────────────
+    // StreamAssistantReplyAsync — caminho feliz
+    // ─────────────────────────────────────────────
+    [Fact]
+    public async Task StreamAssistantReplyAsync_HappyPath_ShouldEmitChunksAndFinishWithDone()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+        var preparation = await PrepareValidAsync(useCase, conversation);
+
+        mockAnthropic
+            .Setup(anthropic => anthropic.StreamClaudeAsync(
+                It.IsAny<IReadOnlyList<Message>>(),
+                It.IsAny<CancellationToken>()
+            ))
+            .Returns(FakeStream(["Hello", " ", "world!"]));
+
+        // Act
+        var events = await CollectAsync(useCase.StreamAssistantReplyAsync(preparation));
+
+        // Assert
+        Assert.Collection(
+            events,
+            streamEvent =>
+            {
+                Assert.Equal(StreamEventKind.Chunk, streamEvent.Kind);
+                Assert.Equal("Hello", streamEvent.ChunkText);
+            },
+            streamEvent =>
+            {
+                Assert.Equal(StreamEventKind.Chunk, streamEvent.Kind);
+                Assert.Equal(" ", streamEvent.ChunkText);
+            },
+            streamEvent =>
+            {
+                Assert.Equal(StreamEventKind.Chunk, streamEvent.Kind);
+                Assert.Equal("world!", streamEvent.ChunkText);
+            },
+            streamEvent =>
+            {
+                Assert.Equal(StreamEventKind.Done, streamEvent.Kind);
+                Assert.Equal(
+                    "Hello world!",
+                    streamEvent.DonePayload!.AssistantMessage.Content);
+            });
+    }
+
+    [Fact]
+    public async Task StreamAssistantReplyAsync_HappyPath_MustPersistAssistantMessage()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+        var preparation = await PrepareValidAsync(useCase, conversation);
+
+        mockAnthropic
+            .Setup(anthropic => anthropic.StreamClaudeAsync(
+                It.IsAny<IReadOnlyList<Message>>(),
+                It.IsAny<CancellationToken>()
+            ))
+            .Returns(FakeStream(["Claude Message"]));
+
+        // Ignora a primeira gravação, que pertence a PrepareAsync
+        mockUnitOfWork.Invocations.Clear();
+
+        // Act -> consumir até ao fim é obrigatório, async iterators são lazy
+        await CollectAsync(useCase.StreamAssistantReplyAsync(preparation));
+
+        // Assert
+        mockUnitOfWork.Verify(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    // ─────────────────────────────────────────────
+    // StreamAssistantReplyAsync — falha a meio
+    // ─────────────────────────────────────────────
+    [Fact]
+    public async Task StreamAssistantReplyAsync_WithFailure_ShouldEmitErrorIfFinishedInTheMiddle()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+        var preparation = await PrepareValidAsync(useCase, conversation);
+
+        mockAnthropic
+            .Setup(anthropic => anthropic.StreamClaudeAsync(
+                It.IsAny<IReadOnlyList<Message>>(),
+                It.IsAny<CancellationToken>()
+            ))
+            .Returns(FakeStream(["First", "Second"], failAtIndex: 2));
+
+        // Act
+        var events = await CollectAsync(useCase.StreamAssistantReplyAsync(preparation));
+
+        // Assert -> os detalhes "Anthropic SDK secret" nunca atravessam a boundary
+        Assert.Collection(
+            events,
+            streamEvent => Assert.Equal("First", streamEvent.ChunkText),
+            streamEvent => Assert.Equal("Second", streamEvent.ChunkText),
+            streamEvent =>
+            {
+                Assert.Equal(StreamEventKind.Error, streamEvent.Kind);
+                Assert.Equal(
+                    "Failure to communicate with Claude",
+                    streamEvent.ErrorMessage);
+            });
+    }
+
+    [Fact]
+    public async Task StreamAssistantReplyAsync_WithFailure_ShouldNotPersistAssistantMessage()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+        var preparation = await PrepareValidAsync(useCase, conversation);
+
+        mockAnthropic
+            .Setup(anthropic => anthropic.StreamClaudeAsync(
+                It.IsAny<IReadOnlyList<Message>>(),
+                It.IsAny<CancellationToken>()
+            ))
+            .Returns(FakeStream(["Partial"], failAtIndex: 1));
+
+        // Ignora a primeira gravação, que pertence a PrepareAsync
+        mockUnitOfWork.Invocations.Clear();
+
+        // Act
+        await CollectAsync(useCase.StreamAssistantReplyAsync(preparation));
+
+        // Assert -> nenhuma segunda gravação depois da falha
+        mockUnitOfWork.Verify(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 }
