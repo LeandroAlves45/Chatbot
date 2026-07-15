@@ -58,6 +58,7 @@ try
     builder.Services.AddScoped<IConversationRepository, ConversationRepository>();
     builder.Services.AddScoped<IMessageRepository, MessageRepository>();
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+    builder.Services.AddScoped<IImageStorageService, LocalImageStorageService>();
 
     // Serviço Externo: sem estado, entre pedidos, pode ser Scoped também
     builder.Services.AddScoped<IAnthropicService, AnthropicService>();
@@ -67,10 +68,13 @@ try
     builder.Services.AddScoped<SendMessageUseCase>();
     builder.Services.AddScoped<GetConversationsUseCase>();
     builder.Services.AddScoped<GetMessagesUseCase>();
+    builder.Services.AddScoped<RenameConversationUseCase>();
+    builder.Services.AddScoped<DeleteConversationUseCase>();
 
     // FluentValidation: valida os requests antes de chegar ao UseCase
     builder.Services.AddValidatorsFromAssemblyContaining<CreateConversationRequestValidator>();
     builder.Services.AddValidatorsFromAssemblyContaining<SendMessageRequestValidator>();
+    builder.Services.AddValidatorsFromAssemblyContaining<RenameConversationRequestValidator>();
 
     // --- Swagger: gera a spec OpenAPI e a UI interativa para testar os endpoints ---
     builder.Services.AddEndpointsApiExplorer();
@@ -104,8 +108,10 @@ try
 
     app.UseCors("AllowFrontend");
 
-    // --- API Routes ---
+    // --- Static Files: serviço de ficheiros estáticos para imagens anexadas ---
+    app.UseStaticFiles();
 
+    // --- API Routes ---
     app.MapConversationEndpoints();
 
     // --- Health endpoint ---

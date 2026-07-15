@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "backend/Application/UseCases/SendMessageUseCase.cs": {
-    "mtime": 1783701453.6439137,
-    "ast_hash": "f603e86bf8a057d7f93d94dea473bcbe",
+    "mtime": 1784034664.5180016,
+    "ast_hash": "ed0f45ec24ec54b7ac4c34fc8456d88d",
     "semantic_hash": ""
   },
   "backend/Application/Validators/CreateConversationRequestValidator.cs": {
@@ -75,8 +75,8 @@
     "semantic_hash": ""
   },
   "backend/Domain/Interfaces/IAnthropicService.cs": {
-    "mtime": 1783606499.1149604,
-    "ast_hash": "bd73988770cb6ca64937d78899c659dc",
+    "mtime": 1783970806.912335,
+    "ast_hash": "d253d786c63397693ed6b09fc1e2365f",
     "semantic_hash": ""
   },
   "backend/Domain/Interfaces/IConversationRepository.cs": {
@@ -135,8 +135,8 @@
     "semantic_hash": ""
   },
   "backend/Infrastructure/ExternalServices/AnthropicService.cs": {
-    "mtime": 1783697644.2842357,
-    "ast_hash": "67c5555dbb0ae6e94b3d4b0012271c7b",
+    "mtime": 1783970845.3062632,
+    "ast_hash": "f4bd03f4acdeca3797b7eabe0ac8f365",
     "semantic_hash": ""
   },
   "backend/Infrastructure/Infrastructure.csproj": {
@@ -180,13 +180,13 @@
     "semantic_hash": ""
   },
   "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs": {
-    "mtime": 1783775228.7552705,
-    "ast_hash": "56b67bafa604b6629b60379082b4f158",
+    "mtime": 1784038905.931448,
+    "ast_hash": "215bf0e2c8700b43f38b22f982a14f17",
     "semantic_hash": ""
   },
   "backend/WebApi/Endpoints/ConversationEndpoints.cs": {
-    "mtime": 1783696785.8893526,
-    "ast_hash": "d3a25bb81099f38a3db79fe08086cfe3",
+    "mtime": 1784033677.7932296,
+    "ast_hash": "c2192bf22681b3996ddc5d6b379457f9",
     "semantic_hash": ""
   },
   "backend/WebApi/Filters/ValidationFilter.cs": {
@@ -335,13 +335,13 @@
     "semantic_hash": ""
   },
   "frontend/src/services/api.ts": {
-    "mtime": 1783861278.004161,
-    "ast_hash": "01de9b3eacf0d73b10eb24d166025a09",
+    "mtime": 1784042179.690612,
+    "ast_hash": "2193cf8a4b686b4a42f300342407b5e0",
     "semantic_hash": ""
   },
   "frontend/src/stores/chat-store.ts": {
-    "mtime": 1783880623.83793,
-    "ast_hash": "7cf3f6a9b6ec3450285242e333787475",
+    "mtime": 1784042287.1427758,
+    "ast_hash": "30125cdca4148e2e5c6d6623a8538037",
     "semantic_hash": ""
   },
   "frontend/src/test/components/ChatInput.test.tsx": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "frontend/src/test/stores/chat-stores.test.ts": {
-    "mtime": 1783957518.2728617,
-    "ast_hash": "67661e9f5fd80f7a84b1a5b8e5f76fe9",
+    "mtime": 1784048344.4013963,
+    "ast_hash": "02e3f6cee82f32cf7340811a45b72129",
     "semantic_hash": ""
   },
   "frontend/src/types/api.ts": {
@@ -412,6 +412,16 @@
   "frontend/public/logo.png": {
     "mtime": 1783776779.2102325,
     "ast_hash": "303d37d173659ad35656716234238d58",
+    "semantic_hash": ""
+  },
+  "backend/Application/Common/StreamEvent.cs": {
+    "mtime": 1783969825.7861695,
+    "ast_hash": "8ea93529b716fb221aa96388e618a28f",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/services/api.test.ts": {
+    "mtime": 1784048204.7007606,
+    "ast_hash": "20c6b7aa61126116e1b6eb2fc0e07f2a",
     "semantic_hash": ""
   }
 }

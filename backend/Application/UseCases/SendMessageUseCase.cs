@@ -92,7 +92,7 @@ public class SendMessageUseCase
                 yield break;
             }
             accumulated.Append(item.Text);
-            yield return StreamEvent<SendMessageResponse>.Chunk(item.Text);
+            yield return StreamEvent<SendMessageResponse>.Chunk(item.Text!);
         }
 
         // Chegou aqui só se o streaming terminou sem erro (não passou pelo "yield break" acima)

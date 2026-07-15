@@ -4,46 +4,49 @@
  * subscrevem via seletores e mutam estado apenas através das ações.
  */
 
-import { create } from 'zustand';
-import { api, ApiError } from '@/services/api';
-import type {
-  ConversationResponse,
-  MessageResponse,
-} from '@/types/api';
+import { create } from 'zustand'
+import { api, ApiError } from '@/services/api'
+import type { ConversationResponse, MessageResponse } from '@/types/api'
 
 /**
  * Variável privada do store para guardar o controller de streaming ativo.
  */
-let activeStreamController: AbortController | null = null;
+let activeStreamController: AbortController | null = null
 
 /**
  * Forma completa do store: estado + ações
  */
 export interface ChatState {
   // Estado
-  conversations: ConversationResponse[];
-  activeConversationId: string | null;
-  messages: MessageResponse[];
-  isLoadingConversations: boolean;
-  isLoadingMessages: boolean;
-  isSending: boolean;
-  error: string | null;
+  conversations: ConversationResponse[]
+  activeConversationId: string | null
+  messages: MessageResponse[]
+  pendingImage: File | null
+  isUploadingImage: boolean
+  isLoadingConversations: boolean
+  isLoadingMessages: boolean
+  isSending: boolean
+  error: string | null
 
   // Ações
-  loadConversations: () => Promise<void>;
+  loadConversations: () => Promise<void>
   selectConversation: (conversationId: string) => Promise<void>
   createConversation: (title: string) => Promise<void>
   startNewConversation: () => void
   sendMessage: (content: string) => Promise<void>
-  clearError: () => void;
+  renameConversation: (id: string, title: string) => Promise<void>
+  deleteConversation: (id: string) => Promise<void>
+  setPendingImage: (file: File | null) => void
+  clearError: () => void
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
-
   // Estado inicial
   conversations: [],
   activeConversationId: null,
   messages: [],
+  pendingImage: null,
+  isUploadingImage: false,
   isLoadingConversations: false,
   isLoadingMessages: false,
   isSending: false,
@@ -53,13 +56,13 @@ export const useChatStore = create<ChatState>((set, get) => ({
    * Carrega a lista de conversas (arranque da aplicação)
    */
   loadConversations: async () => {
-    set({ isLoadingConversations: true, error: null });
+    set({ isLoadingConversations: true, error: null })
     try {
-      const conversations = await api.getConversations();
-      set({ conversations, isLoadingConversations: false });
+      const conversations = await api.getConversations()
+      set({ conversations, isLoadingConversations: false })
     } catch (err) {
       // toErrorMessage: converter execeção em estado -> componentes nunca trazem try/catch
-      set({ error: toErrorMessage(err), isLoadingConversations: false });
+      set({ error: toErrorMessage(err), isLoadingConversations: false })
     }
   },
 
@@ -68,23 +71,23 @@ export const useChatStore = create<ChatState>((set, get) => ({
    */
   selectConversation: async (id: string) => {
     // Clique repetido = no-op, evita refetch e não cancela o stream atual
-    if (id === get().activeConversationId) return;
+    if (id === get().activeConversationId) return
 
     // Cancela streaming em curso se o utilizador mudar de conversa a meio
-    activeStreamController?.abort();
-    activeStreamController = null;
+    activeStreamController?.abort()
+    activeStreamController = null
 
     // Limpa as mensagens senão o utilizador vê as mensagens da conversa anterior durante o fetch
-    set({ activeConversationId: id, messages: [], isLoadingMessages: true, error: null });
+    set({ activeConversationId: id, messages: [], isLoadingMessages: true, error: null })
     try {
-      const messages = await api.getMessages(id);
+      const messages = await api.getMessages(id)
       // guarda: se o utilizador clicou em outra conversa entretanto esta conversa fica obsoleta
       if (get().activeConversationId === id) {
-        set({ messages, isLoadingMessages: false });
+        set({ messages, isLoadingMessages: false })
       }
     } catch (err) {
       if (get().activeConversationId === id) {
-        set({ error: toErrorMessage(err), isLoadingMessages: false });
+        set({ error: toErrorMessage(err), isLoadingMessages: false })
       }
     }
   },
@@ -94,34 +97,34 @@ export const useChatStore = create<ChatState>((set, get) => ({
    * A conversa só nasce quando o utilizador envia a primeira mensagem (EmptyState).
    */
   startNewConversation: () => {
-    activeStreamController?.abort();
-    activeStreamController = null;
+    activeStreamController?.abort()
+    activeStreamController = null
 
     set({
       activeConversationId: null,
       messages: [],
       isLoadingMessages: false,
       error: null,
-    });
+    })
   },
 
   /**
    * Cria uma nova conversa e ativa-a (fica vazia, pronta para receber mensagens)
    */
   createConversation: async (title: string) => {
-    set({ error: null });
+    set({ error: null })
     try {
-      const conversation = await api.createConversation({ title });
-      set(state => ({
+      const conversation = await api.createConversation({ title })
+      set((state) => ({
         // unshift: a sidebar do design ordena por recência
         conversations: [conversation, ...state.conversations],
         activeConversationId: conversation.id,
         messages: [],
         isLoadingMessages: false, // cancela load pendente da conversa anterior
-      }));
+      }))
     } catch (err) {
-      set({ error: toErrorMessage(err) });
-      throw err;
+      set({ error: toErrorMessage(err) })
+      throw err
     }
   },
 
@@ -135,8 +138,26 @@ export const useChatStore = create<ChatState>((set, get) => ({
    *   5. em erro: remove ambas as temporárias e relança para o input repor o texto
    */
   sendMessage: async (content: string) => {
-    const conversationId = get().activeConversationId;
-    if (!conversationId || get().isSending) return;
+    const conversationId = get().activeConversationId
+    if (!conversationId || get().isSending) return
+
+    const imageToSend = get().pendingImage
+    let imageUrl: string | null = null
+
+    if (imageToSend !== null) {
+      set({ isUploadingImage: true })
+      try {
+        const result = await api.uploadImage(conversationId, imageToSend)
+        imageUrl = result.imageUrl
+      } catch (err) {
+        set({ isUploadingImage: false, error: toErrorMessage(err) })
+        // Sem imagem enviada, não faz sentido continuar para o sendMessageStream ->
+        // falha cedo e visivelmente
+        throw err
+      } finally {
+        set({ isUploadingImage: false, pendingImage: null })
+      }
+    }
 
     // Guard isSending: Enter repetido enquanto o Claude responde
     // não pode disparar 2 pedidos paralelos na mesma conversa
@@ -146,124 +167,172 @@ export const useChatStore = create<ChatState>((set, get) => ({
       id: `temp-${Date.now()}`, // Prefixo temp: nunca colide com Guid real
       role: 'user',
       content,
-      imageUrl: null,
+      imageUrl,
       createdAt: new Date().toISOString(),
-    };
+    }
 
     // 2) Mensagem "em construção" do assistant
-    const assistantDraftId = `streaming-${Date.now()}`;
+    const assistantDraftId = `streaming-${Date.now()}`
     const assistantDraft: MessageResponse = {
       id: assistantDraftId,
       role: 'assistant',
       content: '',
       imageUrl: null,
       createdAt: new Date().toISOString(),
-    };
+    }
 
-    set(state => ({
+    set((state) => ({
       messages: [...state.messages, optimisticMessage, assistantDraft],
       isSending: true,
       error: null,
-    }));
+    }))
 
     // Permite cancelar o fetch se o utilizador mudar de conversa a meio
-    const controller = new AbortController();
-    activeStreamController = controller;
-    const streamOutcome = { errorMessage: null as string | null };
-    
+    const controller = new AbortController()
+    activeStreamController = controller
+    const streamOutcome = { errorMessage: null as string | null }
+
     try {
       // 3) Consome o streaming do Claude
-      await api.sendMessageStream(conversationId, { content }, {
+      await api.sendMessageStream(
+        conversationId,
+        { content },
+        {
+          onChunk: (text) => {
+            // Guard: se entretanto o utilizador mudou de conversa, ignora chunks tardios
+            if (get().activeConversationId !== conversationId) return
+            set((state) => ({
+              messages: state.messages.map((m) =>
+                m.id === assistantDraftId ? { ...m, content: m.content + text } : m
+              ),
+            }))
+          },
 
-        onChunk: (text) => {
-          // Guard: se entretanto o utilizador mudou de conversa, ignora chunks tardios
-          if (get().activeConversationId !== conversationId) return;
-          set(state => ({
-            messages: state.messages.map(m => 
-              m.id === assistantDraftId 
-                ? { ...m, content: m.content + text }
-                : m
-            ),
-          }))
-        },
+          onDone: (response) => {
+            if (get().activeConversationId !== conversationId) {
+              // Mudou de conversa a meio -> só reordena a sidebar, não mexe em 'messages'
+              set((state) => ({
+                isSending: false,
+                conversations: moveToTop(state.conversations, conversationId),
+              }))
+              return
+            }
 
-        onDone: (response) => {
-          if (get().activeConversationId !== conversationId) {
-            // Mudou de conversa a meio -> só reordena a sidebar, não mexe em 'messages'
-            set(state => ({
+            set((state) => ({
+              messages: [
+                ...state.messages.filter(
+                  (m) => m.id !== optimisticMessage.id && m.id !== assistantDraftId
+                ),
+                response.userMessage,
+                response.assistantMessage,
+              ],
               isSending: false,
               conversations: moveToTop(state.conversations, conversationId),
-            }));
-            return;
-          }
+            }))
+          },
 
-          set(state => ({
-            messages: [
-              ...state.messages.filter(m =>
-                m.id !== optimisticMessage.id && m.id !== assistantDraftId
-              ),
-              response.userMessage,
-              response.assistantMessage,
-            ],
-            isSending: false,
-            conversations: moveToTop(state.conversations, conversationId),
-          }));
+          onError: (message) => {
+            // 'message' já chega em português da camada services/api
+            // O rollback fica centralizado no catch para também restaurar o input.
+            streamOutcome.errorMessage = message
+          },
         },
-
-        onError: (message) => {
-          // 'message' já chega em português da camada services/api
-          // O rollback fica centralizado no catch para também restaurar o input.
-          streamOutcome.errorMessage = message;
-        },
-      }, controller.signal);
+        controller.signal
+      )
 
       if (streamOutcome.errorMessage) {
-        throw new ApiError(0, streamOutcome.errorMessage);
+        throw new ApiError(0, streamOutcome.errorMessage)
       }
     } catch (err) {
       // Mudar de conversa cancela o stream de forma esperada; não mostra erro
       // nem repõe no input o texto de uma conversa que deixou de estar ativa.
       if (err instanceof DOMException && err.name === 'AbortError') {
-        set({ isSending: false });
-        return;
+        set({ isSending: false })
+        return
       }
 
       // 4) Erro de rede/fetch em si (não um "onError" do negócio) -> mesmo rollback
       if (get().activeConversationId === conversationId) {
-        set(state => ({
-          messages: state.messages.filter(m =>
-            m.id !== optimisticMessage.id && m.id !== assistantDraftId
+        set((state) => ({
+          messages: state.messages.filter(
+            (m) => m.id !== optimisticMessage.id && m.id !== assistantDraftId
           ),
           error: toErrorMessage(err),
-        }));
+        }))
       }
-      set({ isSending: false });
-      throw err;
+      set({ isSending: false })
+      throw err
     } finally {
       if (activeStreamController === controller) {
-        activeStreamController = null;
+        activeStreamController = null
       }
     }
   },
 
+  renameConversation: async (id: string, newTitle: string) => {
+    const previousConversation = get().conversations.find((c) => c.id === id)
+    if (previousConversation === undefined) return
+
+    set((state) => ({
+      conversations: state.conversations.map((c) => (c.id === id ? { ...c, title: newTitle } : c)),
+    }))
+
+    try {
+      const updated = await api.renameConversation(id, { title: newTitle })
+      // Sincroniza com updateAt da API
+      set((state) => ({
+        conversations: state.conversations.map((c) => (c.id === id ? updated : c)),
+      }))
+    } catch (err) {
+      // Rollback: repõe o título antigo
+      set((state) => ({
+        conversations: state.conversations.map((c) => (c.id === id ? previousConversation : c)),
+      }))
+      throw err
+    }
+  },
+
+  deleteConversation: async (id: string) => {
+    await api.deleteConversation(id)
+
+    set((state) => {
+      const remaining = state.conversations.filter((c) => c.id !== id)
+      if (state.activeConversationId !== id) {
+        // A conversa apagada não era a ativa -> só remove da lista
+        return { conversations: remaining }
+      }
+
+      // A conversa ativa foi apagada -> volta para a conversa mais recente
+      activeStreamController?.abort()
+      activeStreamController = null
+      return {
+        conversations: remaining,
+        activeConversationId: null,
+        messages: [],
+      }
+    })
+  },
+
+  setPendingImage: (file: File | null) => set({ pendingImage: file }),
+
   clearError: () => set({ error: null }),
-}));
+}))
 
 /**
  * Helpers privados do módulo
  */
 function toErrorMessage(err: unknown): string {
   if (err instanceof ApiError) {
-    return err.message;
+    return err.message
   }
   // Mensagem custom para falha de rede: O TypeError do fetch
-  return 'Não foi possível contactar o servidor. Verifica se o backend está em execução.';
+  return 'Não foi possível contactar o servidor. Verifica se o backend está em execução.'
 }
 
 function moveToTop(conversations: ConversationResponse[], id: string): ConversationResponse[] {
-  const index = conversations.findIndex(c => c.id === id);
-  if (index === -1) return conversations;
+  const index = conversations.findIndex((c) => c.id === id)
+  if (index === -1) return conversations
 
-  const target = conversations[index];
-  return [target, ...conversations.filter(c => c.id !== id)];
+  const target = conversations[index]
+  return [target, ...conversations.filter((c) => c.id !== id)]
 }

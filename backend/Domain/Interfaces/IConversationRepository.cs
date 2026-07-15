@@ -24,8 +24,8 @@ public interface IConversationRepository
     void Add(Conversation conversation);
 
     /// <summary>
-    /// TODO: Implementar quando tiver implementado a exclusão de mensagens
-    /// Apaga uma conversa e todas as suas mensagens
+    /// Remove uma conversa e, por cascade (configurado no ChatbotDbContext),
+    /// todas as suas mensagens associadas.
     /// </summary>
-    //Task DeleteAsync(Conversation conversation, CancellationToken cancellationToken = default);
+    Task DeleteAsync(Conversation conversation, CancellationToken cancellationToken = default);
 }

@@ -11,11 +11,15 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
-    <!-- Override: EntityFrameworkCore.Design 10.0.0 traz System.Security.Cryptography.Xml 9.0.0 (NU1903, alta severidade) -->
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.9" />
+    <!-- Override: EntityFrameworkCore.Design 10.0.0 traz System.Security.Cryptography.Xml 9.0.0 (NU1903, alta severidade).
+         NoWarn NU1510: o pacote já vem no shared framework (FrameworkReference abaixo), mas a referência
+         explícita é necessária aqui para forçar a versão 10.0.9 acima da transitiva vulnerável. -->
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.9" NoWarn="NU1510" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
   <PropertyGroup>

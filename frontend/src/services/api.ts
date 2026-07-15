@@ -9,8 +9,10 @@ import type {
   CreateConversationRequest,
   SendMessageRequest,
   SendMessageResponse,
-  MessageResponse
-} from '@/types/api';
+  MessageResponse,
+  RenameConversationRequest,
+  UploadImageResponse,
+} from '@/types/api'
 
 /**
  * Traduz erros técnicos do backend para português de Portugal.
@@ -19,11 +21,11 @@ const HTTP_ERROR_MESSAGES: Readonly<Partial<Record<number, string>>> = {
   400: 'Os dados fornecidos são inválidos.',
   404: 'A conversa não foi encontrada.',
   500: 'O servidor encontrou um erro inesperado. Tenta novamente.',
-};
+}
 
 const STREAM_ERROR_MESSAGES: Readonly<Partial<Record<string, string>>> = {
   STREAM_FAILED: 'Falha ao comunicar com o Claude. Tenta novamente.',
-};
+}
 
 /**
  * Converte um status HTTP numa mensagem segura em português para o utilizador.
@@ -31,7 +33,7 @@ const STREAM_ERROR_MESSAGES: Readonly<Partial<Record<string, string>>> = {
  * porque segue a convenção interna em inglês.
  */
 function toHttpErrorMessage(status: number): string {
-  return HTTP_ERROR_MESSAGES[status] ?? 'Ocorreu um erro inesperado. Tenta novamente.';
+  return HTTP_ERROR_MESSAGES[status] ?? 'Ocorreu um erro inesperado. Tenta novamente.'
 }
 
 /**
@@ -39,8 +41,7 @@ function toHttpErrorMessage(status: number): string {
  * A UI depende do code, não do texto técnico do backend.
  */
 function toStreamErrorMessage(code: string): string {
-  return STREAM_ERROR_MESSAGES[code]
-    ?? 'O streaming foi interrompido. Tenta novamente.';
+  return STREAM_ERROR_MESSAGES[code] ?? 'O streaming foi interrompido. Tenta novamente.'
 }
 
 /**
@@ -49,9 +50,9 @@ function toStreamErrorMessage(code: string): string {
  * a última chamada (mutuamente exclusivos — nunca os dois).
  */
 export interface StreamCallbacks {
-  onChunk: (text: string) => void;
-  onDone: (response: SendMessageResponse) => void;
-  onError: (message: string) => void;
+  onChunk: (text: string) => void
+  onDone: (response: SendMessageResponse) => void
+  onError: (message: string) => void
 }
 /**
  * Erro lançado quando a API responde com status não-2xx
@@ -59,17 +60,17 @@ export interface StreamCallbacks {
  * Transporta o status HTTP e a mensagem de erro do backend. ({ error })
  */
 export class ApiError extends Error {
-  public readonly status: number;
+  public readonly status: number
 
   constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-    this.name = 'ApiError';
+    super(message)
+    this.status = status
+    this.name = 'ApiError'
   }
 }
 
 // Módulo privado: só o request() precisa da base URL
-const BASE_URL = import.meta.env.VITE_API_URL;
+const BASE_URL = import.meta.env.VITE_API_URL
 
 /**
  * Função privada genérica -> o coração da camada de acesso à API
@@ -82,16 +83,13 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
       'Content-Type': 'application/json',
       ...options?.headers,
     },
-  });
+  })
 
   if (!response.ok) {
-    throw new ApiError(
-      response.status,
-      toHttpErrorMessage(response.status)
-    );
+    throw new ApiError(response.status, toHttpErrorMessage(response.status))
   }
 
-  return response.json() as Promise<T>;
+  return response.json() as Promise<T>
 }
 
 /**
@@ -99,18 +97,20 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
  * Lista todas as conversas do utilizador (mais recentes primeiro)
  */
 export async function getConversations(): Promise<ConversationResponse[]> {
-  return request<ConversationResponse[]>('/api/conversations');
+  return request<ConversationResponse[]>('/api/conversations')
 }
 
 /**
  * POST /api/conversations
  * Cria uma nova conversa com um título preenchido pelo utilizador
  */
-export async function createConversation(body: CreateConversationRequest): Promise<ConversationResponse> {
+export async function createConversation(
+  body: CreateConversationRequest
+): Promise<ConversationResponse> {
   return request<ConversationResponse>('/api/conversations', {
     method: 'POST',
     body: JSON.stringify(body),
-  });
+  })
 }
 
 /**
@@ -118,7 +118,7 @@ export async function createConversation(body: CreateConversationRequest): Promi
  * Lista todas as mensagens da conversa por ordem cronológica
  */
 export async function getMessages(conversationId: string): Promise<MessageResponse[]> {
-  return request<MessageResponse[]>(`/api/conversations/${conversationId}/messages`);
+  return request<MessageResponse[]>(`/api/conversations/${conversationId}/messages`)
 }
 
 /**
@@ -131,55 +131,54 @@ export async function sendMessageStream(
   callbacks: StreamCallbacks,
   signal?: AbortSignal
 ): Promise<void> {
-
   const response = await fetch(`${BASE_URL}/api/conversations/${conversationId}/messages`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     signal,
-  });
+  })
 
   if (!response.ok) {
     // Falha ANTES do streaming começar (404 conversa não encontrada, 400 validação)
     // —> ainda é JSON normal, mas a UI não mostra o texto técnico do backend.
-    callbacks.onError(toHttpErrorMessage(response.status));
-    return;
+    callbacks.onError(toHttpErrorMessage(response.status))
+    return
   }
 
   if (!response.body) {
-    throw new ApiError(0, 'O servidor não devolveu um stream válido.');
+    throw new ApiError(0, 'O servidor não devolveu um stream válido.')
   }
 
   // A partir daqui, o corpo é text/event-stream -> parsing manual
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
 
   while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
+    const { done, value } = await reader.read()
+    if (done) break
 
     // stream: true -> lida corretamente com caracteres multi-byte cortados a meio entre chunks de rede
-    buffer += decoder.decode(value, { stream: true });
+    buffer += decoder.decode(value, { stream: true })
 
     // Um bloco SSE completo termina em "\n\n" -> pode haver mais que um
     // bloco completo no buffer de uma vez, ou nenhum ainda.
     while (buffer.includes('\n\n')) {
-      const endIndex = buffer.indexOf('\n\n');
-      const bruteBlock = buffer.slice(0, endIndex);
-      buffer = buffer.slice(endIndex + 2);
+      const endIndex = buffer.indexOf('\n\n')
+      const bruteBlock = buffer.slice(0, endIndex)
+      buffer = buffer.slice(endIndex + 2)
 
-      const { event, data } = parseSseBlock(bruteBlock);
-      const payload = JSON.parse(data);
+      const { event, data } = parseSseBlock(bruteBlock)
+      const payload = JSON.parse(data)
 
       if (event === 'chunk') {
-        callbacks.onChunk(payload.text);
+        callbacks.onChunk(payload.text)
       } else if (event === 'done') {
-        callbacks.onDone(payload);
-        return;
+        callbacks.onDone(payload)
+        return
       } else if (event === 'error') {
-        callbacks.onError(toStreamErrorMessage(payload.error.code));
-        return;
+        callbacks.onError(toStreamErrorMessage(payload.error.code))
+        return
       }
     }
   }
@@ -189,24 +188,83 @@ export async function sendMessageStream(
  * Faz o parsing de um bloco SSE bruto ("event: X\ndata: Y") nas suas duas
  * partes. Função privada do módulo, testável isoladamente.
  */
-function parseSseBlock(bruteBlock: string): { event: string, data: string } {
-
-  const lines = bruteBlock.split('\n');
-  let event = '';
-  let data = '';
+function parseSseBlock(bruteBlock: string): { event: string; data: string } {
+  const lines = bruteBlock.split('\n')
+  let event = ''
+  let data = ''
 
   for (const line of lines) {
     if (line.startsWith('event:')) {
-      event = line.slice(7);
+      event = line.slice(7)
     } else if (line.startsWith('data:')) {
-      data = line.slice(6);
+      data = line.slice(6)
     }
   }
 
-  return { event, data };
+  return { event, data }
+}
+
+/**
+ * PATCH /api/conversations/{id}
+ * Renomeia uma conversa existente
+ */
+export async function renameConversation(
+  conversationId: string,
+  body: RenameConversationRequest
+): Promise<ConversationResponse> {
+  return request<ConversationResponse>(`/api/conversations/${conversationId}`, {
+    method: 'PATCH',
+    body: JSON.stringify(body),
+  })
+}
+
+/**
+ * POST /api/conversations/{id}/attachments
+ * Envia uma imagem para a conversa e devolve a URL relativa gerada pelo backend
+ * Não usa request<T> porque  o corpo é FormData, não JSON
+ */
+export async function uploadImage(
+  conversationId: string,
+  file: File
+): Promise<UploadImageResponse> {
+  const formData = new FormData()
+  formData.append('image', file)
+
+  const response = await fetch(`${BASE_URL}/api/conversations/${conversationId}/attachments`, {
+    method: 'POST',
+    body: formData,
+  })
+
+  if (!response.ok) {
+    throw new ApiError(response.status, toHttpErrorMessage(response.status))
+  }
+  return response.json() as Promise<UploadImageResponse>
+}
+
+/**
+ * DELETE /api/conversations/{id}
+ * Apaga uma conversa e mensagens associadas
+ */
+export async function deleteConversation(conversationId: string): Promise<void> {
+  const response = await fetch(`${BASE_URL}/api/conversations/${conversationId}`, {
+    method: 'DELETE',
+  })
+
+  if (!response.ok) {
+    throw new ApiError(response.status, toHttpErrorMessage(response.status))
+  }
+  // 204 No Content -> sucesso sem resposta
 }
 
 /**
  * Export agregado da camada API.
  */
-export const api = { getConversations, createConversation, getMessages, sendMessageStream };
+export const api = {
+  getConversations,
+  createConversation,
+  getMessages,
+  sendMessageStream,
+  renameConversation,
+  uploadImage,
+  deleteConversation,
+}

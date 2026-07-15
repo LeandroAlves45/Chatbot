@@ -30,3 +30,8 @@ public record MessageResponse(
 /// Resultado do envio de uma mensagem: a mensagem do utilizador e a resposta do Claude
 /// </summary>
 public record SendMessageResponse(MessageResponse UserMessage, MessageResponse AssistantMessage);
+
+/// <summary>
+/// Dados de entrada para renomear uma conversa existente
+/// </summary>
+public record RenameConversationRequest(string Title);

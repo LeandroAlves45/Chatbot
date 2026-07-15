@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Application.Common;
 
 /// <summary>
@@ -10,7 +12,11 @@ public sealed class Result<T>
 {
     /// <summary>
     /// Indica se a operação foi bem sucedida.
+    /// Invariantes: se IsSuccess é true, Value não é null;
+    /// se IsSuccess é false, ErrorMessage não é null.
     /// </summary>
+    [MemberNotNullWhen(true, nameof(Value))]
+    [MemberNotNullWhen(false, nameof(ErrorMessage))]
     public bool IsSuccess { get; init; }
 
     /// <summary>
@@ -36,7 +42,11 @@ public sealed class Result<T>
     /// <summary>
     /// Cria um resultado de sucesso com o valor especificado.
     /// </summary>
-    public static Result<T> Success(T value) => new(true, value, null);
+    public static Result<T> Success(T value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return new(true, value, null);
+    }
 
     /// <summary>
     /// Cria um resultado de falha com a mensagem de erro especificada.

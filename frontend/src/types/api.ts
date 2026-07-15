@@ -53,3 +53,18 @@ export interface SendMessageRequest {
   content: string;
   imageUrl?: string | null;
 }
+
+/**
+ * Body de PATCH /api/conversations/{id}
+ * Espelha RenameConversationRequest do backend
+ */
+export interface RenameConversationRequest {
+  title: string;
+}
+
+/**
+ * Resposta de POST /api/conversations/{id}/attachments
+ */
+export interface UploadImageResponse {
+  imageUrl: string;
+}

@@ -72,4 +72,32 @@ public class Conversation
 
         return message;
     }
+
+    /// <summary>
+    /// Renomeia a conversa, validando que o novo título é válido
+    /// </summary>
+    /// <exception cref="ArgumentException">
+    /// Lançada se newTitle for vazio/whitespace ou exceder o tamanho máximo.
+    /// </exception>
+    public void Rename(string newTitle)
+    {
+        // Validação de invariante dentro da entidade é a segunda linha de defesa. A primeira
+        // linha (FluentValidation) já correu no ValidationFilter, mas
+        // a entidade nunca deve confiar cegamente em quem a chama.
+        if (string.IsNullOrWhiteSpace(newTitle))
+            throw new ArgumentException("Title cannot be empty");
+
+        // Limite arbitrário mas explícito — evita títulos absurdos
+        // a rebentar a UI da sidebar (truncate CSS já existe, mas o
+        // limite deve viver no domínio, não só no CSS).
+        const int MAX_TITLE_LENGTH = 200;
+        if (newTitle.Length > MAX_TITLE_LENGTH)
+            throw new ArgumentException($"Title cannot exceed {MAX_TITLE_LENGTH} characters");
+
+        this.Title = newTitle.Trim();
+
+        // UpdatedAt já é usado pela sidebar para ordenar por
+        // recência (moveToTop no frontend)
+        this.UpdatedAt = DateTime.UtcNow;
+    }
 }

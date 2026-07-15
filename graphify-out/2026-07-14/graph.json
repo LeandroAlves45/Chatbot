@@ -60,7 +60,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_application_common_result",
-      "community": 0,
+      "community": 2,
       "norm_label": "result.cs"
     },
     {
@@ -125,6 +125,96 @@
       "id": "backend_application_common_result_application_common_result_failure",
       "community": 2,
       "norm_label": ".failure()"
+    },
+    {
+      "label": "StreamEvent.cs",
+      "file_type": "code",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "backend_application_common_streamevent",
+      "community": 18,
+      "norm_label": "streamevent.cs"
+    },
+    {
+      "label": "StreamEvent",
+      "file_type": "code",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L9",
+      "metadata": {
+        "namespace": "Application.Common",
+        "scope_chain": [
+          "s0"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_common_streamevent_application_common_streamevent",
+      "community": 18,
+      "norm_label": "streamevent"
+    },
+    {
+      "label": ".Chunk()",
+      "file_type": "code",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L38",
+      "metadata": {
+        "namespace": "Application.Common",
+        "scope_chain": [
+          "s0"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_common_streamevent_application_common_streamevent_chunk",
+      "community": 18,
+      "norm_label": ".chunk()"
+    },
+    {
+      "label": ".Done()",
+      "file_type": "code",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L46",
+      "metadata": {
+        "namespace": "Application.Common",
+        "scope_chain": [
+          "s0"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_common_streamevent_application_common_streamevent_done",
+      "community": 18,
+      "norm_label": ".done()"
+    },
+    {
+      "label": ".Error()",
+      "file_type": "code",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L54",
+      "metadata": {
+        "namespace": "Application.Common",
+        "scope_chain": [
+          "s0"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_common_streamevent_application_common_streamevent_error",
+      "community": 18,
+      "norm_label": ".error()"
+    },
+    {
+      "label": "StreamEventKind",
+      "file_type": "code",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L63",
+      "metadata": {
+        "namespace": "Application.Common",
+        "scope_chain": [
+          "s0"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_common_streamevent_application_common_streameventkind",
+      "community": 18,
+      "norm_label": "streameventkind"
     },
     {
       "label": "Dtos.cs",
@@ -228,7 +318,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_dtos_dtos_application_dtos_sendmessageresponse",
-      "community": 2,
+      "community": 18,
       "norm_label": "sendmessageresponse"
     },
     {
@@ -331,7 +421,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase",
-      "community": 0,
+      "community": 2,
       "norm_label": "getconversationsusecase"
     },
     {
@@ -403,7 +493,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
-      "community": 0,
+      "community": 10,
       "norm_label": "getmessagesusecase"
     },
     {
@@ -419,7 +509,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase_executeasync",
-      "community": 13,
+      "community": 2,
       "norm_label": ".executeasync()"
     },
     {
@@ -429,7 +519,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_getmessagesusecase_cs_guid",
-      "community": 13,
+      "community": 2,
       "norm_label": "guid"
     },
     {
@@ -439,7 +529,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_getmessagesusecase_cs_cancellationtoken",
-      "community": 13,
+      "community": 2,
       "norm_label": "cancellationtoken"
     },
     {
@@ -449,7 +539,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_getmessagesusecase_cs_task",
-      "community": 13,
+      "community": 2,
       "norm_label": "task"
     },
     {
@@ -459,7 +549,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_getmessagesusecase_cs_ireadonlylist",
-      "community": 13,
+      "community": 2,
       "norm_label": "ireadonlylist"
     },
     {
@@ -476,33 +566,33 @@
       "label": "SendMessageUseCase",
       "file_type": "code",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L12",
+      "source_location": "L15",
       "metadata": {
         "namespace": "Application.UseCases",
         "scope_chain": [
-          "s104"
+          "s164"
         ]
       },
       "_origin": "ast",
       "id": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
-      "community": 0,
+      "community": 13,
       "norm_label": "sendmessageusecase"
     },
     {
-      "label": ".ExecuteAsync()",
+      "label": ".PrepareAsync()",
       "file_type": "code",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L40",
       "metadata": {
         "namespace": "Application.UseCases",
         "scope_chain": [
-          "s104"
+          "s164"
         ]
       },
       "_origin": "ast",
-      "id": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
-      "community": 2,
-      "norm_label": ".executeasync()"
+      "id": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
+      "community": 13,
+      "norm_label": ".prepareasync()"
     },
     {
       "label": "Guid",
@@ -511,7 +601,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_sendmessageusecase_cs_guid",
-      "community": 2,
+      "community": 13,
       "norm_label": "guid"
     },
     {
@@ -521,7 +611,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_sendmessageusecase_cs_cancellationtoken",
-      "community": 2,
+      "community": 13,
       "norm_label": "cancellationtoken"
     },
     {
@@ -531,8 +621,146 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_sendmessageusecase_cs_task",
-      "community": 2,
+      "community": 13,
       "norm_label": "task"
+    },
+    {
+      "label": "StreamPreparation",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_cs_streampreparation",
+      "community": 13,
+      "norm_label": "streampreparation"
+    },
+    {
+      "label": ".StreamAssistantReplyAsync()",
+      "file_type": "code",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L70",
+      "metadata": {
+        "namespace": "Application.UseCases",
+        "scope_chain": [
+          "s164"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "community": 13,
+      "norm_label": ".streamassistantreplyasync()"
+    },
+    {
+      "label": "IAsyncEnumerable",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_cs_iasyncenumerable",
+      "community": 13,
+      "norm_label": "iasyncenumerable"
+    },
+    {
+      "label": ".SafelyStream()",
+      "file_type": "code",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L137",
+      "metadata": {
+        "namespace": "Application.UseCases",
+        "scope_chain": [
+          "s164"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "community": 13,
+      "norm_label": ".safelystream()"
+    },
+    {
+      "label": "IReadOnlyList",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_cs_ireadonlylist",
+      "community": 13,
+      "norm_label": "ireadonlylist"
+    },
+    {
+      "label": "ChunkOrError",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "chunkorerror",
+      "community": 13,
+      "norm_label": "chunkorerror"
+    },
+    {
+      "label": "StreamPreparation",
+      "file_type": "code",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L193",
+      "metadata": {
+        "is_nested_type": true,
+        "namespace": "Application.UseCases",
+        "scope_chain": [
+          "s164"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_application_usecases_streampreparation",
+      "community": 0,
+      "norm_label": "streampreparation"
+    },
+    {
+      "label": "ChunkOrError",
+      "file_type": "code",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L203",
+      "metadata": {
+        "is_nested_type": true,
+        "namespace": "Application.UseCases",
+        "scope_chain": [
+          "s164"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror",
+      "community": 13,
+      "norm_label": "chunkorerror"
+    },
+    {
+      "label": ".Success()",
+      "file_type": "code",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L212",
+      "metadata": {
+        "namespace": "Application.UseCases",
+        "scope_chain": [
+          "s164"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_success",
+      "community": 13,
+      "norm_label": ".success()"
+    },
+    {
+      "label": ".Error()",
+      "file_type": "code",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L217",
+      "metadata": {
+        "namespace": "Application.UseCases",
+        "scope_chain": [
+          "s164"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_error",
+      "community": 13,
+      "norm_label": ".error()"
     },
     {
       "label": "CreateConversationRequestValidator.cs",
@@ -541,7 +769,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_application_validators_createconversationrequestvalidator",
-      "community": 0,
+      "community": 2,
       "norm_label": "createconversationrequestvalidator.cs"
     },
     {
@@ -556,7 +784,7 @@
       },
       "_origin": "ast",
       "id": "csharp_namespace:3dda07eef4c1e8c7",
-      "community": 0,
+      "community": 2,
       "norm_label": "application.validators"
     },
     {
@@ -592,7 +820,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_application_validators_sendmessagerequestvalidator",
-      "community": 0,
+      "community": 2,
       "norm_label": "sendmessagerequestvalidator.cs"
     },
     {
@@ -668,7 +896,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_domain_constants_defaultuser",
-      "community": 18,
+      "community": 0,
       "norm_label": "defaultuser.cs"
     },
     {
@@ -699,7 +927,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_constants_defaultuser_domain_constants_defaultuser",
-      "community": 18,
+      "community": 0,
       "norm_label": "defaultuser"
     },
     {
@@ -709,7 +937,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_constants_defaultuser_cs_guid",
-      "community": 18,
+      "community": 0,
       "norm_label": "guid"
     },
     {
@@ -719,7 +947,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_constants_defaultuser_cs_string",
-      "community": 18,
+      "community": 0,
       "norm_label": "string"
     },
     {
@@ -826,7 +1054,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_entities_conversation_domain_entities_conversation_addmessage",
-      "community": 10,
+      "community": 23,
       "norm_label": ".addmessage()"
     },
     {
@@ -969,14 +1197,14 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice",
-      "community": 0,
+      "community": 10,
       "norm_label": "ianthropicservice"
     },
     {
-      "label": ".CallClaudeAsync()",
+      "label": ".StreamClaudeAsync()",
       "file_type": "code",
       "source_file": "backend/Domain/Interfaces/IAnthropicService.cs",
-      "source_location": "L15",
+      "source_location": "L17",
       "metadata": {
         "namespace": "Domain.Interfaces",
         "scope_chain": [
@@ -984,9 +1212,9 @@
         ]
       },
       "_origin": "ast",
-      "id": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync",
-      "community": 2,
-      "norm_label": ".callclaudeasync()"
+      "id": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
+      "community": 10,
+      "norm_label": ".streamclaudeasync()"
     },
     {
       "label": "IReadOnlyList",
@@ -995,7 +1223,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
-      "community": 2,
+      "community": 10,
       "norm_label": "ireadonlylist"
     },
     {
@@ -1005,18 +1233,18 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_ianthropicservice_cs_cancellationtoken",
-      "community": 2,
+      "community": 10,
       "norm_label": "cancellationtoken"
     },
     {
-      "label": "Task",
+      "label": "IAsyncEnumerable",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "backend_domain_interfaces_ianthropicservice_cs_task",
-      "community": 2,
-      "norm_label": "task"
+      "id": "backend_domain_interfaces_ianthropicservice_cs_iasyncenumerable",
+      "community": 10,
+      "norm_label": "iasyncenumerable"
     },
     {
       "label": "IConversationRepository.cs",
@@ -1041,7 +1269,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository",
-      "community": 0,
+      "community": 2,
       "norm_label": "iconversationrepository"
     },
     {
@@ -1057,7 +1285,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidasync",
-      "community": 8,
+      "community": 2,
       "norm_label": ".getbyidasync()"
     },
     {
@@ -1067,7 +1295,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_guid",
-      "community": 8,
+      "community": 2,
       "norm_label": "guid"
     },
     {
@@ -1077,7 +1305,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_cancellationtoken",
-      "community": 8,
+      "community": 2,
       "norm_label": "cancellationtoken"
     },
     {
@@ -1087,7 +1315,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_task",
-      "community": 8,
+      "community": 2,
       "norm_label": "task"
     },
     {
@@ -1103,7 +1331,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getallbyuseridasync",
-      "community": 8,
+      "community": 2,
       "norm_label": ".getallbyuseridasync()"
     },
     {
@@ -1113,7 +1341,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_ireadonlylist",
-      "community": 8,
+      "community": 2,
       "norm_label": "ireadonlylist"
     },
     {
@@ -1155,7 +1383,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository",
-      "community": 0,
+      "community": 10,
       "norm_label": "imessagerepository"
     },
     {
@@ -1171,7 +1399,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository_getbyconversationidasync",
-      "community": 13,
+      "community": 10,
       "norm_label": ".getbyconversationidasync()"
     },
     {
@@ -1181,7 +1409,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_imessagerepository_cs_guid",
-      "community": 13,
+      "community": 10,
       "norm_label": "guid"
     },
     {
@@ -1191,7 +1419,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_imessagerepository_cs_cancellationtoken",
-      "community": 13,
+      "community": 10,
       "norm_label": "cancellationtoken"
     },
     {
@@ -1201,7 +1429,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_imessagerepository_cs_task",
-      "community": 13,
+      "community": 10,
       "norm_label": "task"
     },
     {
@@ -1211,7 +1439,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_imessagerepository_cs_ireadonlylist",
-      "community": 13,
+      "community": 10,
       "norm_label": "ireadonlylist"
     },
     {
@@ -1253,7 +1481,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork_domain_interfaces_iunitofwork_savechangesasync",
-      "community": 2,
+      "community": 13,
       "norm_label": ".savechangesasync()"
     },
     {
@@ -1263,7 +1491,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork_cs_cancellationtoken",
-      "community": 2,
+      "community": 13,
       "norm_label": "cancellationtoken"
     },
     {
@@ -1273,7 +1501,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork_cs_task",
-      "community": 2,
+      "community": 13,
       "norm_label": "task"
     },
     {
@@ -1298,7 +1526,7 @@
       },
       "_origin": "ast",
       "id": "csharp_namespace:8d9a3890802d764e",
-      "community": 9,
+      "community": 0,
       "norm_label": "infrastructure.database"
     },
     {
@@ -1849,11 +2077,11 @@
       "label": "AnthropicService",
       "file_type": "code",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L16",
+      "source_location": "L17",
       "metadata": {
         "namespace": "Infrastructure.ExternalServices",
         "scope_chain": [
-          "s244"
+          "s258"
         ]
       },
       "_origin": "ast",
@@ -1882,20 +2110,20 @@
       "norm_label": "string"
     },
     {
-      "label": ".CallClaudeAsync()",
+      "label": ".StreamClaudeAsync()",
       "file_type": "code",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L45",
+      "source_location": "L46",
       "metadata": {
         "namespace": "Infrastructure.ExternalServices",
         "scope_chain": [
-          "s244"
+          "s258"
         ]
       },
       "_origin": "ast",
-      "id": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_callclaudeasync",
+      "id": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
       "community": 10,
-      "norm_label": ".callclaudeasync()"
+      "norm_label": ".streamclaudeasync()"
     },
     {
       "label": "IReadOnlyList",
@@ -1918,14 +2146,14 @@
       "norm_label": "cancellationtoken"
     },
     {
-      "label": "Task",
+      "label": "IAsyncEnumerable",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "backend_infrastructure_externalservices_anthropicservice_cs_task",
+      "id": "backend_infrastructure_externalservices_anthropicservice_cs_iasyncenumerable",
       "community": 10,
-      "norm_label": "task"
+      "norm_label": "iasyncenumerable"
     },
     {
       "label": "net10.0",
@@ -2024,7 +2252,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_infrastructure_repositories_conversationrepository",
-      "community": 8,
+      "community": 0,
       "norm_label": "conversationrepository.cs"
     },
     {
@@ -2169,7 +2397,7 @@
       },
       "_origin": "ast",
       "id": "backend_infrastructure_repositories_messagerepository_infrastructure_repositories_messagerepository",
-      "community": 0,
+      "community": 10,
       "norm_label": "messagerepository"
     },
     {
@@ -2315,7 +2543,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_tests_unit_domain_conversationtests",
-      "community": 0,
+      "community": 23,
       "norm_label": "conversationtests.cs"
     },
     {
@@ -2330,7 +2558,7 @@
       },
       "_origin": "ast",
       "id": "csharp_namespace:e1f862ceab32d7e3",
-      "community": 0,
+      "community": 23,
       "norm_label": "tests.unit.domain"
     },
     {
@@ -2346,7 +2574,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests",
-      "community": 10,
+      "community": 23,
       "norm_label": "conversationtests"
     },
     {
@@ -2362,7 +2590,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withroleandvalidcontent_addsmessagetothelist",
-      "community": 10,
+      "community": 23,
       "norm_label": ".addmessage_withroleandvalidcontent_addsmessagetothelist()"
     },
     {
@@ -2372,7 +2600,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_domain_conversationtests_cs_fact",
-      "community": 10,
+      "community": 23,
       "norm_label": "fact"
     },
     {
@@ -2388,7 +2616,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withinvalidrole_throwsargumentexception",
-      "community": 10,
+      "community": 23,
       "norm_label": ".addmessage_withinvalidrole_throwsargumentexception()"
     },
     {
@@ -2404,7 +2632,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withemptycontent_throwsargumentexception",
-      "community": 10,
+      "community": 23,
       "norm_label": ".addmessage_withemptycontent_throwsargumentexception()"
     },
     {
@@ -2420,7 +2648,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_toaddmessage_updateupdatedat",
-      "community": 10,
+      "community": 23,
       "norm_label": ".addmessage_toaddmessage_updateupdatedat()"
     },
     {
@@ -2461,7 +2689,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests",
-      "community": 0,
+      "community": 2,
       "norm_label": "createconversationusecasetests"
     },
     {
@@ -2477,7 +2705,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests_executeasync_withvalidtitle_shouldreturnresultsuccesswithtitle",
-      "community": 0,
+      "community": 2,
       "norm_label": ".executeasync_withvalidtitle_shouldreturnresultsuccesswithtitle()"
     },
     {
@@ -2487,7 +2715,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_cs_task",
-      "community": 0,
+      "community": 2,
       "norm_label": "task"
     },
     {
@@ -2497,7 +2725,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_cs_fact",
-      "community": 0,
+      "community": 2,
       "norm_label": "fact"
     },
     {
@@ -2523,7 +2751,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests",
-      "community": 0,
+      "community": 2,
       "norm_label": "getconversationsusecasetests"
     },
     {
@@ -2601,7 +2829,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests",
-      "community": 13,
+      "community": 2,
       "norm_label": "getmessagesusecasetests"
     },
     {
@@ -2617,7 +2845,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_returnsresultfailure_foranonexistentconversation",
-      "community": 13,
+      "community": 2,
       "norm_label": ".executeasync_returnsresultfailure_foranonexistentconversation()"
     },
     {
@@ -2627,7 +2855,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_getmessagesusecasetests_cs_task",
-      "community": 13,
+      "community": 2,
       "norm_label": "task"
     },
     {
@@ -2637,7 +2865,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_getmessagesusecasetests_cs_fact",
-      "community": 13,
+      "community": 2,
       "norm_label": "fact"
     },
     {
@@ -2653,7 +2881,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_withexistingconversation_returnsmessagefromrepository",
-      "community": 13,
+      "community": 2,
       "norm_label": ".executeasync_withexistingconversation_returnsmessagefromrepository()"
     },
     {
@@ -2670,33 +2898,75 @@
       "label": "SendMessageUseCaseTests",
       "file_type": "code",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L10",
-      "metadata": {
-        "namespace": "Tests.Unit.UseCases",
-        "scope_chain": [
-          "s132"
-        ]
-      },
-      "_origin": "ast",
-      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
-      "community": 0,
-      "norm_label": "sendmessageusecasetests"
-    },
-    {
-      "label": ".ExecuteAsync_WithNoConversation_ShouldReturnResultFailureWithMessage()",
-      "file_type": "code",
-      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
       "source_location": "L12",
       "metadata": {
         "namespace": "Tests.Unit.UseCases",
         "scope_chain": [
-          "s132"
+          "s199"
         ]
       },
       "_origin": "ast",
-      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withnoconversation_shouldreturnresultfailurewithmessage",
-      "community": 2,
-      "norm_label": ".executeasync_withnoconversation_shouldreturnresultfailurewithmessage()"
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "community": 13,
+      "norm_label": "sendmessageusecasetests"
+    },
+    {
+      "label": "Mock",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "mock",
+      "community": 13,
+      "norm_label": "mock"
+    },
+    {
+      "label": ".CreateConversation()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L23",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "community": 13,
+      "norm_label": ".createconversation()"
+    },
+    {
+      "label": ".CreateUseCase()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L33",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "community": 13,
+      "norm_label": ".createusecase()"
+    },
+    {
+      "label": ".PrepareValidAsync()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L39",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "community": 13,
+      "norm_label": ".preparevalidasync()"
     },
     {
       "label": "Task",
@@ -2705,8 +2975,96 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
-      "community": 2,
+      "community": 13,
       "norm_label": "task"
+    },
+    {
+      "label": "StreamPreparation",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_cs_streampreparation",
+      "community": 13,
+      "norm_label": "streampreparation"
+    },
+    {
+      "label": ".FakeStream()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L59",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "community": 13,
+      "norm_label": ".fakestream()"
+    },
+    {
+      "label": "IReadOnlyList",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_cs_ireadonlylist",
+      "community": 13,
+      "norm_label": "ireadonlylist"
+    },
+    {
+      "label": "CancellationToken",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_cs_cancellationtoken",
+      "community": 13,
+      "norm_label": "cancellationtoken"
+    },
+    {
+      "label": "IAsyncEnumerable",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_cs_iasyncenumerable",
+      "community": 13,
+      "norm_label": "iasyncenumerable"
+    },
+    {
+      "label": ".CollectAsync()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L82",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "community": 13,
+      "norm_label": ".collectasync()"
+    },
+    {
+      "label": ".PrepareAsync_WithNonExistingConversation_ShouldReturnFailure()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L96",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_withnonexistingconversation_shouldreturnfailure",
+      "community": 13,
+      "norm_label": ".prepareasync_withnonexistingconversation_shouldreturnfailure()"
     },
     {
       "label": "Fact",
@@ -2715,24 +3073,104 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
-      "community": 2,
+      "community": 13,
       "norm_label": "fact"
     },
     {
-      "label": ".ExecuteAsync_WithConversation_ShouldCallAnthropicAndPersistBothMessages()",
+      "label": ".PrepareAsync_MustPersistUserMessage_ToTheRecordedConversation()",
       "file_type": "code",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L45",
+      "source_location": "L118",
       "metadata": {
         "namespace": "Tests.Unit.UseCases",
         "scope_chain": [
-          "s132"
+          "s199"
         ]
       },
       "_origin": "ast",
-      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withconversation_shouldcallanthropicandpersistbothmessages",
-      "community": 2,
-      "norm_label": ".executeasync_withconversation_shouldcallanthropicandpersistbothmessages()"
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_totherecordedconversation",
+      "community": 13,
+      "norm_label": ".prepareasync_mustpersistusermessage_totherecordedconversation()"
+    },
+    {
+      "label": ".PrepareAsync_MustPersistUserMessage_BeforeReturning()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L139",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_beforereturning",
+      "community": 13,
+      "norm_label": ".prepareasync_mustpersistusermessage_beforereturning()"
+    },
+    {
+      "label": ".StreamAssistantReplyAsync_HappyPath_ShouldEmitChunksAndFinishWithDone()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L156",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "community": 13,
+      "norm_label": ".streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone()"
+    },
+    {
+      "label": ".StreamAssistantReplyAsync_HappyPath_MustPersistAssistantMessage()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L201",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "community": 13,
+      "norm_label": ".streamassistantreplyasync_happypath_mustpersistassistantmessage()"
+    },
+    {
+      "label": ".StreamAssistantReplyAsync_WithFailure_ShouldEmitErrorIfFinishedInTheMiddle()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L229",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "community": 13,
+      "norm_label": ".streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle()"
+    },
+    {
+      "label": ".StreamAssistantReplyAsync_WithFailure_ShouldNotPersistAssistantMessage()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L261",
+      "metadata": {
+        "namespace": "Tests.Unit.UseCases",
+        "scope_chain": [
+          "s199"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "community": 13,
+      "norm_label": ".streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage()"
     },
     {
       "label": "ConversationEndpoints.cs",
@@ -2748,7 +3186,7 @@
       "label": "WebApi.Endpoints",
       "file_type": "code",
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L6",
+      "source_location": "L8",
       "type": "namespace",
       "metadata": {
         "kind": "csharp_namespace",
@@ -2763,32 +3201,32 @@
       "label": "ConversationEndpoints",
       "file_type": "code",
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L11",
+      "source_location": "L13",
       "metadata": {
         "namespace": "WebApi.Endpoints",
         "scope_chain": [
-          "s106"
+          "s182"
         ]
       },
       "_origin": "ast",
       "id": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints",
-      "community": 2,
+      "community": 18,
       "norm_label": "conversationendpoints"
     },
     {
       "label": ".MapConversationEndpoints()",
       "file_type": "code",
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L16",
+      "source_location": "L18",
       "metadata": {
         "namespace": "WebApi.Endpoints",
         "scope_chain": [
-          "s106"
+          "s182"
         ]
       },
       "_origin": "ast",
       "id": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
-      "community": 2,
+      "community": 18,
       "norm_label": ".mapconversationendpoints()"
     },
     {
@@ -2798,8 +3236,90 @@
       "source_location": "",
       "_origin": "ast",
       "id": "webapplication",
-      "community": 2,
+      "community": 18,
       "norm_label": "webapplication"
+    },
+    {
+      "label": ".ToSseStreamAsync()",
+      "file_type": "code",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L97",
+      "metadata": {
+        "namespace": "WebApi.Endpoints",
+        "scope_chain": [
+          "s182"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "community": 18,
+      "norm_label": ".tossestreamasync()"
+    },
+    {
+      "label": "IAsyncEnumerable",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_webapi_endpoints_conversationendpoints_cs_iasyncenumerable",
+      "community": 18,
+      "norm_label": "iasyncenumerable"
+    },
+    {
+      "label": "CancellationToken",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_webapi_endpoints_conversationendpoints_cs_cancellationtoken",
+      "community": 18,
+      "norm_label": "cancellationtoken"
+    },
+    {
+      "label": "SseItem",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "sseitem",
+      "community": 18,
+      "norm_label": "sseitem"
+    },
+    {
+      "label": ".ToSseItem()",
+      "file_type": "code",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L114",
+      "metadata": {
+        "namespace": "WebApi.Endpoints",
+        "scope_chain": [
+          "s182"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
+      "community": 18,
+      "norm_label": ".tosseitem()"
+    },
+    {
+      "label": "EventName",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "eventname",
+      "community": 18,
+      "norm_label": "eventname"
+    },
+    {
+      "label": "Payload",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "payload",
+      "community": 18,
+      "norm_label": "payload"
     },
     {
       "label": "ValidationFilter.cs",
@@ -4402,7 +4922,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_components_conversation_conversationlistitem",
-      "community": 1,
+      "community": 6,
       "norm_label": "conversationlistitem.tsx"
     },
     {
@@ -4412,7 +4932,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "frontend_src_components_conversation_conversationlistitem_conversationlistitemprops",
-      "community": 1,
+      "community": 6,
       "norm_label": "conversationlistitemprops"
     },
     {
@@ -4422,7 +4942,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "frontend_src_components_conversation_conversationlistitem_conversationlistitem",
-      "community": 1,
+      "community": 6,
       "norm_label": "conversationlistitem()"
     },
     {
@@ -4632,7 +5152,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "frontend_src_lib_format_date_formatrelativetime",
-      "community": 1,
+      "community": 6,
       "norm_label": "formatrelativetime()"
     },
     {
@@ -4706,10 +5226,60 @@
       "norm_label": "api.ts"
     },
     {
+      "label": "HTTP_ERROR_MESSAGES",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_http_error_messages",
+      "community": 6,
+      "norm_label": "http_error_messages"
+    },
+    {
+      "label": "STREAM_ERROR_MESSAGES",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_stream_error_messages",
+      "community": 6,
+      "norm_label": "stream_error_messages"
+    },
+    {
+      "label": "toHttpErrorMessage()",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L33",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_tohttperrormessage",
+      "community": 6,
+      "norm_label": "tohttperrormessage()"
+    },
+    {
+      "label": "toStreamErrorMessage()",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L41",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_tostreamerrormessage",
+      "community": 6,
+      "norm_label": "tostreamerrormessage()"
+    },
+    {
+      "label": "StreamCallbacks",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_streamcallbacks",
+      "community": 6,
+      "norm_label": "streamcallbacks"
+    },
+    {
       "label": "ApiError",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L20",
+      "source_location": "L61",
       "_origin": "ast",
       "id": "frontend_src_services_api_apierror",
       "community": 6,
@@ -4719,7 +5289,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L23",
+      "source_location": "L64",
       "_origin": "ast",
       "id": "frontend_src_services_api_apierror_constructor",
       "community": 6,
@@ -4729,7 +5299,7 @@
       "label": "request()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L37",
+      "source_location": "L78",
       "_origin": "ast",
       "id": "frontend_src_services_api_request",
       "community": 6,
@@ -4739,7 +5309,7 @@
       "label": "getConversations()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L67",
+      "source_location": "L101",
       "_origin": "ast",
       "id": "frontend_src_services_api_getconversations",
       "community": 6,
@@ -4749,7 +5319,7 @@
       "label": "createConversation()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L75",
+      "source_location": "L109",
       "_origin": "ast",
       "id": "frontend_src_services_api_createconversation",
       "community": 6,
@@ -4759,27 +5329,37 @@
       "label": "getMessages()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L86",
+      "source_location": "L120",
       "_origin": "ast",
       "id": "frontend_src_services_api_getmessages",
       "community": 6,
       "norm_label": "getmessages()"
     },
     {
-      "label": "sendMessage()",
+      "label": "sendMessageStream()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L95",
+      "source_location": "L128",
       "_origin": "ast",
-      "id": "frontend_src_services_api_sendmessage",
+      "id": "frontend_src_services_api_sendmessagestream",
       "community": 6,
-      "norm_label": "sendmessage()"
+      "norm_label": "sendmessagestream()"
+    },
+    {
+      "label": "parseSseBlock()",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L192",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_parsesseblock",
+      "community": 6,
+      "norm_label": "parsesseblock()"
     },
     {
       "label": "api",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L110",
+      "source_location": "L212",
       "_origin": "ast",
       "id": "frontend_src_services_api_api",
       "community": 6,
@@ -4792,14 +5372,14 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "frontend_src_stores_chat_store",
-      "community": 6,
+      "community": 1,
       "norm_label": "chat-store.ts"
     },
     {
       "label": "ChatState",
       "file_type": "code",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L17",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "frontend_src_stores_chat_store_chatstate",
       "community": 6,
@@ -4809,7 +5389,7 @@
       "label": "useChatStore",
       "file_type": "code",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L36",
+      "source_location": "L41",
       "_origin": "ast",
       "id": "frontend_src_stores_chat_store_usechatstore",
       "community": 1,
@@ -4819,20 +5399,20 @@
       "label": "toErrorMessage()",
       "file_type": "code",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L186",
+      "source_location": "L255",
       "_origin": "ast",
       "id": "frontend_src_stores_chat_store_toerrormessage",
-      "community": 6,
+      "community": 1,
       "norm_label": "toerrormessage()"
     },
     {
       "label": "moveToTop()",
       "file_type": "code",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L194",
+      "source_location": "L263",
       "_origin": "ast",
       "id": "frontend_src_stores_chat_store_movetotop",
-      "community": 6,
+      "community": 1,
       "norm_label": "movetotop()"
     },
     {
@@ -4936,6 +5516,56 @@
       "norm_label": "format-date.test.ts"
     },
     {
+      "label": "api.test.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "frontend_src_test_services_api_test",
+      "community": 6,
+      "norm_label": "api.test.ts"
+    },
+    {
+      "label": "buildSendMessageResponse()",
+      "file_type": "code",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "frontend_src_test_services_api_test_buildsendmessageresponse",
+      "community": 6,
+      "norm_label": "buildsendmessageresponse()"
+    },
+    {
+      "label": "buildCallbacks()",
+      "file_type": "code",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "frontend_src_test_services_api_test_buildcallbacks",
+      "community": 6,
+      "norm_label": "buildcallbacks()"
+    },
+    {
+      "label": "buildSseResponse()",
+      "file_type": "code",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L44",
+      "_origin": "ast",
+      "id": "frontend_src_test_services_api_test_buildsseresponse",
+      "community": 6,
+      "norm_label": "buildsseresponse()"
+    },
+    {
+      "label": "fetchMock",
+      "file_type": "code",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "frontend_src_test_services_api_test_fetchmock",
+      "community": 6,
+      "norm_label": "fetchmock"
+    },
+    {
       "label": "setup.ts",
       "file_type": "code",
       "source_file": "frontend/src/test/setup.ts",
@@ -4956,10 +5586,40 @@
       "norm_label": "chat-stores.test.ts"
     },
     {
+      "label": "ControlledStream",
+      "file_type": "code",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L34",
+      "_origin": "ast",
+      "id": "frontend_src_test_stores_chat_stores_test_controlledstream",
+      "community": 6,
+      "norm_label": "controlledstream"
+    },
+    {
+      "label": ".callbacks()",
+      "file_type": "code",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L35",
+      "_origin": "ast",
+      "id": "frontend_src_test_stores_chat_stores_test_controlledstream_callbacks",
+      "community": 6,
+      "norm_label": ".callbacks()"
+    },
+    {
+      "label": "createControlledStream()",
+      "file_type": "code",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L41",
+      "_origin": "ast",
+      "id": "frontend_src_test_stores_chat_stores_test_createcontrolledstream",
+      "community": 6,
+      "norm_label": "createcontrolledstream()"
+    },
+    {
       "label": "initialState",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L32",
+      "source_location": "L68",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_initialstate",
       "community": 6,
@@ -4969,7 +5629,7 @@
       "label": "buildConversation()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L41",
+      "source_location": "L77",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_buildconversation",
       "community": 6,
@@ -4979,7 +5639,7 @@
       "label": "buildMessage()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L51",
+      "source_location": "L87",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_buildmessage",
       "community": 6,
@@ -4989,7 +5649,7 @@
       "label": "buildSendMessageResponse()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L62",
+      "source_location": "L98",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
       "community": 6,
@@ -4999,7 +5659,7 @@
       "label": "Deferred",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L73",
+      "source_location": "L109",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_deferred",
       "community": 6,
@@ -5009,7 +5669,7 @@
       "label": "deferredPromise()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L79",
+      "source_location": "L115",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_deferredpromise",
       "community": 6,
@@ -5937,6 +6597,16 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "backend_application_common_streamevent",
+      "target": "csharp_namespace:c4d9ddff5954bb98",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -5989,7 +6659,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L4",
+      "source_location": "L2",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -5997,6 +6667,22 @@
         "scope_kind": "file"
       },
       "source": "backend_application_usecases_sendmessageusecase",
+      "target": "csharp_namespace:c4d9ddff5954bb98",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L1",
+      "weight": 1.0,
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "Application.Common",
+        "scope_kind": "file"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests",
       "target": "csharp_namespace:c4d9ddff5954bb98",
       "confidence_score": 1.0
     },
@@ -6106,14 +6792,132 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "generic_arg",
       "metadata": {
         "ref_token": "Result"
       },
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
       "target": "backend_application_common_result_application_common_result",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "backend_application_common_streamevent",
+      "target": "backend_application_common_streamevent_application_common_streamevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "backend_application_common_streamevent",
+      "target": "backend_application_common_streamevent_application_common_streameventkind",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "StreamEvent"
+      },
+      "source": "backend_application_common_streamevent_application_common_streamevent_chunk",
+      "target": "backend_application_common_streamevent_application_common_streamevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "StreamEvent"
+      },
+      "source": "backend_application_common_streamevent_application_common_streamevent_done",
+      "target": "backend_application_common_streamevent_application_common_streamevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L54",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "StreamEvent"
+      },
+      "source": "backend_application_common_streamevent_application_common_streamevent_error",
+      "target": "backend_application_common_streamevent_application_common_streamevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/Common/StreamEvent.cs",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "field",
+      "metadata": {
+        "ref_token": "StreamEventKind"
+      },
+      "source": "backend_application_common_streamevent_application_common_streamevent",
+      "target": "backend_application_common_streamevent_application_common_streameventkind",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "StreamEvent"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "target": "backend_application_common_streamevent_application_common_streamevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "StreamEvent"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
+      "target": "backend_application_common_streamevent_application_common_streamevent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "StreamEvent"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "target": "backend_application_common_streamevent_application_common_streamevent",
       "confidence_score": 1.0
     },
     {
@@ -6325,7 +7129,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L4",
+      "source_location": "L3",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -6412,13 +7216,13 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "parameter_type",
       "metadata": {
         "ref_token": "SendMessageRequest"
       },
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
       "target": "backend_application_dtos_dtos_application_dtos_sendmessagerequest",
       "confidence_score": 1.0
     },
@@ -6454,13 +7258,41 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L70",
       "weight": 1.0,
       "context": "generic_arg",
       "metadata": {
         "ref_token": "SendMessageResponse"
       },
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "target": "backend_application_dtos_dtos_application_dtos_sendmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "SendMessageResponse"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
+      "target": "backend_application_dtos_dtos_application_dtos_sendmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "SendMessageResponse"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
       "target": "backend_application_dtos_dtos_application_dtos_sendmessageresponse",
       "confidence_score": 1.0
     },
@@ -6556,7 +7388,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "backend_application_usecases_sendmessageusecase",
       "target": "csharp_namespace:ae66df19a08362e3",
@@ -6615,7 +7447,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L3",
+      "source_location": "L2",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -7098,10 +7930,30 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L12",
+      "source_location": "L203",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L15",
       "weight": 1.0,
       "source": "backend_application_usecases_sendmessageusecase",
       "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L193",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_streampreparation",
       "confidence_score": 1.0
     },
     {
@@ -7109,7 +7961,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -7125,7 +7977,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L2",
+      "source_location": "L3",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -7140,17 +7992,37 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
-      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L137",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
       "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L15",
+      "source_location": "L18",
       "weight": 1.0,
       "context": "field",
       "metadata": {
@@ -7164,7 +8036,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L14",
+      "source_location": "L17",
       "weight": 1.0,
       "context": "field",
       "metadata": {
@@ -7178,7 +8050,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L16",
+      "source_location": "L19",
       "weight": 1.0,
       "context": "field",
       "metadata": {
@@ -7191,14 +8063,53 @@
     {
       "relation": "references",
       "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "SendMessageUseCase"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "SendMessageUseCase"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_success",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "parameter_type",
       "metadata": {
         "ref_token": "CancellationToken"
       },
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
       "target": "backend_application_usecases_sendmessageusecase_cs_cancellationtoken",
       "confidence_score": 1.0
     },
@@ -7206,13 +8117,13 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "parameter_type",
       "metadata": {
         "ref_token": "Guid"
       },
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
       "target": "backend_application_usecases_sendmessageusecase_cs_guid",
       "confidence_score": 1.0
     },
@@ -7220,13 +8131,27 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L37",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "StreamPreparation"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
+      "target": "backend_application_usecases_sendmessageusecase_cs_streampreparation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "return_type",
       "metadata": {
         "ref_token": "Task"
       },
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
       "target": "backend_application_usecases_sendmessageusecase_cs_task",
       "confidence_score": 1.0
     },
@@ -7236,20 +8161,9 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L57",
+      "source_location": "L48",
       "weight": 1.0,
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
-      "target": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L45",
-      "weight": 1.0,
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
       "target": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidasync"
     },
     {
@@ -7258,9 +8172,9 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
-      "source_location": "L63",
+      "source_location": "L59",
       "weight": 1.0,
-      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync",
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync",
       "target": "backend_domain_interfaces_iunitofwork_domain_interfaces_iunitofwork_savechangesasync"
     },
     {
@@ -7269,10 +8183,10 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L86",
+      "source_location": "L108",
       "weight": 1.0,
-      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withconversation_shouldcallanthropicandpersistbothmessages",
-      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync"
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_withnonexistingconversation_shouldreturnfailure",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync"
     },
     {
       "relation": "calls",
@@ -7280,10 +8194,10 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L32",
+      "source_location": "L51",
       "weight": 1.0,
-      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withnoconversation_shouldreturnresultfailurewithmessage",
-      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync"
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync"
     },
     {
       "relation": "calls",
@@ -7291,10 +8205,269 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L27",
+      "source_location": "L70",
       "weight": 1.0,
       "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
-      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_executeasync"
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_prepareasync"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "CancellationToken"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "target": "backend_application_usecases_sendmessageusecase_cs_cancellationtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "CancellationToken"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "target": "backend_application_usecases_sendmessageusecase_cs_cancellationtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "StreamPreparation"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "target": "backend_application_usecases_sendmessageusecase_cs_streampreparation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "IAsyncEnumerable"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "target": "backend_application_usecases_sendmessageusecase_cs_iasyncenumerable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync",
+      "target": "backend_domain_interfaces_iunitofwork_domain_interfaces_iunitofwork_savechangesasync"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L172",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L245",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L280",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_streamassistantreplyasync"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "IAsyncEnumerable"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "target": "backend_application_usecases_sendmessageusecase_cs_iasyncenumerable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L184",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_success"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "IReadOnlyList"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "target": "backend_application_usecases_sendmessageusecase_cs_ireadonlylist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "Message"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "target": "backend_domain_entities_message_domain_entities_message",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L144",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "target": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "ChunkOrError"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_sendmessageusecase_safelystream",
+      "target": "chunkorerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L217",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "ChunkOrError"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_error",
+      "target": "chunkorerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L212",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "ChunkOrError"
+      },
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_success",
+      "target": "chunkorerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L217",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Application/UseCases/SendMessageUseCase.cs",
+      "source_location": "L212",
+      "weight": 1.0,
+      "source": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror",
+      "target": "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_success",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -7832,6 +9005,22 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "Domain.Entities",
+        "scope_kind": "file"
+      },
+      "source": "backend_infrastructure_externalservices_anthropicservice",
+      "target": "csharp_namespace:97ca8c104b3cab9d",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/Repositories/ConversationRepository.cs",
       "source_location": "L1",
       "weight": 1.0,
@@ -7929,7 +9118,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L6",
+      "source_location": "L5",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -8121,6 +9310,34 @@
     {
       "relation": "references",
       "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Conversation"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "target": "backend_domain_entities_conversation_domain_entities_conversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "Conversation"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "target": "backend_domain_entities_conversation_domain_entities_conversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
       "source_file": "backend/Domain/Entities/Conversation.cs",
       "source_location": "L45",
       "weight": 1.0,
@@ -8218,13 +9435,13 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Domain/Interfaces/IAnthropicService.cs",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "context": "generic_arg",
       "metadata": {
         "ref_token": "Message"
       },
-      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync",
+      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
       "target": "backend_domain_entities_message_domain_entities_message",
       "confidence_score": 1.0
     },
@@ -8277,13 +9494,13 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "context": "generic_arg",
       "metadata": {
         "ref_token": "DomainMessage"
       },
-      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_callclaudeasync",
+      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
       "target": "backend_domain_entities_message_domain_entities_message",
       "confidence_score": 1.0
     },
@@ -8438,7 +9655,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L3",
+      "source_location": "L2",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -8534,7 +9751,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L5",
+      "source_location": "L4",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -8565,17 +9782,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Domain/Interfaces/IAnthropicService.cs",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice",
-      "target": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync",
+      "target": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
       "confidence_score": 1.0
     },
     {
       "relation": "implements",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "metadata": {
         "ref_token": "IAnthropicService"
@@ -8588,13 +9805,13 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Domain/Interfaces/IAnthropicService.cs",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "context": "parameter_type",
       "metadata": {
         "ref_token": "CancellationToken"
       },
-      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync",
+      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
       "target": "backend_domain_interfaces_ianthropicservice_cs_cancellationtoken",
       "confidence_score": 1.0
     },
@@ -8602,28 +9819,28 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Domain/Interfaces/IAnthropicService.cs",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
-      "context": "parameter_type",
+      "context": "return_type",
       "metadata": {
-        "ref_token": "IReadOnlyList"
+        "ref_token": "IAsyncEnumerable"
       },
-      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync",
-      "target": "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
+      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
+      "target": "backend_domain_interfaces_ianthropicservice_cs_iasyncenumerable",
       "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Domain/Interfaces/IAnthropicService.cs",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
-      "context": "return_type",
+      "context": "parameter_type",
       "metadata": {
-        "ref_token": "Task"
+        "ref_token": "IReadOnlyList"
       },
-      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_callclaudeasync",
-      "target": "backend_domain_interfaces_ianthropicservice_cs_task",
+      "source": "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
+      "target": "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
       "confidence_score": 1.0
     },
     {
@@ -9617,7 +10834,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "source": "backend_infrastructure_externalservices_anthropicservice",
       "target": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice",
@@ -9653,7 +10870,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "context": "field",
       "metadata": {
@@ -9667,7 +10884,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "context": "field",
       "metadata": {
@@ -9681,23 +10898,23 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice",
-      "target": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_callclaudeasync",
+      "target": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
       "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "context": "parameter_type",
       "metadata": {
         "ref_token": "CancellationToken"
       },
-      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_callclaudeasync",
+      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
       "target": "backend_infrastructure_externalservices_anthropicservice_cs_cancellationtoken",
       "confidence_score": 1.0
     },
@@ -9705,28 +10922,28 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
-      "context": "parameter_type",
+      "context": "return_type",
       "metadata": {
-        "ref_token": "IReadOnlyList"
+        "ref_token": "IAsyncEnumerable"
       },
-      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_callclaudeasync",
-      "target": "backend_infrastructure_externalservices_anthropicservice_cs_ireadonlylist",
+      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
+      "target": "backend_infrastructure_externalservices_anthropicservice_cs_iasyncenumerable",
       "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Infrastructure/ExternalServices/AnthropicService.cs",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
-      "context": "return_type",
+      "context": "parameter_type",
       "metadata": {
-        "ref_token": "Task"
+        "ref_token": "IReadOnlyList"
       },
-      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_callclaudeasync",
-      "target": "backend_infrastructure_externalservices_anthropicservice_cs_task",
+      "source": "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
+      "target": "backend_infrastructure_externalservices_anthropicservice_cs_ireadonlylist",
       "confidence_score": 1.0
     },
     {
@@ -10139,7 +11356,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "backend_tests_unit_usecases_sendmessageusecasetests",
       "target": "csharp_namespace:2d7d071d774e74a5",
@@ -10359,7 +11576,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "source": "backend_tests_unit_usecases_sendmessageusecasetests",
       "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
@@ -10369,33 +11586,656 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L45",
+      "source_location": "L82",
       "weight": 1.0,
       "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
-      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withconversation_shouldcallanthropicandpersistbothmessages",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
       "confidence_score": 1.0
     },
     {
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L12",
+      "source_location": "L23",
       "weight": 1.0,
       "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
-      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withnoconversation_shouldreturnresultfailurewithmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_beforereturning",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_totherecordedconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_withnonexistingconversation_shouldreturnfailure",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L201",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L156",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L229",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L261",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
       "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L12",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "field",
+      "metadata": {
+        "ref_token": "Mock"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
+      "target": "mock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_beforereturning",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L122",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_totherecordedconversation",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L160",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L233",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L265",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createconversation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L144",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_beforereturning",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_totherecordedconversation",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_withnonexistingconversation_shouldreturnfailure",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L206",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L161",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L234",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L266",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_createusecase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_beforereturning",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L126",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_totherecordedconversation",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "StreamPreparation",
+        "qualified": true,
+        "ref_qualifier": "SendMessageUseCase"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_streampreparation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L207",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L162",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L235",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L267",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_preparevalidasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L139",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_beforereturning",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L118",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_totherecordedconversation",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_withnonexistingconversation_shouldreturnfailure",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L201",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L156",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L229",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L261",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L59",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "CancellationToken"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_cancellationtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L59",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "IAsyncEnumerable"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_iasyncenumerable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L59",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "IReadOnlyList"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_ireadonlylist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L214",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L169",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L242",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L274",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_fakestream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "IReadOnlyList"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_ireadonlylist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "IAsyncEnumerable"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_iasyncenumerable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L172",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L245",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L280",
+      "weight": 1.0,
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_collectasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L96",
       "weight": 1.0,
       "context": "attribute",
       "metadata": {
         "ref_token": "Fact"
       },
-      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withnoconversation_shouldreturnresultfailurewithmessage",
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_withnonexistingconversation_shouldreturnfailure",
       "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
       "confidence_score": 1.0
     },
@@ -10403,41 +12243,83 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L12",
-      "weight": 1.0,
-      "context": "return_type",
-      "metadata": {
-        "ref_token": "Task"
-      },
-      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withnoconversation_shouldreturnresultfailurewithmessage",
-      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L45",
-      "weight": 1.0,
-      "context": "return_type",
-      "metadata": {
-        "ref_token": "Task"
-      },
-      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withconversation_shouldcallanthropicandpersistbothmessages",
-      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_task",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
-      "source_location": "L45",
+      "source_location": "L139",
       "weight": 1.0,
       "context": "attribute",
       "metadata": {
         "ref_token": "Fact"
       },
-      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_executeasync_withconversation_shouldcallanthropicandpersistbothmessages",
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_beforereturning",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L118",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Fact"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_prepareasync_mustpersistusermessage_totherecordedconversation",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L201",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Fact"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_mustpersistassistantmessage",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L156",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Fact"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_happypath_shouldemitchunksandfinishwithdone",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L229",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Fact"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldemiterroriffinishedinthemiddle",
+      "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs",
+      "source_location": "L261",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Fact"
+      },
+      "source": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests_streamassistantreplyasync_withfailure_shouldnotpersistassistantmessage",
       "target": "backend_tests_unit_usecases_sendmessageusecasetests_cs_fact",
       "confidence_score": 1.0
     },
@@ -10445,7 +12327,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "source": "backend_webapi_endpoints_conversationendpoints",
       "target": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints",
@@ -10471,7 +12353,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "backend_webapi_endpoints_conversationendpoints",
       "target": "csharp_namespace:3707127dfa35c0b7",
@@ -10497,17 +12379,48 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints",
       "target": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
       "confidence_score": 1.0
     },
     {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints",
+      "target": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints",
+      "target": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
+      "target": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "context": "parameter_type",
       "metadata": {
@@ -10515,6 +12428,87 @@
       },
       "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
       "target": "webapplication",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "CancellationToken"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "target": "backend_webapi_endpoints_conversationendpoints_cs_cancellationtoken",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "IAsyncEnumerable"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "target": "backend_webapi_endpoints_conversationendpoints_cs_iasyncenumerable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "target": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "SseItem"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
+      "target": "sseitem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "EventName"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
+      "target": "eventname",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/WebApi/Endpoints/ConversationEndpoints.cs",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Payload"
+      },
+      "source": "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
+      "target": "payload",
       "confidence_score": 1.0
     },
     {
@@ -13190,7 +15184,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L110",
+      "source_location": "L212",
       "weight": 1.0,
       "source": "frontend_src_services_api",
       "target": "frontend_src_services_api_api",
@@ -13200,7 +15194,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L20",
+      "source_location": "L61",
       "weight": 1.0,
       "source": "frontend_src_services_api",
       "target": "frontend_src_services_api_apierror",
@@ -13210,7 +15204,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L110",
+      "source_location": "L212",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -13221,7 +15215,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L110",
+      "source_location": "L212",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -13232,7 +15226,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L110",
+      "source_location": "L212",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -13243,7 +15237,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L37",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_http_error_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_parsesseblock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L78",
       "weight": 1.0,
       "source": "frontend_src_services_api",
       "target": "frontend_src_services_api_request",
@@ -13253,12 +15267,52 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L110",
+      "source_location": "L212",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
-      "target": "frontend_src_services_api_sendmessage",
+      "target": "frontend_src_services_api_sendmessagestream",
       "confidence_score": 0.5
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_stream_error_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_streamcallbacks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_tohttperrormessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_tostreamerrormessage",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -13341,18 +15395,117 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_services_api",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L6",
+      "source_location": "L13",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_services_api",
       "confidence_score": 1.0
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "frontend_src_services_api_request",
+      "target": "frontend_src_services_api_tohttperrormessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L145",
+      "weight": 1.0,
+      "source": "frontend_src_services_api_sendmessagestream",
+      "target": "frontend_src_services_api_tohttperrormessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L181",
+      "weight": 1.0,
+      "source": "frontend_src_services_api_sendmessagestream",
+      "target": "frontend_src_services_api_tostreamerrormessage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L145",
+      "weight": 1.0,
+      "source": "frontend_src_services_api_sendmessagestream",
+      "target": "frontend_src_services_api_streamcallbacks"
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "frontend_src_services_api_streamcallbacks",
+      "target": "frontend_src_types_api_sendmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_services_api_streamcallbacks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test",
+      "target": "frontend_src_services_api_streamcallbacks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test_controlledstream_callbacks",
+      "target": "frontend_src_services_api_streamcallbacks",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L23",
+      "source_location": "L64",
       "weight": 1.0,
       "source": "frontend_src_services_api_apierror",
       "target": "frontend_src_services_api_apierror_constructor",
@@ -13385,7 +15538,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L76",
+      "source_location": "L110",
       "weight": 1.0,
       "source": "frontend_src_services_api_createconversation",
       "target": "frontend_src_services_api_request",
@@ -13396,7 +15549,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L68",
+      "source_location": "L102",
       "weight": 1.0,
       "source": "frontend_src_services_api_getconversations",
       "target": "frontend_src_services_api_request",
@@ -13407,7 +15560,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L87",
+      "source_location": "L121",
       "weight": 1.0,
       "source": "frontend_src_services_api_getmessages",
       "target": "frontend_src_services_api_request",
@@ -13418,10 +15571,21 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L99",
+      "source_location": "L172",
       "weight": 1.0,
-      "source": "frontend_src_services_api_sendmessage",
-      "target": "frontend_src_services_api_request",
+      "source": "frontend_src_services_api_sendmessagestream",
+      "target": "frontend_src_services_api_parsesseblock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_services_api_sendmessagestream",
       "confidence_score": 1.0
     },
     {
@@ -13450,7 +15614,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L17",
+      "source_location": "L22",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store",
       "target": "frontend_src_stores_chat_store_chatstate",
@@ -13460,7 +15624,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L194",
+      "source_location": "L263",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store",
       "target": "frontend_src_stores_chat_store_movetotop",
@@ -13470,7 +15634,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L186",
+      "source_location": "L255",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store",
       "target": "frontend_src_stores_chat_store_toerrormessage",
@@ -13480,7 +15644,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L36",
+      "source_location": "L41",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store",
       "target": "frontend_src_stores_chat_store_usechatstore",
@@ -13535,7 +15699,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L19",
+      "source_location": "L24",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store_chatstate",
       "target": "frontend_src_types_api_conversationresponse",
@@ -13546,7 +15710,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L21",
+      "source_location": "L26",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store_chatstate",
       "target": "frontend_src_types_api_messageresponse",
@@ -13669,8 +15833,70 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_test_services_api_test_buildcallbacks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_test_services_api_test_buildsendmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_test_services_api_test_buildsseresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_test_services_api_test_fetchmock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_types_api",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_types_api_sendmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L41",
+      "source_location": "L77",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_buildconversation",
@@ -13680,7 +15906,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L51",
+      "source_location": "L87",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_buildmessage",
@@ -13690,7 +15916,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L62",
+      "source_location": "L98",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
@@ -13700,7 +15926,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L73",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test",
+      "target": "frontend_src_test_stores_chat_stores_test_controlledstream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test",
+      "target": "frontend_src_test_stores_chat_stores_test_createcontrolledstream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L109",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_deferred",
@@ -13710,7 +15956,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L79",
+      "source_location": "L115",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_deferredpromise",
@@ -13720,7 +15966,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L32",
+      "source_location": "L68",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_initialstate",
@@ -13771,11 +16017,54 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test_controlledstream",
+      "target": "frontend_src_test_stores_chat_stores_test_controlledstream_callbacks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test_controlledstream",
+      "target": "frontend_src_types_api_sendmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L64",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test_createcontrolledstream",
+      "target": "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test_createcontrolledstream",
+      "target": "frontend_src_test_stores_chat_stores_test_deferredpromise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L100",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
       "target": "frontend_src_test_stores_chat_stores_test_buildmessage",

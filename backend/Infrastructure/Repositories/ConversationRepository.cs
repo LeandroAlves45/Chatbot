@@ -53,12 +53,12 @@ public class ConversationRepository : IConversationRepository
     }
 
     /// <summary>
-    /// TODO: Fica já feito mas comentado para uso posterior
-    /// Apaga uma conversa e todas as suas mensagens
+    /// Remove uma conversa e, por cascade (configurado no ChatbotDbContext),
+    /// todas as suas mensagens associadas.
     /// </summary>
-    //public Task DeleteAsync(Conversation conversation, CancellationToken cancellationToken = default)
-    //{
-    //_context.Conversations.Remove(conversation);
-    //return Task.CompletedTask;
-    //}
+    public Task DeleteAsync(Conversation conversation, CancellationToken cancellationToken = default)
+    {
+        _context.Conversations.Remove(conversation);
+        return Task.CompletedTask;
+    }
 }
