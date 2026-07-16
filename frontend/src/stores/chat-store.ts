@@ -196,7 +196,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       // 3) Consome o streaming do Claude
       await api.sendMessageStream(
         conversationId,
-        { content },
+        { content, imageUrl },
         {
           onChunk: (text) => {
             // Guard: se entretanto o utilizador mudou de conversa, ignora chunks tardios
@@ -269,6 +269,10 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }
   },
 
+  /**
+   * Renomeia uma conversa com update otimista e rollback em falha.
+   * Relança o erro para o componente decidir como o apresentar (toast).
+   */
   renameConversation: async (id: string, newTitle: string) => {
     const previousConversation = get().conversations.find((c) => c.id === id)
     if (previousConversation === undefined) return
@@ -292,6 +296,11 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }
   },
 
+  /**
+   * Apaga uma conversa. Sem update otimista (ação destrutiva) —
+   * se a conversa apagada era a ativa, reinicia o ecrã como
+   * startNewConversation().
+   */
   deleteConversation: async (id: string) => {
     await api.deleteConversation(id)
 
@@ -313,6 +322,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     })
   },
 
+  /** Define a imagem pendente de envio (ou limpa com null). */
   setPendingImage: (file: File | null) => set({ pendingImage: file }),
 
   clearError: () => set({ error: null }),

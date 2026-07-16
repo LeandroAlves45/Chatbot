@@ -1,5 +1,8 @@
 .claude/
-.cursor/
+.codex/
+AGENTS.md
+.agents/
+.vscode/
 node_modules/
 bin/
 obj/

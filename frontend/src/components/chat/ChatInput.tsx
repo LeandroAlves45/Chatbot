@@ -2,57 +2,98 @@
  * Caixa de envio: textarea auto-resize + botão de enviar
  * Usado no chat e EmptyState
  */
-import { useState } from 'react';
-import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
-import { ArrowUpIcon } from 'lucide-react';
+import { useState } from 'react'
+import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/components/ui/button'
+import { ArrowUpIcon, PaperclipIcon, XIcon } from 'lucide-react'
+import { useChatStore } from '@/stores/chat-store'
+import { toast } from 'sonner'
 
 export interface ChatInputProps {
   // onSend por prop (e não chamar o store diretamente): no chat envia mensagem,
   // no EmptyState cria conversa + envia — o comportamento difere, o visual não.
-  onSend: (content: string) => Promise<void>;
-  isDisabled: boolean;
+  onSend: (content: string) => Promise<void>
+  isDisabled: boolean
 }
 
 export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
-  const [content, setContent] = useState('');
+  const [content, setContent] = useState('')
+  const pendingImage = useChatStore((state) => state.pendingImage)
+  const setPendingImage = useChatStore((state) => state.setPendingImage)
+  const isUploadingImage = useChatStore((state) => state.isUploadingImage)
 
   function handleInput(e: React.ChangeEvent<HTMLTextAreaElement>) {
-    setContent(e.target.value);
+    setContent(e.target.value)
     // Auto-resize: encolher e crescer contéudo até 160px (design)
-    const el = e.currentTarget;
-    el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+    const el = e.currentTarget
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`
   }
 
   async function handleSend() {
-    const trimmedContent = content.trim();
-    if (!trimmedContent || isDisabled) return;
-    setContent('');
+    const trimmedContent = content.trim()
+    if ((!trimmedContent && !pendingImage) || isDisabled) return
+    setContent('')
     try {
-      await onSend(trimmedContent);
+      await onSend(trimmedContent)
     } catch {
-      setContent(trimmedContent);
+      setContent(trimmedContent)
+      // Distingue "falhou upload" de "falhou streaming", que já tem o
+      // seu próprio ErrorBanner
+      if (pendingImage) {
+        toast.error('Não foi possível enviar a mensagem. Tente novamente.')
+      }
     }
+  }
+
+  function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (file) {
+      setPendingImage(file)
+    }
+    // Validação de tipo/tamanho no frontend é só feedback rápido ao
+    // utilizador — a validação que importa (segurança) é sempre no
+    // backend (ImageAttachmentRules), nunca confiar só nisto aqui.
+    e.target.value = '' // reset para permitir re-selecionar o mesmo ficheiro
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>): void {
     // Enter envia / Shift+Enter novo parágrafo: convenção natural de chat
     if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
+      e.preventDefault()
+      handleSend()
     }
   }
 
   return (
     <div className="shrink-0 px-7 pb-5 pt-3">
-      <div className="mx-auto max-w-[760px]">
-        <div className="flex items-end gap-2.5 rounded-[14px] border border-white/10 bg-surface
-          py-2.5 pl-4 pr-2.5 transition-colors focus-within:border-brand/40 hover:border-brand/40">
+      <div className="mx-auto max-w-190">
+        {pendingImage && (
+          <div className="flex items-center gap-2 px-4 py-1 text-[12px] text-text-muted">
+            <span>{pendingImage.name}</span>
+            <button type="button" onClick={() => setPendingImage(null)} aria-label="Remover imagem">
+              <XIcon className="size-3" />
+            </button>
+          </div>
+        )}
+        <div
+          className="flex items-end gap-2.5 rounded-[14px] border border-white/10 bg-surface
+          py-2.5 pl-3 pr-2.5 transition-colors focus-within:border-brand/40 hover:border-brand/40"
+        >
+          <label className="cursor-pointer">
+            <PaperclipIcon className="size-4 text-text-muted" />
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              hidden
+              onChange={handleFileSelect}
+            />
+          </label>
+
           <Textarea
             rows={1}
             placeholder="Como posso ajudar-te hoje?"
-            className="max-h-40 min-h-[22px] flex-1 resize-none bg-transparent py-2
+            className="max-h-40 min-h-5.5 flex-1 resize-none bg-transparent py-2
             text-[14.5px] leading-normal outline-none placeholder:text-text-muted"
             value={content}
             onChange={(e) => handleInput(e)}
@@ -61,7 +102,7 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
           />
           <Button
             type="button"
-            disabled={isDisabled || !content.trim()}
+            disabled={isDisabled || isUploadingImage || (!content.trim() && !pendingImage)}
             className="h-9 w-9 shrink-0 rounded-[10px] bg-brand hover:bg-brand-hover"
             onClick={handleSend}
             aria-label="Enviar mensagem"
@@ -74,5 +115,5 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
         </p>
       </div>
     </div>
-  );
+  )
 }

@@ -24,8 +24,20 @@ public class SendMessageRequestValidator : AbstractValidator<SendMessageRequest>
 
         RuleFor(x => x.ImageUrl)
             // ImageUrl é opcional (nullable) — só valida formato SE vier preenchido
-            .Must(url => Uri.TryCreate(url, UriKind.Absolute, out _))
+            .Must(BeAnUploadedImagePath)
             .When(x => !string.IsNullOrEmpty(x.ImageUrl))
-            .WithMessage("ImageUrl must be a valid URL");
+            .WithMessage("ImageUrl must reference a previously uploaded image");
     }
+
+    /// <summary>
+    /// Confirma que ImageUrl é um caminho relativo gerado pelo próprio serviço
+    /// de upload (/uploads/{conversationId}/{ficheiro}), nunca uma URL absoluta
+    /// arbitrária fornecida pelo cliente — evita que este campo seja usado para
+    /// referenciar recursos externos (SSRF, tracking pixels).
+    /// </summary>
+    private static bool BeAnUploadedImagePath(string? url) =>
+        url is not null
+        && url.StartsWith("/uploads/", StringComparison.Ordinal)
+        && !url.Contains("..", StringComparison.Ordinal)
+        && Uri.TryCreate(url, UriKind.Relative, out _);
 }

@@ -34,6 +34,8 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 .vscode/
+!.vscode/extensions.json
+!.vscode/tasks.json
 .idea/
 *.suo
 *.ntvs*
@@ -44,6 +46,3 @@ Thumbs.db
 # Documentation
 docs/
 tasks/
-
-# Claude-mem context
-.cursor/rules/claude-mem-context.mdc
