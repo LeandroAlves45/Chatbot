@@ -4,7 +4,6 @@
 import type { MessageResponse } from '@/types/api'
 import { formatMessageTime } from '@/lib/format-date'
 import { formatAssistantContent } from '@/lib/format-message-content'
-import { Logo } from '@/components/Logo'
 
 export interface MessageBubbleProps {
   message: MessageResponse
@@ -27,7 +26,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
   if (message.role === 'assistant') {
     return (
       <div className="flex items-start gap-3 animate-in fade-in slide-in-from-bottom-2 duration-300">
-        <Logo size={40} className="mt-0.5 shrink-0" label="Claude" />
+        <img src="/logo.svg" alt="Claude" className="mt-0.5 h-10 w-10 shrink-0" />
         <div className="flex min-w-0 flex-col gap-1.5">
           {/* Whitespace-pre-wrap: Claude devolve texto com espaços em branco */}
           <p className="whitespace-pre-wrap text-[14.5px] leading-[1.65] text-text-assistant">

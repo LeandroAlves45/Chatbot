@@ -4,7 +4,6 @@
  */
 import { useChatStore } from '@/stores/chat-store'
 import { ChatInput } from '@/components/chat/ChatInput'
-import { Logo } from '@/components/Logo'
 
 export function EmptyState() {
   const createConversation = useChatStore((state) => state.createConversation)
@@ -24,7 +23,7 @@ export function EmptyState() {
     <div className="flex flex-1 flex-col items-center justify-center px-7">
       <div className="flex w-full max-w-160 -translate-y-8 flex-col items-center gap-6">
         <div className="hero-logo-glow">
-          <Logo size={120} className="relative" />
+          <img src="/logo.svg" alt="Claude Personal Assistant" className="relative h-30 w-30" />
         </div>
         <div className="text-center">
           <h1 className="text-[26px] font-semibold tracking-tight">Como posso ajudar-te hoje?</h1>

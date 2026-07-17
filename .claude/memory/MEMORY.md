@@ -6,6 +6,8 @@
 
 **Sprint 2.1 — Streaming SSE concluído** (14 jul 2026). Ver [sessão de conclusão](Sessions/2026-07-14-sprint2-streaming-sse-completed.md).
 
+**Sprint 2.2 — CRUD conversas, upload de imagem, toasts, animações concluído** (17 jul 2026). Ver [sessão de conclusão](Sessions/2026-07-17-sprint2.2-crud-media-completed.md). Rename/delete de conversas, anexo de imagem ao enviar mensagem, toasts (`sonner`) em erros de rename/delete, animações `tw-animate-css` na lista de conversas e mensagens, logo próprio da app (`/logo.svg`, corrigido nesta sessão — C recortado a transparente sem opacidade estava a desaparecer contra o fundo). `dotnet test` 34/34, `npm run test` 112/112.
+
 ### Backend
 - 4 endpoints: `POST/GET /api/conversations`, `GET/POST /api/conversations/{id}/messages`
 - `POST .../messages` devolve **SSE** (`chunk`, `done`, `error`) via `TypedResults.ServerSentEvents`
@@ -32,7 +34,7 @@
 
 ## Próximos Passos
 
-Sprint 2 restante (fora do 2.1): upload de imagens, delete/rename conversas, toasts, animations — ou avançar para Sprint 3 (Redis/cache) conforme prioridade.
+Sprint 2 concluída (2.1 + 2.2). Avançar para Sprint 3 (Redis/cache), ou fechar primeiro as verificações manuais opcionais de casos de erro do backend listadas em `docs/sprints/sprint2-crud-media/13-testing-checklist.md` (não bloqueiam, já cobertas por teste automatizado).
 
 ## Gotchas / Notas Importantes
 
@@ -44,3 +46,4 @@ Sprint 2 restante (fora do 2.1): upload de imagens, delete/rename conversas, toa
 - [Uploads locais não persistem no Render](gotcha_render_ephemeral_upload_storage.md) — `wwwroot/uploads` é adequado para desenvolvimento, mas produção exige object storage ou um persistent disk deliberadamente configurado
 - Hooks Claude vs Cursor: protocolos JSON diferentes — `PreToolUse` em `.claude/settings.json` bloqueia Cursor Agent; usar `.cursor/hooks.json` para o Cursor
 - Convenção de idiomas: backend em inglês (código, erros técnicos e payloads da API); frontend em português de Portugal para o utilizador final. `services/api.ts` traduz códigos SSE/HTTP estáveis para PT antes de entregar mensagens ao store; stores e componentes não mostram diretamente `error.message` vindo do backend.
+- Um `.svg` exportado do Inkscape pode ser só um wrapper `<image xlink:href="data:image/png;base64,...">` à volta de um PNG — continua raster, não vetorial. Extrair o base64 e inspecionar antes de assumir nitidez infinita.

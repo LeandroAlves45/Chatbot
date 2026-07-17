@@ -1,6 +1,11 @@
 {
   "communities": {
     "0": [
+      "backend_application_common_result",
+      "backend_application_common_result_application_common_result",
+      "backend_application_common_result_application_common_result_failure",
+      "backend_application_common_result_application_common_result_success",
+      "backend_application_dtos_dtos_application_dtos_conversationresponse",
       "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase",
       "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase_executeasync",
       "backend_application_usecases_createconversationusecase_cs_cancellationtoken",
@@ -11,11 +16,17 @@
       "backend_application_usecases_deleteconversationusecase_cs_guid",
       "backend_application_usecases_deleteconversationusecase_cs_iunitofwork",
       "backend_application_usecases_deleteconversationusecase_cs_task",
-      "backend_domain_entities_conversation",
-      "backend_domain_entities_conversation_cs_datetime",
-      "backend_domain_entities_conversation_cs_guid",
-      "backend_domain_entities_conversation_cs_message",
-      "backend_domain_entities_conversation_domain_entities_conversation",
+      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase",
+      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase_executeasync",
+      "backend_application_usecases_getconversationsusecase_cs_cancellationtoken",
+      "backend_application_usecases_getconversationsusecase_cs_ireadonlylist",
+      "backend_application_usecases_getconversationsusecase_cs_task",
+      "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase",
+      "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase_executeasync",
+      "backend_application_usecases_renameconversationusecase_cs_cancellationtoken",
+      "backend_application_usecases_renameconversationusecase_cs_guid",
+      "backend_application_usecases_renameconversationusecase_cs_iunitofwork",
+      "backend_application_usecases_renameconversationusecase_cs_task",
       "backend_domain_interfaces_iconversationrepository_cs_cancellationtoken",
       "backend_domain_interfaces_iconversationrepository_cs_guid",
       "backend_domain_interfaces_iconversationrepository_cs_ireadonlylist",
@@ -34,116 +45,17 @@
       "backend_infrastructure_database_unitofwork_cs_task",
       "backend_infrastructure_database_unitofwork_infrastructure_database_unitofwork",
       "backend_infrastructure_database_unitofwork_infrastructure_database_unitofwork_savechangesasync",
-      "backend_infrastructure_repositories_conversationrepository_cs_cancellationtoken",
-      "backend_infrastructure_repositories_conversationrepository_cs_guid",
-      "backend_infrastructure_repositories_conversationrepository_cs_ireadonlylist",
-      "backend_infrastructure_repositories_conversationrepository_cs_task",
-      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository",
-      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_add",
-      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_deleteasync",
-      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_getallbyuseridasync",
-      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_getbyidasync",
       "backend_tests_unit_usecases_createconversationusecasetests_cs_fact",
       "backend_tests_unit_usecases_createconversationusecasetests_cs_task",
       "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests",
       "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests_executeasync_withvalidtitle_shouldreturnresultsuccesswithtitle",
-      "chatbotdbcontext",
-      "icollection",
-      "user"
-    ],
-    "1": [
-      "abstractvalidator",
-      "backend_application_common_result",
-      "backend_application_common_result_application_common_result",
-      "backend_application_common_result_application_common_result_failure",
-      "backend_application_common_result_application_common_result_success",
-      "backend_application_dtos_dtos",
-      "backend_application_dtos_dtos_application_dtos_conversationresponse",
-      "backend_application_dtos_dtos_application_dtos_createconversationrequest",
-      "backend_application_dtos_dtos_application_dtos_messageresponse",
-      "backend_application_dtos_dtos_application_dtos_renameconversationrequest",
-      "backend_application_dtos_dtos_application_dtos_sendmessagerequest",
-      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase",
-      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase_executeasync",
-      "backend_application_usecases_getconversationsusecase_cs_cancellationtoken",
-      "backend_application_usecases_getconversationsusecase_cs_ireadonlylist",
-      "backend_application_usecases_getconversationsusecase_cs_task",
-      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase_executeasync",
-      "backend_application_usecases_getmessagesusecase_cs_cancellationtoken",
-      "backend_application_usecases_getmessagesusecase_cs_guid",
-      "backend_application_usecases_getmessagesusecase_cs_ireadonlylist",
-      "backend_application_usecases_getmessagesusecase_cs_task",
-      "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase_executeasync",
-      "backend_application_usecases_renameconversationusecase_cs_cancellationtoken",
-      "backend_application_usecases_renameconversationusecase_cs_guid",
-      "backend_application_usecases_renameconversationusecase_cs_task",
-      "backend_application_validators_createconversationrequestvalidator",
-      "backend_application_validators_createconversationrequestvalidator_application_validators_createconversationrequestvalidator",
-      "backend_application_validators_renameconversationrequest",
-      "backend_application_validators_renameconversationrequest_application_validators_renameconversationrequestvalidator",
-      "backend_application_validators_sendmessagerequestvalidator",
-      "backend_application_validators_sendmessagerequestvalidator_application_validators_sendmessagerequestvalidator",
-      "backend_application_validators_sendmessagerequestvalidator_application_validators_sendmessagerequestvalidator_beanuploadedimagepath",
-      "backend_application_validators_sendmessagerequestvalidator_cs_string",
       "backend_tests_unit_usecases_getconversationsusecasetests_cs_fact",
       "backend_tests_unit_usecases_getconversationsusecasetests_cs_task",
       "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests",
       "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests_executeasync_withmanyconversations_shouldreturneveryconversationbyorder",
-      "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests_executeasync_withnoconversations_returnsemptysuccessresult",
-      "backend_tests_unit_usecases_getmessagesusecasetests_cs_fact",
-      "backend_tests_unit_usecases_getmessagesusecasetests_cs_task",
-      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests",
-      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_returnsresultfailure_foranonexistentconversation",
-      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_withexistingconversation_returnsmessagefromrepository",
-      "csharp_namespace:3dda07eef4c1e8c7"
+      "backend_tests_unit_usecases_getconversationsusecasetests_tests_unit_usecases_getconversationsusecasetests_executeasync_withnoconversations_returnsemptysuccessresult"
     ],
-    "2": [
-      "anthropicclient",
-      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
-      "backend_domain_entities_message",
-      "backend_domain_entities_message_cs_datetime",
-      "backend_domain_entities_message_cs_guid",
-      "backend_domain_entities_message_domain_entities_message",
-      "backend_domain_entities_user",
-      "backend_domain_entities_user_cs_datetime",
-      "backend_domain_entities_user_cs_guid",
-      "backend_domain_entities_user_cs_icollection",
-      "backend_domain_entities_user_domain_entities_user",
-      "backend_domain_interfaces_ianthropicservice_cs_cancellationtoken",
-      "backend_domain_interfaces_ianthropicservice_cs_iasyncenumerable",
-      "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
-      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice",
-      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
-      "backend_domain_interfaces_imessagerepository_cs_cancellationtoken",
-      "backend_domain_interfaces_imessagerepository_cs_guid",
-      "backend_domain_interfaces_imessagerepository_cs_ireadonlylist",
-      "backend_domain_interfaces_imessagerepository_cs_task",
-      "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository",
-      "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository_getbyconversationidasync",
-      "backend_infrastructure_database_chatbotdbcontext_cs_modelbuilder",
-      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext",
-      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext_onmodelcreating",
-      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext_seeddefaultuser",
-      "backend_infrastructure_database_chatbotdbcontextfactory",
-      "backend_infrastructure_database_chatbotdbcontextfactory_infrastructure_database_chatbotdbcontextfactory",
-      "backend_infrastructure_database_chatbotdbcontextfactory_infrastructure_database_chatbotdbcontextfactory_createdbcontext",
-      "backend_infrastructure_externalservices_anthropicservice_cs_cancellationtoken",
-      "backend_infrastructure_externalservices_anthropicservice_cs_iasyncenumerable",
-      "backend_infrastructure_externalservices_anthropicservice_cs_ireadonlylist",
-      "backend_infrastructure_externalservices_anthropicservice_cs_string",
-      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice",
-      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
-      "backend_infrastructure_repositories_messagerepository_cs_cancellationtoken",
-      "backend_infrastructure_repositories_messagerepository_cs_guid",
-      "backend_infrastructure_repositories_messagerepository_cs_ireadonlylist",
-      "backend_infrastructure_repositories_messagerepository_cs_task",
-      "backend_infrastructure_repositories_messagerepository_infrastructure_repositories_messagerepository",
-      "backend_infrastructure_repositories_messagerepository_infrastructure_repositories_messagerepository_getbyconversationidasync",
-      "dbcontext",
-      "dbset",
-      "idesigntimedbcontextfactory"
-    ],
-    "3": [
+    "1": [
       "base_ui_react",
       "class_variance_authority",
       "clsx",
@@ -187,7 +99,7 @@
       "tw_animate_css",
       "zustand"
     ],
-    "4": [
+    "2": [
       "frontend_tsconfig_app",
       "frontend_tsconfig_app_compileroptions",
       "frontend_tsconfig_app_compileroptions_allowarbitraryextensions",
@@ -230,7 +142,7 @@
       "ref_vitest_globals",
       "ref_vscode"
     ],
-    "5": [
+    "3": [
       "backend_application_usecases_createconversationusecase",
       "backend_application_usecases_deleteconversationusecase",
       "backend_application_usecases_getconversationsusecase",
@@ -271,7 +183,7 @@
       "csharp_namespace:ae66df19a08362e3",
       "csharp_namespace:c4d9ddff5954bb98"
     ],
-    "6": [
+    "4": [
       "eslint",
       "eslint_config_prettier",
       "eslint_js",
@@ -312,7 +224,7 @@
       "vitejs_plugin_react",
       "vitest"
     ],
-    "7": [
+    "5": [
       "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror",
       "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_error",
       "backend_application_usecases_sendmessageusecase_application_usecases_chunkorerror_success",
@@ -352,7 +264,41 @@
       "mock",
       "streampreparation"
     ],
-    "8": [
+    "6": [
+      "backend_domain_entities_conversation",
+      "backend_domain_entities_conversation_cs_datetime",
+      "backend_domain_entities_conversation_cs_guid",
+      "backend_domain_entities_conversation_cs_message",
+      "backend_domain_entities_conversation_domain_entities_conversation",
+      "backend_domain_entities_conversation_domain_entities_conversation_addmessage",
+      "backend_domain_entities_conversation_domain_entities_conversation_rename",
+      "backend_infrastructure_repositories_conversationrepository_cs_cancellationtoken",
+      "backend_infrastructure_repositories_conversationrepository_cs_guid",
+      "backend_infrastructure_repositories_conversationrepository_cs_ireadonlylist",
+      "backend_infrastructure_repositories_conversationrepository_cs_task",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_add",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_deleteasync",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_getallbyuseridasync",
+      "backend_infrastructure_repositories_conversationrepository_infrastructure_repositories_conversationrepository_getbyidasync",
+      "backend_tests_unit_domain_conversationtests_cs_datetime",
+      "backend_tests_unit_domain_conversationtests_cs_fact",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_toaddmessage_updateupdatedat",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withemptycontent_throwsargumentexception",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withinvalidrole_throwsargumentexception",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withroleandvalidcontent_addsmessagetothelist",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_createconversation",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_trimswhitespacefromtitle",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withemptytitle_throwsargumentexception",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withtittleexceedingmaxlength_throwsargumentnullexception",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withvalidtitle_updatestitleandupdatedat",
+      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withwhitespaceonlytitle_throwsargumentexception",
+      "chatbotdbcontext",
+      "icollection",
+      "user"
+    ],
+    "7": [
       "backend_chatbot",
       "backend_infrastructure_infrastructure",
       "backend_infrastructure_infrastructure_csproj_framework_net10_0",
@@ -382,7 +328,7 @@
       "nuget_xunit_runner_visualstudio",
       "sdk_microsoft_net_sdk_web"
     ],
-    "9": [
+    "8": [
       "backend_domain_constants_imageattachmentrules",
       "backend_domain_constants_imageattachmentrules_cs_string",
       "backend_domain_constants_imageattachmentrules_domain_constants_imageattachmentrules",
@@ -412,36 +358,37 @@
       "long",
       "theory"
     ],
-    "10": [
-      "frontend_src_app",
-      "frontend_src_app_app",
-      "frontend_src_components_chat_chatheader",
-      "frontend_src_components_chat_chatheader_chatheader",
-      "frontend_src_components_chat_chatinput",
-      "frontend_src_components_chat_chatinput_chatinput",
-      "frontend_src_components_chat_chatinput_chatinputprops",
-      "frontend_src_components_chat_emptystate",
-      "frontend_src_components_chat_emptystate_emptystate",
-      "frontend_src_components_chat_errorbanner",
-      "frontend_src_components_chat_errorbanner_errorbanner",
-      "frontend_src_components_chat_errorbanner_errorbannerprops",
-      "frontend_src_components_chat_messagelist",
-      "frontend_src_components_chat_messagelist_messagelist",
-      "frontend_src_components_layout_sidebar_sidebar",
-      "frontend_src_main",
-      "frontend_src_services_api_api",
-      "frontend_src_stores_chat_store",
-      "frontend_src_stores_chat_store_movetotop",
-      "frontend_src_stores_chat_store_toerrormessage",
-      "frontend_src_stores_chat_store_usechatstore",
-      "frontend_src_test_components_chatinput_test",
-      "frontend_src_test_components_chatinput_test_deferred",
-      "frontend_src_test_components_chatinput_test_deferredpromise",
-      "frontend_src_test_components_chatinput_test_renderchatinput",
-      "frontend_src_test_components_chatinput_test_renderchatinputoptions",
-      "frontend_src_test_components_chatinput_test_typeandsend"
+    "9": [
+      "frontend_src_services_api",
+      "frontend_src_services_api_createconversation",
+      "frontend_src_services_api_deleteconversation",
+      "frontend_src_services_api_getconversations",
+      "frontend_src_services_api_getmessages",
+      "frontend_src_services_api_http_error_messages",
+      "frontend_src_services_api_parsesseblock",
+      "frontend_src_services_api_renameconversation",
+      "frontend_src_services_api_request",
+      "frontend_src_services_api_sendmessagestream",
+      "frontend_src_services_api_stream_error_messages",
+      "frontend_src_services_api_streamcallbacks",
+      "frontend_src_services_api_tohttperrormessage",
+      "frontend_src_services_api_tostreamerrormessage",
+      "frontend_src_services_api_uploadimage",
+      "frontend_src_test_services_api_test",
+      "frontend_src_test_services_api_test_buildcallbacks",
+      "frontend_src_test_services_api_test_buildconversationresponse",
+      "frontend_src_test_services_api_test_buildimagefile",
+      "frontend_src_test_services_api_test_buildsendmessageresponse",
+      "frontend_src_test_services_api_test_buildsseresponse",
+      "frontend_src_test_services_api_test_fetchmock",
+      "frontend_src_types_api",
+      "frontend_src_types_api_createconversationrequest",
+      "frontend_src_types_api_renameconversationrequest",
+      "frontend_src_types_api_sendmessagerequest",
+      "frontend_src_types_api_sendmessageresponse",
+      "frontend_src_types_api_uploadimageresponse"
     ],
-    "11": [
+    "10": [
       "backend_infrastructure_database_migrations_20260708184615_initialcreate",
       "backend_infrastructure_database_migrations_20260708184615_initialcreate_cs_migrationbuilder",
       "backend_infrastructure_database_migrations_20260708184615_initialcreate_designer",
@@ -468,7 +415,7 @@
       "migration",
       "modelsnapshot"
     ],
-    "12": [
+    "11": [
       "frontend_components",
       "frontend_components_aliases",
       "frontend_components_aliases_components",
@@ -492,31 +439,7 @@
       "frontend_components_tailwind_prefix",
       "frontend_components_tsx"
     ],
-    "13": [
-      "frontend_src_services_api",
-      "frontend_src_services_api_createconversation",
-      "frontend_src_services_api_deleteconversation",
-      "frontend_src_services_api_getconversations",
-      "frontend_src_services_api_getmessages",
-      "frontend_src_services_api_http_error_messages",
-      "frontend_src_services_api_parsesseblock",
-      "frontend_src_services_api_renameconversation",
-      "frontend_src_services_api_request",
-      "frontend_src_services_api_sendmessagestream",
-      "frontend_src_services_api_stream_error_messages",
-      "frontend_src_services_api_tohttperrormessage",
-      "frontend_src_services_api_tostreamerrormessage",
-      "frontend_src_services_api_uploadimage",
-      "frontend_src_test_services_api_test",
-      "frontend_src_test_services_api_test_buildcallbacks",
-      "frontend_src_test_services_api_test_buildconversationresponse",
-      "frontend_src_test_services_api_test_buildimagefile",
-      "frontend_src_test_services_api_test_buildsendmessageresponse",
-      "frontend_src_test_services_api_test_buildsseresponse",
-      "frontend_src_test_services_api_test_fetchmock",
-      "frontend_src_types_api_uploadimageresponse"
-    ],
-    "14": [
+    "12": [
       "frontend_tsconfig_node",
       "frontend_tsconfig_node_compileroptions",
       "frontend_tsconfig_node_compileroptions_allowimportingtsextensions",
@@ -539,7 +462,29 @@
       "ref_node",
       "ref_vite_config_ts"
     ],
-    "15": [
+    "13": [
+      "frontend_src_app",
+      "frontend_src_app_app",
+      "frontend_src_components_chat_chatheader",
+      "frontend_src_components_chat_chatheader_chatheader",
+      "frontend_src_components_chat_chatinput",
+      "frontend_src_components_chat_chatinput_chatinput",
+      "frontend_src_components_chat_chatinput_chatinputprops",
+      "frontend_src_components_chat_emptystate",
+      "frontend_src_components_chat_emptystate_emptystate",
+      "frontend_src_components_chat_errorbanner",
+      "frontend_src_components_chat_errorbanner_errorbanner",
+      "frontend_src_components_chat_errorbanner_errorbannerprops",
+      "frontend_src_main",
+      "frontend_src_stores_chat_store_usechatstore",
+      "frontend_src_test_components_chatinput_test",
+      "frontend_src_test_components_chatinput_test_deferred",
+      "frontend_src_test_components_chatinput_test_deferredpromise",
+      "frontend_src_test_components_chatinput_test_renderchatinput",
+      "frontend_src_test_components_chatinput_test_renderchatinputoptions",
+      "frontend_src_test_components_chatinput_test_typeandsend"
+    ],
+    "14": [
       "backend_application_dtos_dtos_application_dtos_sendmessageresponse",
       "backend_domain_interfaces_iimagestorageservice",
       "backend_domain_interfaces_iimagestorageservice_cs_cancellationtoken",
@@ -560,7 +505,7 @@
       "sseitem",
       "webapplication"
     ],
-    "16": [
+    "15": [
       "frontend_src_components_ui_avatar",
       "frontend_src_components_ui_avatar_avatar",
       "frontend_src_components_ui_avatar_avatarbadge",
@@ -581,64 +526,65 @@
       "frontend_src_lib_utils",
       "frontend_src_lib_utils_cn"
     ],
+    "16": [
+      "abstractvalidator",
+      "backend_application_dtos_dtos",
+      "backend_application_dtos_dtos_application_dtos_createconversationrequest",
+      "backend_application_dtos_dtos_application_dtos_messageresponse",
+      "backend_application_dtos_dtos_application_dtos_renameconversationrequest",
+      "backend_application_dtos_dtos_application_dtos_sendmessagerequest",
+      "backend_application_validators_createconversationrequestvalidator",
+      "backend_application_validators_createconversationrequestvalidator_application_validators_createconversationrequestvalidator",
+      "backend_application_validators_renameconversationrequest",
+      "backend_application_validators_renameconversationrequest_application_validators_renameconversationrequestvalidator",
+      "backend_application_validators_sendmessagerequestvalidator",
+      "backend_application_validators_sendmessagerequestvalidator_application_validators_sendmessagerequestvalidator",
+      "backend_application_validators_sendmessagerequestvalidator_application_validators_sendmessagerequestvalidator_beanuploadedimagepath",
+      "backend_application_validators_sendmessagerequestvalidator_cs_string",
+      "csharp_namespace:3dda07eef4c1e8c7"
+    ],
     "17": [
-      "backend_domain_entities_conversation_domain_entities_conversation_addmessage",
-      "backend_domain_entities_conversation_domain_entities_conversation_rename",
-      "backend_tests_unit_domain_conversationtests_cs_datetime",
-      "backend_tests_unit_domain_conversationtests_cs_fact",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_toaddmessage_updateupdatedat",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withemptycontent_throwsargumentexception",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withinvalidrole_throwsargumentexception",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_addmessage_withroleandvalidcontent_addsmessagetothelist",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_createconversation",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_trimswhitespacefromtitle",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withemptytitle_throwsargumentexception",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withtittleexceedingmaxlength_throwsargumentnullexception",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withvalidtitle_updatestitleandupdatedat",
-      "backend_tests_unit_domain_conversationtests_tests_unit_domain_conversationtests_rename_withwhitespaceonlytitle_throwsargumentexception"
+      "frontend_src_services_api_api",
+      "frontend_src_services_api_apierror",
+      "frontend_src_services_api_apierror_constructor",
+      "frontend_src_stores_chat_store",
+      "frontend_src_stores_chat_store_chatstate",
+      "frontend_src_stores_chat_store_movetotop",
+      "frontend_src_stores_chat_store_toerrormessage",
+      "frontend_src_test_stores_chat_stores_test",
+      "frontend_src_test_stores_chat_stores_test_buildconversation",
+      "frontend_src_test_stores_chat_stores_test_buildmessage",
+      "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
+      "frontend_src_test_stores_chat_stores_test_createcontrolledstream",
+      "frontend_src_test_stores_chat_stores_test_deferred",
+      "frontend_src_test_stores_chat_stores_test_deferredpromise",
+      "frontend_src_types_api_messageresponse"
     ],
     "18": [
-      "frontend_src_components_conversation_conversationlistitem",
-      "frontend_src_components_conversation_conversationlistitem_conversationlistitem",
-      "frontend_src_components_conversation_conversationlistitem_conversationlistitemprops",
-      "frontend_src_test_components_conversationlistitem_test",
-      "frontend_src_test_components_conversationlistitem_test_buildconversation",
-      "frontend_src_test_components_conversationlistitem_test_renderitem",
-      "frontend_src_test_components_conversationlistitem_test_renderoptions",
-      "frontend_src_types_api",
-      "frontend_src_types_api_conversationresponse",
-      "frontend_src_types_api_createconversationrequest",
-      "frontend_src_types_api_renameconversationrequest",
-      "frontend_src_types_api_sendmessagerequest"
+      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase_executeasync",
+      "backend_application_usecases_getmessagesusecase_cs_cancellationtoken",
+      "backend_application_usecases_getmessagesusecase_cs_guid",
+      "backend_application_usecases_getmessagesusecase_cs_ireadonlylist",
+      "backend_application_usecases_getmessagesusecase_cs_task",
+      "backend_tests_unit_usecases_getmessagesusecasetests_cs_fact",
+      "backend_tests_unit_usecases_getmessagesusecasetests_cs_task",
+      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests",
+      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_returnsresultfailure_foranonexistentconversation",
+      "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests_executeasync_withexistingconversation_returnsmessagefromrepository"
     ],
     "19": [
-      "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase",
-      "backend_application_usecases_renameconversationusecase_cs_iunitofwork",
-      "backend_tests_unit_usecases_renameconversationusecasetest_cs_fact",
-      "backend_tests_unit_usecases_renameconversationusecasetest_cs_mock",
-      "backend_tests_unit_usecases_renameconversationusecasetest_cs_task",
-      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest",
-      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_createconversation",
-      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_createusecase",
-      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_executeasync_withinvalidtitle_returnsfailurewithdomainmessage",
-      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_executeasync_withnonexistingconversation_returnsfailure",
-      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_executeasync_withvalidtitle_renamesandreturnssuccess"
+      "backend_infrastructure_database_chatbotdbcontext_cs_modelbuilder",
+      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext",
+      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext_onmodelcreating",
+      "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext_seeddefaultuser",
+      "backend_infrastructure_database_chatbotdbcontextfactory",
+      "backend_infrastructure_database_chatbotdbcontextfactory_infrastructure_database_chatbotdbcontextfactory",
+      "backend_infrastructure_database_chatbotdbcontextfactory_infrastructure_database_chatbotdbcontextfactory_createdbcontext",
+      "dbcontext",
+      "dbset",
+      "idesigntimedbcontextfactory"
     ],
     "20": [
-      "frontend_src_components_chat_typingindicator",
-      "frontend_src_components_chat_typingindicator_typingindicator",
-      "frontend_src_components_conversation_deleteconversationdialog",
-      "frontend_src_components_conversation_deleteconversationdialog_deleteconversationdialog",
-      "frontend_src_components_conversation_deleteconversationdialog_deleteconversationdialogprops",
-      "frontend_src_components_layout_sidebar",
-      "frontend_src_components_logo",
-      "frontend_src_components_logo_logo",
-      "frontend_src_components_logo_logoprops",
-      "frontend_src_test_components_deleteconversationdialog_test",
-      "frontend_src_test_components_deleteconversationdialog_test_renderdialog"
-    ],
-    "21": [
       "backend_tests_integration_externalservices_localimagestorageservicetests",
       "backend_tests_integration_externalservices_localimagestorageservicetests_cs_fact",
       "backend_tests_integration_externalservices_localimagestorageservicetests_cs_task",
@@ -650,7 +596,7 @@
       "backend_tests_integration_externalservices_localimagestorageservicetests_tests_integration_externalservices_localimagestorageservicetests_saveasync_withvalidimage_writesfileandreturnsrelativeurl",
       "csharp_namespace:d175b6e2b0e803ba"
     ],
-    "22": [
+    "21": [
       "backend_webapi_properties_launchsettings",
       "backend_webapi_properties_launchsettings_environmentvariables_aspnetcore_environment",
       "backend_webapi_properties_launchsettings_http_applicationurl",
@@ -661,6 +607,18 @@
       "backend_webapi_properties_launchsettings_profiles",
       "backend_webapi_properties_launchsettings_profiles_http",
       "backend_webapi_properties_launchsettings_schema"
+    ],
+    "22": [
+      "frontend_src_components_chat_messagebubble",
+      "frontend_src_components_chat_messagebubble_messagebubble",
+      "frontend_src_components_chat_messagebubble_messagebubbleprops",
+      "frontend_src_components_chat_messagelist",
+      "frontend_src_components_chat_messagelist_messagelist",
+      "frontend_src_components_chat_typingindicator",
+      "frontend_src_components_chat_typingindicator_typingindicator",
+      "frontend_src_test_components_messagebubble_test",
+      "frontend_src_test_components_messagebubble_test_buildmessage",
+      "frontend_src_test_components_messagebubble_test_rendermessagebubble"
     ],
     "23": [
       "backend_tests_unit_usecases_deleteconversationusecasetests_cs_fact",
@@ -674,6 +632,17 @@
       "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withnonexistingconversation_returnsfailure"
     ],
     "24": [
+      "backend_tests_unit_usecases_renameconversationusecasetest_cs_fact",
+      "backend_tests_unit_usecases_renameconversationusecasetest_cs_mock",
+      "backend_tests_unit_usecases_renameconversationusecasetest_cs_task",
+      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest",
+      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_createconversation",
+      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_createusecase",
+      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_executeasync_withinvalidtitle_returnsfailurewithdomainmessage",
+      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_executeasync_withnonexistingconversation_returnsfailure",
+      "backend_tests_unit_usecases_renameconversationusecasetest_tests_unit_usecases_renameconversationusecasetest_executeasync_withvalidtitle_renamesandreturnssuccess"
+    ],
+    "25": [
       "backend_webapi_filters_validationfilter",
       "backend_webapi_filters_validationfilter_webapi_filters_validationfilter",
       "backend_webapi_filters_validationfilter_webapi_filters_validationfilter_invokeasync",
@@ -684,18 +653,37 @@
       "ivalidator",
       "valuetask"
     ],
-    "25": [
-      "frontend_src_services_api_streamcallbacks",
-      "frontend_src_test_stores_chat_stores_test",
-      "frontend_src_test_stores_chat_stores_test_buildconversation",
-      "frontend_src_test_stores_chat_stores_test_buildmessage",
-      "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
-      "frontend_src_test_stores_chat_stores_test_createcontrolledstream",
-      "frontend_src_test_stores_chat_stores_test_deferred",
-      "frontend_src_test_stores_chat_stores_test_deferredpromise",
-      "frontend_src_types_api_sendmessageresponse"
-    ],
     "26": [
+      "anthropicclient",
+      "backend_domain_interfaces_ianthropicservice_cs_cancellationtoken",
+      "backend_domain_interfaces_ianthropicservice_cs_iasyncenumerable",
+      "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
+      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice",
+      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
+      "backend_infrastructure_externalservices_anthropicservice_cs_string",
+      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice"
+    ],
+    "27": [
+      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
+      "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository",
+      "backend_infrastructure_repositories_messagerepository_cs_cancellationtoken",
+      "backend_infrastructure_repositories_messagerepository_cs_guid",
+      "backend_infrastructure_repositories_messagerepository_cs_ireadonlylist",
+      "backend_infrastructure_repositories_messagerepository_cs_task",
+      "backend_infrastructure_repositories_messagerepository_infrastructure_repositories_messagerepository",
+      "backend_infrastructure_repositories_messagerepository_infrastructure_repositories_messagerepository_getbyconversationidasync"
+    ],
+    "28": [
+      "backend_domain_entities_message",
+      "backend_domain_entities_message_cs_datetime",
+      "backend_domain_entities_message_cs_guid",
+      "backend_domain_entities_message_domain_entities_message",
+      "backend_infrastructure_externalservices_anthropicservice_cs_cancellationtoken",
+      "backend_infrastructure_externalservices_anthropicservice_cs_iasyncenumerable",
+      "backend_infrastructure_externalservices_anthropicservice_cs_ireadonlylist",
+      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync"
+    ],
+    "29": [
       "backend_webapi_middleware_errorhandlingmiddleware",
       "backend_webapi_middleware_errorhandlingmiddleware_cs_task",
       "backend_webapi_middleware_errorhandlingmiddleware_webapi_middleware_errorhandlingmiddleware",
@@ -705,17 +693,17 @@
       "ilogger",
       "requestdelegate"
     ],
-    "27": [
-      "frontend_src_components_chat_messagebubble",
-      "frontend_src_components_chat_messagebubble_messagebubble",
-      "frontend_src_components_chat_messagebubble_messagebubbleprops",
-      "frontend_src_stores_chat_store_chatstate",
-      "frontend_src_test_components_messagebubble_test",
-      "frontend_src_test_components_messagebubble_test_buildmessage",
-      "frontend_src_test_components_messagebubble_test_rendermessagebubble",
-      "frontend_src_types_api_messageresponse"
+    "30": [
+      "frontend_src_components_conversation_conversationlistitem",
+      "frontend_src_components_conversation_conversationlistitem_conversationlistitem",
+      "frontend_src_components_conversation_conversationlistitem_conversationlistitemprops",
+      "frontend_src_test_components_conversationlistitem_test",
+      "frontend_src_test_components_conversationlistitem_test_buildconversation",
+      "frontend_src_test_components_conversationlistitem_test_renderitem",
+      "frontend_src_test_components_conversationlistitem_test_renderoptions",
+      "frontend_src_types_api_conversationresponse"
     ],
-    "28": [
+    "31": [
       "frontend_tsconfig",
       "frontend_tsconfig_compileroptions",
       "frontend_tsconfig_compileroptions_paths",
@@ -724,7 +712,7 @@
       "frontend_tsconfig_paths",
       "frontend_tsconfig_references"
     ],
-    "29": [
+    "32": [
       "backend_application_common_streamevent",
       "backend_application_common_streamevent_application_common_streamevent",
       "backend_application_common_streamevent_application_common_streamevent_chunk",
@@ -732,85 +720,112 @@
       "backend_application_common_streamevent_application_common_streamevent_error",
       "backend_application_common_streamevent_application_common_streameventkind"
     ],
-    "30": [
-      "frontend_src_services_api_apierror",
-      "frontend_src_services_api_apierror_constructor",
+    "33": [
+      "backend_domain_entities_user",
+      "backend_domain_entities_user_cs_datetime",
+      "backend_domain_entities_user_cs_guid",
+      "backend_domain_entities_user_cs_icollection",
+      "backend_domain_entities_user_domain_entities_user"
+    ],
+    "34": [
+      "backend_domain_interfaces_imessagerepository_cs_cancellationtoken",
+      "backend_domain_interfaces_imessagerepository_cs_guid",
+      "backend_domain_interfaces_imessagerepository_cs_ireadonlylist",
+      "backend_domain_interfaces_imessagerepository_cs_task",
+      "backend_domain_interfaces_imessagerepository_domain_interfaces_imessagerepository_getbyconversationidasync"
+    ],
+    "35": [
+      "frontend_src_components_conversation_deleteconversationdialog",
+      "frontend_src_components_conversation_deleteconversationdialog_deleteconversationdialog",
+      "frontend_src_components_conversation_deleteconversationdialog_deleteconversationdialogprops",
+      "frontend_src_test_components_deleteconversationdialog_test",
+      "frontend_src_test_components_deleteconversationdialog_test_renderdialog"
+    ],
+    "36": [
+      "frontend_src_components_layout_sidebar",
+      "frontend_src_components_layout_sidebar_sidebar",
       "frontend_src_test_components_sidebar_test",
       "frontend_src_test_components_sidebar_test_buildconversation",
       "frontend_src_test_components_sidebar_test_initialchatstate"
     ],
-    "31": [
+    "37": [
       "frontend_src_lib_format_date",
       "frontend_src_lib_format_date_formatmessagetime",
       "frontend_src_lib_format_date_formatrelativetime",
       "frontend_src_test_lib_format_date_test"
     ],
-    "32": [
+    "38": [
       "frontend_src_vite_env_d",
       "frontend_src_vite_env_d_importmeta",
       "frontend_src_vite_env_d_importmetaenv"
     ],
-    "33": [
+    "39": [
       "frontend_src_lib_format_message_content",
       "frontend_src_lib_format_message_content_formatassistantcontent"
     ],
-    "34": [
+    "40": [
       "frontend_vite_config",
       "frontend_vite_config_rationale_18"
     ],
-    "35": [
+    "41": [
       "backend_application_usecases_sendmessageusecase_cs_streampreparation"
     ],
-    "36": [
+    "42": [
       "backend_domain_entities_conversation_cs_icollection"
     ],
-    "37": [
+    "43": [
       "frontend_eslint_config"
     ],
-    "38": [
+    "44": [
       "frontend_src_test_setup"
     ]
   },
   "cohesion": {
-    "0": 0.058673469387755105,
-    "1": 0.05919661733615222,
-    "2": 0.05179704016913319,
-    "3": 0.047619047619047616,
-    "4": 0.05,
-    "5": 0.1349527665317139,
-    "6": 0.05128205128205128,
-    "7": 0.13513513513513514,
-    "8": 0.07671957671957672,
-    "9": 0.10317460317460317,
-    "10": 0.1396011396011396,
-    "11": 0.09,
-    "12": 0.09090909090909091,
-    "13": 0.15584415584415584,
-    "14": 0.09523809523809523,
-    "15": 0.1286549707602339,
-    "16": 0.19883040935672514,
-    "17": 0.3238095238095238,
-    "18": 0.25757575757575757,
-    "19": 0.34545454545454546,
-    "20": 0.2545454545454545,
-    "21": 0.4222222222222222,
-    "22": 0.2,
+    "0": 0.05152394775036284,
+    "1": 0.047619047619047616,
+    "2": 0.05,
+    "3": 0.1349527665317139,
+    "4": 0.05128205128205128,
+    "5": 0.13513513513513514,
+    "6": 0.125,
+    "7": 0.07671957671957672,
+    "8": 0.10317460317460317,
+    "9": 0.13756613756613756,
+    "10": 0.09,
+    "11": 0.09090909090909091,
+    "12": 0.09523809523809523,
+    "13": 0.14736842105263157,
+    "14": 0.1286549707602339,
+    "15": 0.19883040935672514,
+    "16": 0.17142857142857143,
+    "17": 0.2,
+    "18": 0.26666666666666666,
+    "19": 0.26666666666666666,
+    "20": 0.4222222222222222,
+    "21": 0.2,
+    "22": 0.28888888888888886,
     "23": 0.4722222222222222,
-    "24": 0.2222222222222222,
-    "25": 0.3333333333333333,
+    "24": 0.4722222222222222,
+    "25": 0.2222222222222222,
     "26": 0.25,
-    "27": 0.39285714285714285,
-    "28": 0.2857142857142857,
-    "29": 0.4,
-    "30": 0.4,
-    "31": 0.8333333333333334,
-    "32": 0.6666666666666666,
-    "33": 1.0,
-    "34": 1.0,
-    "35": 1.0,
-    "36": 1.0,
-    "37": 1.0,
-    "38": 1.0
+    "27": 0.25,
+    "28": 0.25,
+    "29": 0.25,
+    "30": 0.39285714285714285,
+    "31": 0.2857142857142857,
+    "32": 0.4,
+    "33": 0.4,
+    "34": 0.4,
+    "35": 0.5,
+    "36": 0.5,
+    "37": 0.8333333333333334,
+    "38": 0.6666666666666666,
+    "39": 1.0,
+    "40": 1.0,
+    "41": 1.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0
   },
   "gods": [
     {
@@ -844,11 +859,6 @@
       "degree": 16
     },
     {
-      "id": "frontend_src_stores_chat_store_usechatstore",
-      "label": "useChatStore",
-      "degree": 16
-    },
-    {
       "id": "csharp_namespace:2488b83f70616623",
       "label": "Application.DTOs",
       "degree": 15
@@ -862,14 +872,19 @@
       "id": "backend_tests_unit_usecases_sendmessageusecasetests_tests_unit_usecases_sendmessageusecasetests",
       "label": "SendMessageUseCaseTests",
       "degree": 14
+    },
+    {
+      "id": "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext",
+      "label": "ChatbotDbContext",
+      "degree": 12
     }
   ],
   "surprises": [
     {
-      "source": "GetConversationsUseCase",
+      "source": "GetMessagesUseCase",
       "target": "IConversationRepository",
       "source_files": [
-        "backend/Application/UseCases/GetConversationsUseCase.cs",
+        "backend/Application/UseCases/GetMessagesUseCase.cs",
         "backend/Domain/Interfaces/IConversationRepository.cs"
       ],
       "confidence": "EXTRACTED",
@@ -877,11 +892,22 @@
       "why": "bridges separate communities"
     },
     {
-      "source": "GetMessagesUseCase",
-      "target": "IConversationRepository",
+      "source": "ChatbotDbContext",
+      "target": "Message",
       "source_files": [
-        "backend/Application/UseCases/GetMessagesUseCase.cs",
-        "backend/Domain/Interfaces/IConversationRepository.cs"
+        "backend/Infrastructure/Database/ChatbotDbContext.cs",
+        "backend/Domain/Entities/Message.cs"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "ChatbotDbContext",
+      "target": "User",
+      "source_files": [
+        "backend/Infrastructure/Database/ChatbotDbContext.cs",
+        "backend/Domain/Entities/User.cs"
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
@@ -908,34 +934,23 @@
       "confidence": "EXTRACTED",
       "relation": "references",
       "why": "bridges separate communities"
-    },
-    {
-      "source": "ChatHeader()",
-      "target": "useChatStore",
-      "source_files": [
-        "frontend/src/components/chat/ChatHeader.tsx",
-        "frontend/src/stores/chat-store.ts"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "peripheral node `ChatHeader()` unexpectedly reaches hub `useChatStore`"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `Conversation` connect `Conversation` to `ChatbotDbContext`, `SendMessageUseCaseTests`, `ConversationTests`, `RenameConversationUseCaseTest`, `DeleteConversationUseCaseTests`?",
-      "why": "High betweenness centrality (0.055) - this node is a cross-community bridge."
+      "question": "Why does `Conversation` connect `Conversation` to `IConversationRepository`, `SendMessageUseCaseTests`, `ChatbotDbContext`, `DeleteConversationUseCaseTests`, `RenameConversationUseCaseTest`?",
+      "why": "High betweenness centrality (0.056) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `Domain.Interfaces` connect `Domain.Interfaces` to `Conversation`, `.ToSseStreamAsync`?",
-      "why": "High betweenness centrality (0.048) - this node is a cross-community bridge."
+      "question": "Why does `Domain.Interfaces` connect `Domain.Interfaces` to `IConversationRepository`, `.ToSseStreamAsync`?",
+      "why": "High betweenness centrality (0.049) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `ChatbotDbContext` connect `ChatbotDbContext` to `Conversation`, `Domain.Interfaces`?",
-      "why": "High betweenness centrality (0.037) - this node is a cross-community bridge."
+      "question": "Why does `ChatbotDbContext` connect `ChatbotDbContext` to `IConversationRepository`, `User`, `Domain.Interfaces`, `Conversation`, `.GetByConversationIdAsync`, `Message`?",
+      "why": "High betweenness centrality (0.038) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
@@ -944,18 +959,18 @@
     },
     {
       "type": "low_cohesion",
-      "question": "Should `Conversation` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.058673469387755105 - nodes in this community are weakly interconnected."
+      "question": "Should `IConversationRepository` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.05152394775036284 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `.ExecuteAsync` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.05919661733615222 - nodes in this community are weakly interconnected."
+      "question": "Should `dependencies` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.047619047619047616 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `ChatbotDbContext` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.05179704016913319 - nodes in this community are weakly interconnected."
+      "question": "Should `compilerOptions` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.05 - nodes in this community are weakly interconnected."
     }
   ]
 }

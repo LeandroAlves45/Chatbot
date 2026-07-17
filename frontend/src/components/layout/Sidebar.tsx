@@ -7,7 +7,6 @@ import { PlusIcon } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { ConversationListItem } from '@/components/conversation/ConversationListItem'
 import { Button } from '@/components/ui/button'
-import { Logo } from '@/components/Logo'
 import { DeleteConversationDialog } from '@/components/conversation/DeleteConversationDialog'
 import { toast } from 'sonner'
 import { ApiError } from '@/services/api'
@@ -68,7 +67,7 @@ export function Sidebar() {
     <aside className="flex w-70 shrink-0 flex-col bg-surface border-r border-border-subtle">
       {/* Header */}
       <div className="flex items-center gap-2.5 px-5 pt-5 pb-4">
-        <Logo size={60} />
+        <img src="/logo.svg" alt="Claude Personal Assistant" className="h-[60px] w-[60px]" />
         <div>
           <p className="text-[18px] leading-tight font-semibold">Claude</p>
           <p className="text-[12px] text-text-muted tracking-wide">Personal Assistant</p>
