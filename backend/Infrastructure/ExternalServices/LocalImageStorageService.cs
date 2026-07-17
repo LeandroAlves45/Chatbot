@@ -1,7 +1,7 @@
-using Microsoft.AspNetCore.Hosting;
-
 using Domain.Constants;
 using Domain.Interfaces;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.ExternalServices;
 
@@ -24,13 +24,17 @@ public class LocalImageStorageService : IImageStorageService
     // IWebHostEnvironment.WebRootPath dá o caminho absoluto de wwwroot/ de
     // forma portável entre ambientes (dev/produção), em vez de assumir um caminho fixo.
     private readonly IWebHostEnvironment _webHostEnvironment;
+    private readonly ILogger<LocalImageStorageService> _logger;
 
     /// <summary>
     /// Injeta o ambiente de hosting via DI, usado para localizar wwwroot/.
     /// </summary>
-    public LocalImageStorageService(IWebHostEnvironment webHostEnvironment)
+    public LocalImageStorageService(
+        IWebHostEnvironment webHostEnvironment,
+        ILogger<LocalImageStorageService> logger)
     {
         _webHostEnvironment = webHostEnvironment;
+        _logger = logger;
     }
 
     /// <inheritdoc/>
@@ -98,6 +102,50 @@ public class LocalImageStorageService : IImageStorageService
                 File.Delete(temporaryPath);
             }
         }
+    }
+
+    /// <inheritdoc/>
+    public Task DeleteConversationImagesAsync(
+        Guid conversationId,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var uploadsRoot = GetUploadsRootPath();
+
+        var targetFolder = Path.GetFullPath(
+            Path.Combine(uploadsRoot, conversationId.ToString()));
+
+        var rootPrefix = uploadsRoot + Path.DirectorySeparatorChar;
+
+        var comparison = OperatingSystem.IsWindows()
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal;
+
+        if (!targetFolder.StartsWith(rootPrefix, comparison))
+            throw new InvalidOperationException(
+                "Resolved conversation upload path is outside the uploads root directory");
+
+        try
+        {
+            if (Directory.Exists(targetFolder))
+                Directory.Delete(targetFolder, recursive: true);
+        }
+        catch (IOException ex)
+        {
+            _logger.LogWarning(
+                ex,
+                "Could not delete images for conversation {ConversationId}",
+                conversationId);
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            _logger.LogWarning(
+                ex,
+                "Could not delete images for conversation {ConversationId}",
+                conversationId);
+        }
+        return Task.CompletedTask;
     }
 
     /// <summary>
@@ -221,5 +269,17 @@ public class LocalImageStorageService : IImageStorageService
     {
         return bytesRead >= offset + signature.Length
             && header.AsSpan(offset, signature.Length).SequenceEqual(signature);
+    }
+
+    private string ResolveWebRootPath()
+    {
+        return string.IsNullOrWhiteSpace(_webHostEnvironment.WebRootPath)
+            ? Path.Combine(_webHostEnvironment.ContentRootPath, "wwwroot")
+            : _webHostEnvironment.WebRootPath;
+    }
+
+    private string GetUploadsRootPath()
+    {
+        return Path.GetFullPath(Path.Combine(ResolveWebRootPath(), "uploads"));
     }
 }

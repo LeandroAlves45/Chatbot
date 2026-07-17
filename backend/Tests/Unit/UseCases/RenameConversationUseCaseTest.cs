@@ -1,8 +1,9 @@
+using Application.Abstractions;
+using Application.Common;
 using Application.DTOs;
 using Application.UseCases;
 using Domain.Entities;
 using Domain.Interfaces;
-
 using Moq;
 using Xunit;
 
@@ -15,6 +16,7 @@ public class RenameConversationUseCaseTest
 {
     private readonly Mock<IConversationRepository> mockRepo = new();
     private readonly Mock<IUnitOfWork> mockUnitOfWork = new();
+    private readonly Mock<ICacheService> mockCache = new();
 
     /// <summary>
     /// Cria o use case real com as fronteiras externas substituídas por mocks.
@@ -23,7 +25,8 @@ public class RenameConversationUseCaseTest
     {
         return new RenameConversationUseCase(
             mockRepo.Object,
-            mockUnitOfWork.Object
+            mockUnitOfWork.Object,
+            mockCache.Object
         );
     }
 
@@ -73,6 +76,11 @@ public class RenameConversationUseCaseTest
             (true, "New Title", "New Title"),
             (result.IsSuccess, result.Value?.Title, conversation.Title)
         );
+
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsList, cancellationToken),
+            Times.Once
+        );
     }
 
     [Fact]
@@ -100,6 +108,12 @@ public class RenameConversationUseCaseTest
             (false, "Conversation not found"),
             (result.IsSuccess, result.ErrorMessage)
         );
+
+        // Conversa inexistente não deve tocar no cache
+        mockCache.Verify(
+            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never
+        );
     }
 
     [Fact]
@@ -126,6 +140,12 @@ public class RenameConversationUseCaseTest
         Assert.Equal(
             (false, "Title cannot be empty"),
             (result.IsSuccess, result.ErrorMessage)
+        );
+
+        // Título inválido não deve tocar no cache
+        mockCache.Verify(
+            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never
         );
     }
 }

@@ -22,10 +22,17 @@ public class ConversationRepository : IConversationRepository
 
     /// <summary>
     /// Obtêm uma conversa por ID, incluindo as suas mensagens. Null se não encontrada.
-    /// Include traz as mensagens associadas -> precisamos delas para 
+    /// Include traz as mensagens associadas -> precisamos delas para
     /// montar o histórico a enviar ao Claude em SendMessageUseCase.
     /// </summary>
     public Task<Conversation?> GetByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken = default
+    ) => _context.Conversations
+            .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
+
+    /// <inheritdoc />
+    public Task<Conversation?> GetByIdWithMessagesAsync(
         Guid id,
         CancellationToken cancellationToken = default
     ) => _context.Conversations

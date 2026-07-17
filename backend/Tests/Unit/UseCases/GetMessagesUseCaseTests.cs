@@ -1,5 +1,7 @@
 using Xunit;
 using Moq;
+using Application.Abstractions;
+using Application.Common;
 using Application.UseCases;
 using Application.DTOs;
 using Domain.Interfaces;
@@ -12,22 +14,30 @@ public class GetMessagesUseCaseTests
     [Fact]
     public async Task ExecuteAsync_ReturnsResultFailure_ForANonExistentConversation()
     {
-        // Arrange -> Cria um mock do IConversationRepository e do IMessageRepository
+        // Arrange -> Cria um mock do IConversationRepository e do Cache
         var mockRepo = new Mock<IConversationRepository>();
-        var mockMessageRepo = new Mock<IMessageRepository>();
+        var mockCache = new Mock<ICacheService>();
 
-        // Mock do UseCase
-        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockMessageRepo.Object);
+        var conversationId = Guid.NewGuid();
 
-        // Setup do GetByIdAsync para retornar null
-        mockRepo.Setup(repo => repo.GetByIdAsync(
-            It.IsAny<Guid>(),
+        // Setup do Cache força cache miss
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<MessageResponse>>(
+            CacheKeys.ConversationsMessages(conversationId),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyList<MessageResponse>?)null);
+
+        // Setup do GetByIdWithMessagesAsync para retornar null, simulando que a conversa não existe
+        mockRepo.Setup(repo => repo.GetByIdWithMessagesAsync(
+            conversationId,
             It.IsAny<CancellationToken>()))
             .ReturnsAsync((Conversation?)null);
 
+        // Mock do UseCase
+        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockCache.Object);
+
         // Act
         var result = await mockUseCase.ExecuteAsync(
-            Guid.NewGuid(),
+            conversationId,
             CancellationToken.None
         );
 
@@ -39,10 +49,13 @@ public class GetMessagesUseCaseTests
     [Fact]
     public async Task ExecuteAsync_WithExistingConversation_ReturnsMessageFromRepository()
     {
-        // Arrange -> Cria uma conversa com 3 mensagens
+        // Arrange -> Cria uma conversa com 3 mensagens, cada uma com CreatedAt distinto
+        // e crescente, para o teste de ordenação ser determinístico
+        var conversationId = Guid.NewGuid();
+        var now = DateTime.UtcNow;
         var conversation = new Conversation
         {
-            Id = Guid.NewGuid(),
+            Id = conversationId,
             UserId = Guid.NewGuid(),
             Title = "Conversation 1",
             Messages = new List<Message>
@@ -50,52 +63,51 @@ public class GetMessagesUseCaseTests
                 new Message
                 {
                     Id = Guid.NewGuid(),
-                    ConversationId = Guid.NewGuid(),
+                    ConversationId = conversationId,
                     Role = "user",
                     Content = "Hello",
                     ImageUrl = null,
-                    CreatedAt = DateTime.UtcNow
+                    CreatedAt = now
                 },
                 new Message
                 {
                     Id = Guid.NewGuid(),
-                    ConversationId = Guid.NewGuid(),
+                    ConversationId = conversationId,
                     Role = "assistant",
                     Content = "Hi, how are you?",
                     ImageUrl = null,
-                    CreatedAt = DateTime.UtcNow
+                    CreatedAt = now.AddSeconds(1)
                 },
                 new Message
                 {
                     Id = Guid.NewGuid(),
-                    ConversationId = Guid.NewGuid(),
+                    ConversationId = conversationId,
                     Role = "user",
                     Content = "Hi",
                     ImageUrl = null,
-                    CreatedAt = DateTime.UtcNow
+                    CreatedAt = now.AddSeconds(2)
                 }
             },
         };
 
-        // Mock do IMessageRepository e de IConversationRepository
+        // Mock do IMessageRepository e do Cache
         var mockRepo = new Mock<IConversationRepository>();
-        var mockMessageRepo = new Mock<IMessageRepository>();
+        var mockCache = new Mock<ICacheService>();
 
-        // Setup do GetByIdAsync para retornar a conversa
-        mockRepo.Setup(repo => repo.GetByIdAsync(
+        // Setup do Cache força cache miss
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<MessageResponse>>(
+            CacheKeys.ConversationsMessages(conversation.Id),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyList<MessageResponse>?)null);
+
+        // Setup do GetByWithMessagesAsync para retornar a conversa
+        mockRepo.Setup(repo => repo.GetByIdWithMessagesAsync(
             conversation.Id,
             It.IsAny<CancellationToken>()))
             .ReturnsAsync(conversation);
 
-        // Setup do GetByConversationIdAsync para retornar as mensagens da conversa
-        // (sem isto, o mock devolve null por omissão e o Select() no use case rebenta)
-        mockMessageRepo.Setup(repo => repo.GetByConversationIdAsync(
-            conversation.Id,
-            It.IsAny<CancellationToken>()))
-            .ReturnsAsync(conversation.Messages.ToList());
-
         // Mock do UseCase
-        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockMessageRepo.Object);
+        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockCache.Object);
 
         // Act
         var result = await mockUseCase.ExecuteAsync(
@@ -107,9 +119,8 @@ public class GetMessagesUseCaseTests
         Assert.True(result.IsSuccess);
         Assert.NotNull(result.Value); // Informa o compilador e o teste que o Value não é nulo daqui para a frente
         Assert.Equal(3, result.Value.Count);
-        // Convertemos para List ou usamos o ElementAt para inspecionar o índice 0 de forma segura
-        var firstMessage = result.Value.First();
-        // Verifica se as mensagens foram retornadas na ordem correta
-        Assert.Equal(conversation.Messages.First().Content, firstMessage.Content);
+        // A primeira mensagem devolvida tem de ser a mais antiga
+        Assert.Equal("Hello", result.Value[0].Content);
+        Assert.Equal("Hi", result.Value[2].Content);
     }
 }

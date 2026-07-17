@@ -655,13 +655,13 @@
     ],
     "26": [
       "anthropicclient",
+      "backend_domain_interfaces_ianthropicservice_cs_cancellationtoken",
+      "backend_domain_interfaces_ianthropicservice_cs_iasyncenumerable",
+      "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
       "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice",
-      "backend_infrastructure_externalservices_anthropicservice_cs_cancellationtoken",
-      "backend_infrastructure_externalservices_anthropicservice_cs_iasyncenumerable",
-      "backend_infrastructure_externalservices_anthropicservice_cs_ireadonlylist",
+      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync",
       "backend_infrastructure_externalservices_anthropicservice_cs_string",
-      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice",
-      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync"
+      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice"
     ],
     "27": [
       "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
@@ -678,10 +678,10 @@
       "backend_domain_entities_message_cs_datetime",
       "backend_domain_entities_message_cs_guid",
       "backend_domain_entities_message_domain_entities_message",
-      "backend_domain_interfaces_ianthropicservice_cs_cancellationtoken",
-      "backend_domain_interfaces_ianthropicservice_cs_iasyncenumerable",
-      "backend_domain_interfaces_ianthropicservice_cs_ireadonlylist",
-      "backend_domain_interfaces_ianthropicservice_domain_interfaces_ianthropicservice_streamclaudeasync"
+      "backend_infrastructure_externalservices_anthropicservice_cs_cancellationtoken",
+      "backend_infrastructure_externalservices_anthropicservice_cs_iasyncenumerable",
+      "backend_infrastructure_externalservices_anthropicservice_cs_ireadonlylist",
+      "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync"
     ],
     "29": [
       "backend_webapi_middleware_errorhandlingmiddleware",
@@ -936,8 +936,41 @@
       "why": "bridges separate communities"
     }
   ],
-  "tokens": {
-    "input": 0,
-    "output": 0
-  }
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `Conversation` connect `Conversation` to `IConversationRepository`, `SendMessageUseCaseTests`, `ChatbotDbContext`, `DeleteConversationUseCaseTests`, `RenameConversationUseCaseTest`?",
+      "why": "High betweenness centrality (0.056) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Domain.Interfaces` connect `Domain.Interfaces` to `IConversationRepository`, `.ToSseStreamAsync`?",
+      "why": "High betweenness centrality (0.049) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `ChatbotDbContext` connect `ChatbotDbContext` to `IConversationRepository`, `User`, `Domain.Interfaces`, `Conversation`, `.GetByConversationIdAsync`, `Message`?",
+      "why": "High betweenness centrality (0.038) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `WebApi.Filters`, `WebApi.Middleware`, `$schema` to the rest of the system?",
+      "why": "162 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `IConversationRepository` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.05152394775036284 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `dependencies` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.047619047619047616 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `compilerOptions` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.05 - nodes in this community are weakly interconnected."
+    }
+  ]
 }

@@ -9,9 +9,16 @@ namespace Domain.Interfaces;
 public interface IConversationRepository
 {
     /// <summary>
-    /// Obtêm uma conversa por ID, incluindo as suas mensagens. Null se não encontrada.
+    /// Obtêm uma conversa por ID. Usado em Rename, Delete e validações que não precisam
+    /// do histórico de mensagens completo
     /// </summary>
     Task<Conversation?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Obtêm a conversa com mensagens para os fluxos de chat e histórico.
+    /// A Application continua responsável pela ordenação final observável.
+    /// </summary>
+    Task<Conversation?> GetByIdWithMessagesAsync(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Obtêm todas as conversas com utilizador, sem mensagens (lista leve para sidebar).

@@ -1,8 +1,9 @@
-using Application.DTOs;
-using Domain.Interfaces;
-using Domain.Entities;
-using Domain.Constants;
+using Application.Abstractions;
 using Application.Common;
+using Application.DTOs;
+using Domain.Constants;
+using Domain.Entities;
+using Domain.Interfaces;
 
 namespace Application.UseCases;
 
@@ -13,14 +14,20 @@ public class CreateConversationUseCase
 {
     private readonly IConversationRepository _conversationRepository;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly ICacheService _cacheService;
 
     /// <summary>
     /// Injeta o repositório de conversas e o Unit of Work via DI
     /// </summary>
-    public CreateConversationUseCase(IConversationRepository conversationRepository, IUnitOfWork unitOfWork)
+    public CreateConversationUseCase(
+        IConversationRepository conversationRepository,
+        IUnitOfWork unitOfWork,
+        ICacheService cacheService
+    )
     {
         _conversationRepository = conversationRepository;
         _unitOfWork = unitOfWork;
+        _cacheService = cacheService;
     }
 
     /// <summary>
@@ -53,6 +60,9 @@ public class CreateConversationUseCase
             conversation.CreatedAt,
             conversation.UpdatedAt
         );
+
+        // Remove a lista de conversas do cache para forçar a atualização na próxima leitura
+        await _cacheService.RemoveAsync(CacheKeys.ConversationsList, CancellationToken.None);
 
         return Result<ConversationResponse>.Success(response);
     }

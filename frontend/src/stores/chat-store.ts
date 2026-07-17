@@ -190,7 +190,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
     // Permite cancelar o fetch se o utilizador mudar de conversa a meio
     const controller = new AbortController()
     activeStreamController = controller
-    const streamOutcome = { errorMessage: null as string | null }
 
     try {
       // 3) Consome o streaming do Claude
@@ -231,18 +230,36 @@ export const useChatStore = create<ChatState>((set, get) => ({
             }))
           },
 
-          onError: (message) => {
-            // 'message' já chega em português da camada services/api
-            // O rollback fica centralizado no catch para também restaurar o input.
-            streamOutcome.errorMessage = message
+          onError: (message, persistedUserMessage) => {
+            // 'message' já chega em português da camada services/api.
+            // Não lança: api.sendMessageStream resolve normalmente depois de
+            // chamar onError, por isso o rollback é feito aqui, não no catch.
+            if (get().activeConversationId !== conversationId) {
+              // A navegação já removeu as mensagens desta conversa
+              set((state) => ({
+                isSending: false,
+                conversations: moveToTop(state.conversations, conversationId),
+              }))
+              return
+            }
+
+            set((state) => ({
+              // O utilizador já está persistido. Remove apenas as versões temporárias
+              // e insere a mensagem confirmada pelo backend
+              messages: [
+                ...state.messages.filter(
+                  (item) => item.id !== optimisticMessage.id && item.id !== assistantDraftId
+                ),
+                persistedUserMessage,
+              ],
+              conversations: moveToTop(state.conversations, conversationId),
+              isSending: false,
+              error: message,
+            }))
           },
         },
         controller.signal
       )
-
-      if (streamOutcome.errorMessage) {
-        throw new ApiError(0, streamOutcome.errorMessage)
-      }
     } catch (err) {
       // Mudar de conversa cancela o stream de forma esperada; não mostra erro
       // nem repõe no input o texto de uma conversa que deixou de estar ativa.

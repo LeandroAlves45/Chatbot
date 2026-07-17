@@ -81,13 +81,14 @@ Entrega:
 Streaming SSE end-to-end. Resposta do Claude token-a-token. Persistência antecipada da mensagem do user. Erros traduzidos no frontend. Testes backend + frontend. Smoke test manual na UI confirmado.
 
 Concluído:
+
 - Backend: `StreamClaudeAsync`, `StreamEvent`, `PrepareAsync` + `StreamAssistantReplyAsync`, endpoint SSE nativo .NET 10
 - Frontend: `sendMessageStream`, store com mensagens otimistas e crescimento incremental
 - `dotnet test` + `npm run test` (72/72) a passar
 
 Sessão: `.claude/memory/Sessions/2026-07-14-sprint2-streaming-sse-completed.md`
 
-### Sprint 2 restante — PENDENTE
+### Sprint 2 restante — Concluído (21 jul 2026)
 
 Entrega:
 Upload e processamento de imagens. Animations. Conversation management (delete, rename). Toast notifications.

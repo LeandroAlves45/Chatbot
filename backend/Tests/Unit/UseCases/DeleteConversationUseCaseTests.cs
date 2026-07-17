@@ -1,3 +1,5 @@
+using Application.Abstractions;
+using Application.Common;
 using Application.UseCases;
 using Domain.Entities;
 using Domain.Interfaces;
@@ -14,6 +16,8 @@ public class DeleteConversationUseCaseTests
 {
     private readonly Mock<IConversationRepository> mockRepo = new();
     private readonly Mock<IUnitOfWork> mockUnitOfWork = new();
+    private readonly Mock<IImageStorageService> mockImageStorage = new();
+    private readonly Mock<ICacheService> mockCache = new();
 
     /// <summary>
     /// Cria o use case real com as fronteiras externas substituídas por mocks.
@@ -22,7 +26,9 @@ public class DeleteConversationUseCaseTests
     {
         return new DeleteConversationUseCase(
             mockRepo.Object,
-            mockUnitOfWork.Object
+            mockUnitOfWork.Object,
+            mockImageStorage.Object,
+            mockCache.Object
         );
     }
 
@@ -65,6 +71,14 @@ public class DeleteConversationUseCaseTests
             .Setup(unitOfWork => unitOfWork.SaveChangesAsync(cancellationToken))
             .ReturnsAsync(1);
 
+        // Sem isto, o mock devolve Task incompleta (default) e o teste bloqueia/lança
+        mockImageStorage
+            .Setup(storage => storage.DeleteConversationImagesAsync(
+                conversation.Id,
+                It.IsAny<CancellationToken>())
+            )
+            .Returns(Task.CompletedTask);
+
         var useCase = CreateUseCase();
 
         // Act
@@ -77,6 +91,24 @@ public class DeleteConversationUseCaseTests
         Assert.Equal(
             (true, conversation),
             (result.IsSuccess, deletedConversation)
+        );
+
+        // Limpeza de imagens e invalidação de cache, nesta ordem lógica
+        mockImageStorage.Verify(
+            storage => storage.DeleteConversationImagesAsync(
+                conversation.Id,
+                It.IsAny<CancellationToken>()),
+            Times.Once
+        );
+
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
+            Times.Once
+        );
+
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsMessages(conversation.Id), It.IsAny<CancellationToken>()),
+            Times.Once
         );
     }
 
@@ -101,6 +133,18 @@ public class DeleteConversationUseCaseTests
             (false, "Conversation not found"),
             (result.IsSuccess, result.ErrorMessage)
         );
+
+        // Conversa inexistente não deve tocar no file system nem no cache
+        mockImageStorage.Verify(
+            storage => storage.DeleteConversationImagesAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never
+        );
+        mockCache.Verify(
+            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never
+        );
     }
 
     [Fact]
@@ -116,6 +160,13 @@ public class DeleteConversationUseCaseTests
 
         mockRepo
             .Setup(repo => repo.DeleteAsync(conversation, cancellationToken))
+            .Returns(Task.CompletedTask);
+
+        mockImageStorage
+            .Setup(storage => storage.DeleteConversationImagesAsync(
+                conversation.Id,
+                It.IsAny<CancellationToken>())
+            )
             .Returns(Task.CompletedTask);
 
         var useCase = CreateUseCase();

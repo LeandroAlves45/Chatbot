@@ -1,14 +1,19 @@
-using FluentValidation;
-using Infrastructure.Database;
-using Domain.Interfaces;
-using WebApi.Middleware;
-using WebApi.Endpoints;
 using Application.UseCases;
 using Application.Validators;
-using Infrastructure.Repositories;
+using Application.Abstractions;
+using Application.Common;
+using Domain.Interfaces;
+using Infrastructure.Caching;
+using Infrastructure.Database;
 using Infrastructure.ExternalServices;
+using Infrastructure.Repositories;
+using FluentValidation;
+using WebApi.Middleware;
+using WebApi.Endpoints;
+using WebApi.Health;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using StackExchange.Redis;
 
 // --- Serilog: Configurar antes de construir a app ---
 // (bootstrap logger: garante que há logs mesmo se o arranque falhar antes do host completo)
@@ -20,6 +25,7 @@ try
 {
     var builder = WebApplication.CreateBuilder(args);
 
+
     // Serilog lê a configuração do appsettings (Serilog:MinimumLevel, etc..)
     builder.Host.UseSerilog((context, services, configuration) =>
     {
@@ -29,7 +35,7 @@ try
             .WriteTo.Console();
     });
 
-    // --- Connection String ---
+    // --- Connection String: Configura o PostgreSQL ---
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
     if (string.IsNullOrEmpty(connectionString))
     {
@@ -41,7 +47,28 @@ try
     builder.Services.AddDbContext<ChatbotDbContext>(options =>
         options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-    // --- TODO: CORS: preparado para frontend futuro (Sprint 1) ---
+    // --- Redis Cache: Configura a ligação ao Redis ---
+    var redisConnectionString = builder.Configuration.GetConnectionString("Redis");
+
+    if (string.IsNullOrWhiteSpace(redisConnectionString))
+    {
+        Log.Warning("Redis is not configured. Cache is disabled");
+        builder.Services.AddSingleton<ICacheService, NoOpCacheService>();
+    }
+    else
+    {
+        var redisOptions = ConfigurationOptions.Parse(redisConnectionString);
+
+        // A aplicação pode arrancar mesmo que o Redis configurado
+        // esteja temporariamente indisponível.
+        redisOptions.AbortOnConnectFail = false;
+
+        var multiplexer = await ConnectionMultiplexer.ConnectAsync(redisOptions);
+        builder.Services.AddSingleton<IConnectionMultiplexer>(multiplexer);
+        builder.Services.AddSingleton<ICacheService, RedisCacheService>();
+    }
+
+    // --- CORS ---
     builder.Services.AddCors(options =>
     {
         options.AddPolicy("AllowFrontend", policy =>
@@ -56,9 +83,9 @@ try
 
     // Repositórios: uma instância por pedido HTTP (Scoped)
     builder.Services.AddScoped<IConversationRepository, ConversationRepository>();
-    builder.Services.AddScoped<IMessageRepository, MessageRepository>();
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
     builder.Services.AddScoped<IImageStorageService, LocalImageStorageService>();
+    builder.Services.AddScoped<IHealthStatusService, HealthStatusService>();
 
     // Serviço Externo: sem estado, entre pedidos, pode ser Scoped também
     builder.Services.AddScoped<IAnthropicService, AnthropicService>();
@@ -114,25 +141,33 @@ try
     // --- API Routes ---
     app.MapConversationEndpoints();
 
-    // --- Health endpoint ---
-    app.MapGet("/health", async (ChatbotDbContext db, CancellationToken cancellationToken) =>
+    app.MapGet("/health", async (IHealthStatusService healthStatusService, CancellationToken cancellationToken) =>
     {
-        // Realiza um teste leve verificando apenas a conectividade de rede com o servidor
-        bool canConnect = await db.Database.CanConnectAsync(cancellationToken);
+        var healthStatus = await healthStatusService.GetHealthStatusAsync(cancellationToken);
 
-        if (!canConnect)
-        {
+        if (!healthStatus.IsDatabaseConnected)
             return Results.Problem(
-                detail: "Database unavailable",
+                detail: "Database connection failed",
                 statusCode: StatusCodes.Status503ServiceUnavailable,
                 title: "Database Unavailable"
             );
-        }
+
+        var cache = healthStatus.Cache switch
+        {
+            CacheHealthStatus.Connected => "connected",
+            CacheHealthStatus.Unavailable => "unavailable",
+            CacheHealthStatus.Disabled => "disabled",
+            _ => throw new InvalidOperationException(
+                "Unknown cache health status"
+            )
+        };
+        var status = healthStatus.Cache == CacheHealthStatus.Connected ? "healthy" : "degraded";
 
         return Results.Ok(new
         {
-            Status = "healthy",
-            Database = "connected",
+            status,
+            database = "connected",
+            cache,
             timestamp = DateTime.UtcNow
         });
     })
@@ -156,4 +191,11 @@ finally
 {
     // FECHA e FLUSHA o logger (garante que todos os logs são escritos)
     Log.CloseAndFlush();
+}
+
+/// <summary>
+/// Expõe o entry point aos testes de integração.
+/// </summary>
+public partial class Program
+{
 }

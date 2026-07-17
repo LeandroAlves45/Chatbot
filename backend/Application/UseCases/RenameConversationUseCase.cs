@@ -1,7 +1,8 @@
-using Application.DTOs;
+using Application.Abstractions;
 using Application.Common;
-using Domain.Interfaces;
+using Application.DTOs;
 using Domain.Entities;
+using Domain.Interfaces;
 
 namespace Application.UseCases;
 
@@ -12,14 +13,20 @@ public class RenameConversationUseCase
 {
     private readonly IConversationRepository _conversationRepository;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly ICacheService _cacheService;
 
     /// <summary>
     /// Injeta o repositório de conversas e o unit of work
     /// </summary>
-    public RenameConversationUseCase(IConversationRepository conversationRepository, IUnitOfWork unitOfWork)
+    public RenameConversationUseCase(
+        IConversationRepository conversationRepository,
+        IUnitOfWork unitOfWork,
+        ICacheService cacheService
+    )
     {
         _conversationRepository = conversationRepository;
         _unitOfWork = unitOfWork;
+        _cacheService = cacheService;
     }
 
     /// <summary>
@@ -59,6 +66,9 @@ public class RenameConversationUseCase
             conversation.CreatedAt,
             conversation.UpdatedAt
         );
+
+        // Remove a lista de conversas do cache para forçar a atualização na próxima leitura
+        await _cacheService.RemoveAsync(CacheKeys.ConversationsList, CancellationToken.None);
 
         return Result<ConversationResponse>.Success(response);
     }

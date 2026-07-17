@@ -20,4 +20,15 @@ public interface IImageStorageService
         string contentType,
         long sizeInBytes,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Remove todos os anexos da conversa. A ausência do diretório é sucesso.
+    /// </summary>
+    /// <remarks>
+    /// Falhas esperadas do filesystem são best-effort porque a base de dados
+    /// pode já ter confirmado a eliminação da conversa.
+    /// </remarks>
+    Task DeleteConversationImagesAsync(
+        Guid conversationId,
+        CancellationToken cancellationToken = default);
 }

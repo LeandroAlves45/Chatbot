@@ -1,5 +1,7 @@
 using Xunit;
 using Moq;
+using Application.Abstractions;
+using Application.Common;
 using Application.UseCases;
 using Application.DTOs;
 using Domain.Interfaces;
@@ -16,9 +18,14 @@ public class CreateConversationUseCaseTests
         // Cria o mock do IConversationRepository e do IUnitOfWork
         var mockRepo = new Mock<IConversationRepository>();
         var mockUnitOfWork = new Mock<IUnitOfWork>();
+        var mockCache = new Mock<ICacheService>();
 
         // Cria o UseCase real, injetando os mocks das dependências
-        var useCase = new CreateConversationUseCase(mockRepo.Object, mockUnitOfWork.Object);
+        var useCase = new CreateConversationUseCase(
+            mockRepo.Object,
+            mockUnitOfWork.Object,
+            mockCache.Object
+        );
 
         // CreateConversationRequest é um record posicional: new Tipo(valor), não object initializer
         var request = new CreateConversationRequest("Test Conversation");
@@ -33,5 +40,9 @@ public class CreateConversationUseCaseTests
         // Verifica que o Repo foi chamado exatamente uma vez em Add, e o UnitOfWork em SaveChangesAsync
         mockRepo.Verify(repo => repo.Add(It.IsAny<Conversation>()), Times.Once);
         mockUnitOfWork.Verify(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
+            Times.Once
+        );
     }
 }

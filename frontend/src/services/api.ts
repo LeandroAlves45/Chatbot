@@ -52,8 +52,17 @@ function toStreamErrorMessage(code: string): string {
 export interface StreamCallbacks {
   onChunk: (text: string) => void
   onDone: (response: SendMessageResponse) => void
-  onError: (message: string) => void
+  onError: (message: string, userMessage: MessageResponse) => void
 }
+
+interface StreamErrorPayload {
+  error: {
+    code: string
+    message: string
+  }
+  userMessage: MessageResponse
+}
+
 /**
  * Erro lançado quando a API responde com status não-2xx
  * (ex.: POST /api/conversations devolve 201 em sucesso).
@@ -141,8 +150,7 @@ export async function sendMessageStream(
   if (!response.ok) {
     // Falha ANTES do streaming começar (404 conversa não encontrada, 400 validação)
     // —> ainda é JSON normal, mas a UI não mostra o texto técnico do backend.
-    callbacks.onError(toHttpErrorMessage(response.status))
-    return
+    throw new ApiError(response.status, toHttpErrorMessage(response.status))
   }
 
   if (!response.body) {
@@ -177,11 +185,14 @@ export async function sendMessageStream(
         callbacks.onDone(payload)
         return
       } else if (event === 'error') {
-        callbacks.onError(toStreamErrorMessage(payload.error.code))
+        const errorPayload = payload as StreamErrorPayload
+
+        callbacks.onError(toStreamErrorMessage(errorPayload.error.code), errorPayload.userMessage)
         return
       }
     }
   }
+  throw new ApiError(0, 'O streaming foi interrompido antes de terminar. Tenta novamente.')
 }
 
 /**

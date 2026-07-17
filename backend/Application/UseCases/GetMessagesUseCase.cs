@@ -1,7 +1,7 @@
+using Application.Abstractions;
+using Application.Common;
 using Application.DTOs;
 using Domain.Interfaces;
-using Domain.Entities;
-using Application.Common;
 
 namespace Application.UseCases;
 
@@ -11,15 +11,15 @@ namespace Application.UseCases;
 public class GetMessagesUseCase
 {
     private readonly IConversationRepository _conversationRepository;
-    private readonly IMessageRepository _messageRepository;
+    private readonly ICacheService _cacheService;
 
     public GetMessagesUseCase(
         IConversationRepository conversationRepository,
-        IMessageRepository messageRepository
+        ICacheService cacheService
     )
     {
         _conversationRepository = conversationRepository;
-        _messageRepository = messageRepository;
+        _cacheService = cacheService;
     }
 
     /// <summary>
@@ -30,8 +30,16 @@ public class GetMessagesUseCase
         CancellationToken cancellationToken = default
     )
     {
+        // Tenta obter as mensagens do cache
+        var key = CacheKeys.ConversationsMessages(conversationId);
+        var cached = await _cacheService
+            .GetAsync<IReadOnlyList<MessageResponse>>(key, cancellationToken);
+
+        if (cached is not null)
+            return Result<IReadOnlyList<MessageResponse>>.Success(cached);
+
         // Obtém a conversa
-        var conversation = await _conversationRepository.GetByIdAsync(conversationId, cancellationToken);
+        var conversation = await _conversationRepository.GetByIdWithMessagesAsync(conversationId, cancellationToken);
 
         // Verifica se a conversa existe
         if (conversation is null)
@@ -39,17 +47,25 @@ public class GetMessagesUseCase
             return Result<IReadOnlyList<MessageResponse>>.Failure("Conversation not found");
         }
 
-        var messages = await _messageRepository.GetByConversationIdAsync(conversationId, cancellationToken);
-
-        var response = messages
-            .Select(m => new MessageResponse(
-                Id: m.Id,
-                Role: m.Role,
-                Content: m.Content,
-                ImageUrl: m.ImageUrl,
-                CreatedAt: m.CreatedAt
+        var response = conversation.Messages
+            .OrderBy(message => message.CreatedAt)
+            .ThenBy(message => message.Id) // Ordena por CreatedAt e depois por Id para garantir ordem consistente
+            .Select(message => new MessageResponse(
+                Id: message.Id,
+                Role: message.Role,
+                Content: message.Content,
+                ImageUrl: message.ImageUrl,
+                CreatedAt: message.CreatedAt
             ))
             .ToList();
+
+        // Armazena o resultado no cache
+        await _cacheService.SetAsync(
+            key,
+            response,
+            CacheKeys.ConversationsMessagesTTL,
+            cancellationToken
+        );
 
         // Retorna o resultado
         return Result<IReadOnlyList<MessageResponse>>.Success(response);

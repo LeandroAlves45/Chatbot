@@ -1,8 +1,10 @@
 using Application.Common;
+using Application.Abstractions;
 using Application.UseCases;
 using Application.DTOs;
 using Domain.Interfaces;
 using Domain.Entities;
+
 using Xunit;
 using Moq;
 using System.Runtime.CompilerServices;
@@ -15,6 +17,7 @@ public class SendMessageUseCaseTests
     private readonly Mock<IConversationRepository> mockRepo = new();
     private readonly Mock<IUnitOfWork> mockUnitOfWork = new();
     private readonly Mock<IAnthropicService> mockAnthropic = new();
+    private readonly Mock<ICacheService> mockCache = new();
 
     // ─────────────────────────────────────────────
     // Helpers
@@ -33,7 +36,8 @@ public class SendMessageUseCaseTests
     private SendMessageUseCase CreateUseCase() => new(
         mockRepo.Object,
         mockAnthropic.Object,
-        mockUnitOfWork.Object
+        mockUnitOfWork.Object,
+        mockCache.Object
     );
 
     private async Task<SendMessageUseCase.StreamPreparation> PrepareValidAsync(
@@ -41,7 +45,7 @@ public class SendMessageUseCaseTests
         Conversation conversation)
     {
         mockRepo
-            .Setup(repo => repo.GetByIdAsync(conversation.Id, It.IsAny<CancellationToken>()))
+            .Setup(repo => repo.GetByIdWithMessagesAsync(conversation.Id, It.IsAny<CancellationToken>()))
             .ReturnsAsync(conversation);
 
         mockUnitOfWork
@@ -99,7 +103,7 @@ public class SendMessageUseCaseTests
         // Arrange
         var conversationId = Guid.NewGuid();
         mockRepo
-            .Setup(repo => repo.GetByIdAsync(conversationId, It.IsAny<CancellationToken>()))
+            .Setup(repo => repo.GetByIdWithMessagesAsync(conversationId, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Conversation?)null);
 
         var useCase = CreateUseCase();
@@ -148,6 +152,27 @@ public class SendMessageUseCaseTests
 
         // Assert -> neste teste a gravação antecipada é o comportamento esperado
         mockUnitOfWork.Verify(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task PrepareAsync_MustInvalidateCache_AfterPersistingUserMessage()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+
+        // Act
+        await PrepareValidAsync(useCase, conversation);
+
+        // Assert -> neste teste a invalidação do cache é o comportamento esperado
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsMessages(conversation.Id), It.IsAny<CancellationToken>()),
+            Times.Once
+        );
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
+            Times.Once
+        );
     }
 
     // ─────────────────────────────────────────────
@@ -223,6 +248,38 @@ public class SendMessageUseCaseTests
         mockUnitOfWork.Verify(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
+    [Fact]
+    public async Task StreamAssistantReplyAsync_HappyPath_MustInvalidateCacheAgainAfterAssistantMessage()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+        var preparation = await PrepareValidAsync(useCase, conversation);
+
+        mockAnthropic
+            .Setup(anthropic => anthropic.StreamClaudeAsync(
+                It.IsAny<IReadOnlyList<Message>>(),
+                It.IsAny<CancellationToken>()
+            ))
+            .Returns(FakeStream(["Claude Message"]));
+
+        // Ignora a primeira gravação, que pertence a PrepareAsync
+        mockCache.Invocations.Clear();
+
+        // Act -> consumir até ao fim é obrigatório, async iterators são lazy
+        await CollectAsync(useCase.StreamAssistantReplyAsync(preparation));
+
+        // Assert -> neste teste a invalidação do cache é o comportamento esperado
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsMessages(conversation.Id), It.IsAny<CancellationToken>()),
+            Times.Once
+        );
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
+            Times.Once
+        );
+    }
+
     // ─────────────────────────────────────────────
     // StreamAssistantReplyAsync — falha a meio
     // ─────────────────────────────────────────────
@@ -282,4 +339,33 @@ public class SendMessageUseCaseTests
         // Assert -> nenhuma segunda gravação depois da falha
         mockUnitOfWork.Verify(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
+
+    [Fact]
+    public async Task StreamAssistantReplyAsync_WithFailure_ShouldNotInvalidateCacheASecondTime()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var useCase = CreateUseCase();
+        var preparation = await PrepareValidAsync(useCase, conversation);
+
+        mockAnthropic
+            .Setup(anthropic => anthropic.StreamClaudeAsync(
+                It.IsAny<IReadOnlyList<Message>>(),
+                It.IsAny<CancellationToken>()
+            ))
+            .Returns(FakeStream(["Partial"], failAtIndex: 1));
+
+        // Ignora a primeira gravação, que pertence a PrepareAsync
+        mockCache.Invocations.Clear();
+
+        // Act
+        await CollectAsync(useCase.StreamAssistantReplyAsync(preparation));
+
+        // Assert -> nenhuma segunda invalidação depois da falha
+        mockCache.Verify(
+            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never
+        );
+    }
+
 }

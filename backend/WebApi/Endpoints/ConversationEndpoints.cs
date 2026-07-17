@@ -1,6 +1,6 @@
-using Application.UseCases;
-using Application.DTOs;
 using Application.Common;
+using Application.DTOs;
+using Application.UseCases;
 using Domain.Interfaces;
 using WebApi.Filters;
 using System.Net.ServerSentEvents;
@@ -73,13 +73,27 @@ public static class ConversationEndpoints
                 return Results.NotFound(new { error = preparationResult.ErrorMessage });
             }
 
+            var preparation = preparationResult.Value;
+
+            var persistedUserMessage = new MessageResponse(
+                Id: preparation.UserMessageEntity.Id,
+                Role: preparation.UserMessageEntity.Role,
+                Content: preparation.UserMessageEntity.Content,
+                ImageUrl: preparation.UserMessageEntity.ImageUrl,
+                CreatedAt: preparation.UserMessageEntity.CreatedAt
+            );
+
             // Fase 2: a partir daqui, sabemos que vamos streamar.
             // O result nativo define Content-Type, cache headers, buffering e flush.
             // "no" significa que evita buffering em proxies que o reconheçam.
             httpContext.Response.Headers["X-Accel-Buffering"] = "no";
 
             var sseEvents = ToSseStreamAsync(
-                useCase.StreamAssistantReplyAsync(preparationResult.Value, cancellationToken),
+                useCase.StreamAssistantReplyAsync(
+                    preparation,
+                    cancellationToken
+                ),
+                persistedUserMessage,
                 cancellationToken
             );
 
@@ -177,12 +191,13 @@ public static class ConversationEndpoints
     /// </summary>
     private static async IAsyncEnumerable<SseItem<object>> ToSseStreamAsync(
         IAsyncEnumerable<StreamEvent<SendMessageResponse>> events,
+        MessageResponse persistedUserMessage,
         [EnumeratorCancellation] CancellationToken cancellationToken
     )
     {
         await foreach (var streamEvent in events.WithCancellation(cancellationToken))
         {
-            var (eventName, payload) = ToSseItem(streamEvent);
+            var (eventName, payload) = ToSseItem(streamEvent, persistedUserMessage);
             yield return new SseItem<object>(payload, eventName);
         }
     }
@@ -193,7 +208,8 @@ public static class ConversationEndpoints
     /// é só aqui, na WebApi, que sabemos que "Chunk" se chama "chunk" no protocolo SSE.
     /// </summary>
     private static (string EventName, object Payload) ToSseItem(
-        StreamEvent<SendMessageResponse> streamEvent)
+        StreamEvent<SendMessageResponse> streamEvent,
+        MessageResponse persistedUserMessage)
     {
         return streamEvent.Kind switch
         {
@@ -206,9 +222,10 @@ public static class ConversationEndpoints
                 {
                     code = "STREAM_FAILED",
                     message = streamEvent.ErrorMessage ?? "Failure to communicate with Claude"
-                }
+                },
+                userMessage = persistedUserMessage
             }),
-            _ => throw new InvalidOperationException("StreamEventKind unknown")
+            _ => throw new InvalidOperationException("Unknown stream event kind")
         };
     }
 }
