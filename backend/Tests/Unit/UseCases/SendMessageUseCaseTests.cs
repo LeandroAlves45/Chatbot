@@ -8,6 +8,7 @@ using Domain.Entities;
 using Xunit;
 using Moq;
 using System.Runtime.CompilerServices;
+using Microsoft.EntityFrameworkCore;
 
 namespace Tests.Unit.UseCases;
 
@@ -368,4 +369,89 @@ public class SendMessageUseCaseTests
         );
     }
 
+    [Fact]
+    public async Task StreamAssistantReplyAsync_MustSendMessagesToAnthropicOrderedByCreatedAtThenId()
+    {
+        // Arrange -> as duas mensagens têm a mesma data e são inseridas por Id
+        // descendente, obrigando o ThenBy(message.Id) a desempatar.
+        var conversation = CreateConversation();
+        var firstId = Guid.Parse("00000000-0000-0000-0000-000000000001");
+        var secondId = Guid.Parse("00000000-0000-0000-0000-000000000002");
+        var createdAt = DateTime.UtcNow.AddMinutes(-2);
+
+        conversation.Messages.Add(new Message
+        {
+            Id = secondId,
+            ConversationId = conversation.Id,
+            Role = "assistant",
+            Content = "Second",
+            ImageUrl = null,
+            CreatedAt = createdAt
+        });
+        conversation.Messages.Add(new Message
+        {
+            Id = firstId,
+            ConversationId = conversation.Id,
+            Role = "user",
+            Content = "First",
+            ImageUrl = null,
+            CreatedAt = createdAt
+        });
+
+        var useCase = CreateUseCase();
+        var preparation = await PrepareValidAsync(useCase, conversation);
+
+        // Act
+        IReadOnlyList<Message>? capturedHistory = null;
+        mockAnthropic
+            .Setup(anthropic => anthropic.StreamClaudeAsync(
+                It.IsAny<IReadOnlyList<Message>>(),
+                It.IsAny<CancellationToken>()
+            ))
+            .Callback<IReadOnlyList<Message>, CancellationToken>((history, _) =>
+            {
+                capturedHistory = history;
+            })
+            .Returns(FakeStream(["Ok"]));
+
+        await CollectAsync(useCase.StreamAssistantReplyAsync(preparation));
+
+        // Assert -> filtra a mensagem adicionada pelo PrepareAsync e valida apenas
+        // o par empatado que prova o desempate por Id.
+        Assert.NotNull(capturedHistory);
+        var controlledIds = capturedHistory!
+            .Where(m => m.Id == firstId || m.Id == secondId)
+            .Select(m => m.Id);
+
+        Assert.Equal(new[] { firstId, secondId }, controlledIds);
+    }
+
+    [Fact]
+    public async Task PrepareAsync_WhenSaveFails_ShouldNotInvalidateCache()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        mockRepo
+            .Setup(repo => repo.GetByIdWithMessagesAsync(conversation.Id, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(conversation);
+
+        mockUnitOfWork
+            .Setup(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new DbUpdateException("Persistence failed"));
+
+        var useCase = CreateUseCase();
+
+        // Act & Assert
+        await Assert.ThrowsAsync<DbUpdateException>(
+            () => useCase.PrepareAsync(
+                conversation.Id,
+                new SendMessageRequest("Hello", null)
+            )
+        );
+
+        mockCache.Verify(
+            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never
+        );
+    }
 }

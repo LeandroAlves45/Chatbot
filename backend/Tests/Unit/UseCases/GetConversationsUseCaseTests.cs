@@ -113,12 +113,12 @@ public class GetConversationsUseCaseTests
         var cachedResponse = new List<ConversationResponse>
         {
             new ConversationResponse
-            {
-                Id = Guid.NewGuid(),
-                Title = "Cached Conversation",
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            }
+            (
+                Guid.NewGuid(),
+                "Cached Conversation",
+                DateTime.UtcNow,
+                DateTime.UtcNow
+            )
         };
 
         var mockRepo = new Mock<IConversationRepository>();
@@ -144,5 +144,96 @@ public class GetConversationsUseCaseTests
             repo => repo.GetAllByUserIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()),
             Times.Never
         );
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WithCacheMiss_ShouldPopulateCacheWithCorrectTtl()
+    {
+        // Arrange
+        var conversations = new List<Conversation>
+        {
+            new Conversation
+            {
+                Id = Guid.NewGuid(),
+                UserId = Guid.NewGuid(),
+                Title = "Conversation",
+                Messages = new List<Message>(),
+                UpdatedAt = DateTime.UtcNow
+            }
+        };
+        var mockRepo = new Mock<IConversationRepository>();
+        var mockCache = new Mock<ICacheService>();
+
+        // Setup do Cache para simular cache vazio
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<ConversationResponse>>(
+            CacheKeys.ConversationsList,
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyList<ConversationResponse>?)null);
+
+        mockRepo.Setup(repo => repo.GetAllByUserIdAsync(
+            It.IsAny<Guid>(),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync(conversations);
+
+        var mockUseCase = new GetConversationsUseCase(mockRepo.Object, mockCache.Object);
+
+        // Act
+        await mockUseCase.ExecuteAsync(CancellationToken.None);
+
+        // Assert -> Chave TTL correta, sem inspecionar o valor serializado
+        mockCache.Verify(
+            cache => cache.SetAsync(
+                CacheKeys.ConversationsList,
+                It.IsAny<IReadOnlyList<ConversationResponse>>(),
+                CacheKeys.ConversationsListTTL,
+                It.IsAny<CancellationToken>()),
+            Times.Once
+        );
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WithCacheMiss_ShouldOrderByUpdatedAtDescending()
+    {
+        // Arrange
+        var older = new Conversation
+        {
+            Id = Guid.NewGuid(),
+            UserId = Guid.NewGuid(),
+            Title = "Older Conversation",
+            Messages = new List<Message>(),
+            UpdatedAt = DateTime.UtcNow.AddMinutes(-10)
+        };
+        var newer = new Conversation
+        {
+            Id = Guid.NewGuid(),
+            UserId = Guid.NewGuid(),
+            Title = "Newer Conversation",
+            Messages = new List<Message>(),
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        var mockRepo = new Mock<IConversationRepository>();
+        var mockCache = new Mock<ICacheService>();
+
+        // Setup do Cache para simular cache vazio
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<ConversationResponse>>(
+            CacheKeys.ConversationsList,
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyList<ConversationResponse>?)null);
+
+        // Devolve deliberadamente fora de ordem -> confirma que o UseCase ordena corretamente
+        mockRepo.Setup(repo => repo.GetAllByUserIdAsync(
+            It.IsAny<Guid>(),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<Conversation> { older, newer });
+
+        var mockUseCase = new GetConversationsUseCase(mockRepo.Object, mockCache.Object);
+
+        // Act
+        var result = await mockUseCase.ExecuteAsync(CancellationToken.None);
+
+        // Assert
+        Assert.Equal("Newer Conversation", result.Value![0].Title);
+        Assert.Equal("Older Conversation", result.Value[1].Title);
     }
 }

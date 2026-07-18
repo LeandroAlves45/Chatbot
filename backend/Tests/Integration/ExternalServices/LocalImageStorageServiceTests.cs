@@ -3,6 +3,7 @@ using System.Text;
 using Infrastructure.ExternalServices;
 
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
 
@@ -38,7 +39,9 @@ public class LocalImageStorageServiceTests
             .SetupGet(value => value.WebRootPath)
             .Returns(webRoot);
 
-        return new LocalImageStorageService(environment.Object);
+        // Segundo parâmetro do construtor. NullLogger evita configurar
+        // um sink real de logging só para os testes passarem a compilar.
+        return new LocalImageStorageService(environment.Object, NullLogger<LocalImageStorageService>.Instance);
     }
 
     [Fact]
@@ -141,6 +144,88 @@ public class LocalImageStorageServiceTests
                     CancellationToken.None
                 )
             );
+        }
+        finally
+        {
+            // Apaga o diretório temporário
+            Directory.Delete(webRoot, recursive: true);
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // DeleteConversationImagesAsync
+    // ─────────────────────────────────────────────
+
+    [Fact]
+    public async Task DeleteConversationImagesAsync_WithExistingFolder_RemovesFolderAndContents()
+    {
+        // Arrange
+        var webRoot = CreateTemporaryWebRootPath();
+
+        try
+        {
+            var service = CreateService(webRoot);
+            var conversationId = Guid.NewGuid();
+            var conversationFolder = Path.Combine(webRoot, "uploads", conversationId.ToString());
+            Directory.CreateDirectory(conversationFolder);
+
+            // Cria um arquivo de teste dentro da pasta
+            await File.WriteAllBytesAsync(Path.Combine(conversationFolder, "photo.jpg"), [0xFF, 0xD8, 0xFF, 0xD9]);
+
+            // Act
+            await service.DeleteConversationImagesAsync(conversationId, CancellationToken.None);
+
+            // Assert
+            Assert.False(Directory.Exists(conversationFolder));
+        }
+        finally
+        {
+            // Apaga o diretório temporário
+            Directory.Delete(webRoot, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task DeleteConversationImagesAsync_WithNonExistingFolder_CompletesWithoutThrowing()
+    {
+        // Arrange
+        var webRoot = CreateTemporaryWebRootPath();
+
+        try
+        {
+            var service = CreateService(webRoot);
+            var conversationId = Guid.NewGuid();
+
+            // Act & Assert -> a ausência do diretório é sucesso idempotente,
+            // nunca deve lançar.
+            await service.DeleteConversationImagesAsync(conversationId, CancellationToken.None);
+        }
+        finally
+        {
+            // Apaga o diretório temporário
+            Directory.Delete(webRoot, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task DeleteConversationImagesAsync_CalledTwice_IsIdempotent()
+    {
+        // Arrange
+        var webRoot = CreateTemporaryWebRootPath();
+
+        try
+        {
+            var service = CreateService(webRoot);
+            var conversationId = Guid.NewGuid();
+            var conversationFolder = Path.Combine(webRoot, "uploads", conversationId.ToString());
+            Directory.CreateDirectory(conversationFolder);
+
+            // Act -> Chama duas vezes, a segunda deve ser idempotente
+            await service.DeleteConversationImagesAsync(conversationId, CancellationToken.None);
+            await service.DeleteConversationImagesAsync(conversationId, CancellationToken.None);
+
+            // Assert
+            Assert.False(Directory.Exists(conversationFolder));
         }
         finally
         {

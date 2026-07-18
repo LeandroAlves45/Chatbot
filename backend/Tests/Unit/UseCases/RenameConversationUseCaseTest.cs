@@ -6,6 +6,7 @@ using Domain.Entities;
 using Domain.Interfaces;
 using Moq;
 using Xunit;
+using Microsoft.EntityFrameworkCore;
 
 namespace Tests.Unit.UseCases;
 
@@ -143,6 +144,32 @@ public class RenameConversationUseCaseTest
         );
 
         // Título inválido não deve tocar no cache
+        mockCache.Verify(
+            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never
+        );
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WhenSaveFails_ShouldNotInvalidateCache()
+    {
+        var conversation = CreateConversation();
+        mockRepo
+            .Setup(repo => repo.GetByIdAsync(conversation.Id, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(conversation);
+
+        mockUnitOfWork
+            .Setup(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new DbUpdateException("Persistence failed"));
+
+        var useCase = CreateUseCase();
+
+        await Assert.ThrowsAsync<DbUpdateException>(
+            () => useCase.ExecuteAsync(
+                conversation.Id,
+                new RenameConversationRequest("New Title"), It.IsAny<CancellationToken>())
+        );
+
         mockCache.Verify(
             cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
             Times.Never

@@ -638,51 +638,68 @@ describe('sendMessageStream', () => {
     expect(useChatStore.getState().isSending).toBe(false)
   })
 
-  it('should remove temporary messages when streaming fails', async () => {
+  it('should keep the persisted user message and remove only temporary drafts when streaming fails', async () => {
     // Arrange
+    const persistedUserMessage = buildMessage({ id: 'real-user', content: 'Olá' })
+
     vi.mocked(api.sendMessageStream).mockImplementation((_conversationId, _body, callbacks) => {
-      callbacks.onError('Falha ao comunicar com o Claude. Tentar novamente.')
+      callbacks.onError('Falha ao comunicar com o Claude. Tentar novamente.', persistedUserMessage)
       return Promise.resolve()
     })
 
     // Act
-    try {
-      await useChatStore.getState().sendMessage('Olá')
-    } catch {
-      // Assert
-      const state = useChatStore.getState()
-      expect(state.messages).toHaveLength(0)
-    }
+    await useChatStore.getState().sendMessage('Olá')
+
+    // Assert
+    const state = useChatStore.getState()
+    expect(state.messages).toHaveLength(1)
+    expect(state.messages).toEqual([persistedUserMessage])
   })
 
-  it('should store localized error when streaming fails', async () => {
+  it('should store localized error message when streaming fails', async () => {
     // Arrange
+    const persistedUserMessage = buildMessage({ id: 'real-user' })
+
     vi.mocked(api.sendMessageStream).mockImplementation((_conversationId, _body, callbacks) => {
-      callbacks.onError('Falha ao comunicar com o Claude. Tentar novamente.')
+      callbacks.onError('Falha ao comunicar com o Claude. Tentar novamente.', persistedUserMessage)
       return Promise.resolve()
     })
 
     // Act
-    try {
-      await useChatStore.getState().sendMessage('Olá')
-    } catch {
-      // Assert
-      const state = useChatStore.getState()
-      expect(state.error).toBe('Falha ao comunicar com o Claude. Tentar novamente.')
-    }
+    await useChatStore.getState().sendMessage('Olá')
+
+    // Assert
+    expect(useChatStore.getState().error).toBe('Falha ao comunicar com o Claude. Tentar novamente.')
   })
 
-  it('should rethrow stream error so the input can restore its text', async () => {
+  it('should not rethrow when the server already confirmed the error via SSE', async () => {
     // Arrange
+    const persistedUserMessage = buildMessage({ id: 'real-user' })
+
     vi.mocked(api.sendMessageStream).mockImplementation((_conversationId, _body, callbacks) => {
-      callbacks.onError('Falha ao comunicar com o Claude. Tentar novamente.')
+      callbacks.onError('Falha ao comunicar com o Claude. Tentar novamente.', persistedUserMessage)
       return Promise.resolve()
     })
 
     // Act e Assert
-    await expect(useChatStore.getState().sendMessage('Olá')).rejects.toThrow(
-      'Falha ao comunicar com o Claude. Tentar novamente.'
+    await expect(useChatStore.getState().sendMessage('Olá')).resolves.toBeUndefined()
+  })
+
+  it('should rethrow when sendMessageStream itself rejects (network or pre-stream HTTP error)', async () => {
+    // Este é o caminho que continua a precisar de repor o texto no input:
+    // a mensagem nunca chegou a ser persistida no backend.
+    vi.mocked(api.sendMessageStream).mockRejectedValue(
+      new ApiError(404, 'A conversa não foi encontrada')
     )
+
+    // Act + Assert
+    await expect(useChatStore.getState().sendMessage('Olá')).rejects.toThrow(
+      'A conversa não foi encontrada'
+    )
+
+    // E o rollback tem de remover AMBAS as temporárias (user + draft), porque
+    // neste caminho nenhuma mensagem foi persistida no backend
+    expect(useChatStore.getState().messages).toHaveLength(0)
   })
 
   it('should not start streaming when no conversation is active', async () => {
@@ -771,6 +788,35 @@ describe('sendMessageStream', () => {
     await pendingSend
 
     // Assert
+    expect(useChatStore.getState().conversations[0].id).toBe('c1')
+  })
+
+  it('should only reader the sidebar when an SSE error arrives after switching conversation', async () => {
+    // Arrange
+    useChatStore.setState({
+      activeConversationId: 'c1',
+      conversations: [buildConversation({ id: 'c2' }), buildConversation({ id: 'c1' })],
+    })
+
+    const stream = createControlledStream()
+    const pendingSend = useChatStore.getState().sendMessage('Olá')
+
+    // Muda de conversa antes do erro chegar
+    useChatStore.setState({
+      activeConversationId: 'c2',
+      messages: [],
+    })
+
+    // Act
+    stream.callbacks!.onError(
+      'Falha ao comunicar com o Claude. Tentar novamente.',
+      buildMessage({ id: 'real-user' })
+    )
+    stream.resolve()
+    await pendingSend
+
+    // Assert -> não mexe em messages (já pertencem á conversa c2) só reordena a sidebar
+    expect(useChatStore.getState().messages).toEqual([])
     expect(useChatStore.getState().conversations[0].id).toBe('c1')
   })
 })

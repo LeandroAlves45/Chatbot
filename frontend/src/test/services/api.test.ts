@@ -120,23 +120,35 @@ describe('sendMessageStream', () => {
   })
 
   describe('Translation of error events', () => {
-    it('should translate STREAM_FAILED before calling onError', async () => {
+    it('should translate STREAM_FAILED and forward the persisted userMessage to onError', async () => {
       const callbacks = buildCallbacks()
+
+      const persistedUserMessage = {
+        id: 'real-user-id',
+        role: 'user' as const,
+        content: 'Olá',
+        imageUrl: null,
+        createdAt: new Date().toISOString(),
+      }
 
       fetchMock.mockResolvedValue(
         buildSseResponse([
-          `event: error\ndata: {"error": {"code": "STREAM_FAILED", "message": "Failure to communicate with Claude"}}\n\n`,
+          `event: error\ndata: ${JSON.stringify({
+            error: { code: 'STREAM_FAILED', message: 'Failure to communicate with Claude' },
+            userMessage: persistedUserMessage,
+          })}\n\n`,
         ])
       )
 
       await sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
 
       expect(callbacks.onError).toHaveBeenCalledWith(
-        'Falha ao comunicar com o Claude. Tenta novamente.'
+        'Falha ao comunicar com o Claude. Tenta novamente.',
+        persistedUserMessage
       )
     })
 
-    it('should translate 404 before calling onError', async () => {
+    it('should throw ApiError with translated message for a 404 before streaming starts', async () => {
       const callbacks = buildCallbacks()
 
       fetchMock.mockResolvedValue(
@@ -148,9 +160,12 @@ describe('sendMessageStream', () => {
         })
       )
 
-      await sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+      await expect(
+        sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+      ).rejects.toThrowError('A conversa não foi encontrada.')
 
-      expect(callbacks.onError).toHaveBeenCalledWith('A conversa não foi encontrada.')
+      // onError não deve ser chamado, pois quem trata do erro é o catch so store
+      expect(callbacks.onError).not.toHaveBeenCalled()
     })
 
     it('should throw when the response body is missing', async () => {
@@ -165,21 +180,46 @@ describe('sendMessageStream', () => {
       ).rejects.toThrow('O servidor não devolveu um stream válido.')
     })
 
-    it('should use fallback message for unknown error code', async () => {
+    it('should use fallback message for unknown error code and still forward userMessage', async () => {
       const callbacks = buildCallbacks()
+      const persistedUserMessage = {
+        id: 'real-user-id',
+        role: 'user' as const,
+        content: 'Olá',
+        imageUrl: null,
+        createdAt: new Date().toISOString(),
+      }
 
       fetchMock.mockResolvedValue(
         buildSseResponse([
-          `event: error\ndata: {"error": {"code": "UNKNOWN", "message": "Unknown Error"}}\n\n`,
+          `event: error\ndata: ${JSON.stringify({
+            error: { code: 'UNKNOWN', message: 'Unknown Error' },
+            userMessage: persistedUserMessage,
+          })}\n\n`,
         ])
       )
 
       await sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
 
       expect(callbacks.onError).toHaveBeenCalledWith(
-        'O streaming foi interrompido. Tenta novamente.'
+        'O streaming foi interrompido. Tenta novamente.',
+        persistedUserMessage
       )
     })
+  })
+
+  it('should throw when the stream ends without a done or error event', async () => {
+    const callbacks = buildCallbacks()
+
+    // Simula uma ligação cortada: envia um chunk e fecha, sem "done" nem "error"
+    fetchMock.mockResolvedValue(buildSseResponse(['event: chunk\ndata: {"text": "Olá"}\n\n']))
+
+    await expect(
+      sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+    ).rejects.toThrow('O streaming foi interrompido antes de terminar. Tenta novamente.')
+
+    expect(callbacks.onChunk).toHaveBeenCalledWith('Olá')
+    expect(callbacks.onDone).not.toHaveBeenCalled()
   })
 })
 

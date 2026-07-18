@@ -155,23 +155,23 @@
     "semantic_hash": "a99648a8f615406eb663c99f3a5ef525"
   },
   "backend/Tests/Unit/UseCases/CreateConversationUseCaseTests.cs": {
-    "mtime": 1784318441.5708847,
-    "ast_hash": "47c24ae4125727adb0003311c0504e94",
+    "mtime": 1784380208.9373758,
+    "ast_hash": "cb294b4319ef562866f49408e5314d36",
     "semantic_hash": ""
   },
   "backend/Tests/Unit/UseCases/GetConversationsUseCaseTests.cs": {
-    "mtime": 1784318586.424425,
-    "ast_hash": "b3f1927dbb195c2489e1e63b309c4820",
+    "mtime": 1784385687.158782,
+    "ast_hash": "8d271b0430d1cabd3dad209adb6325eb",
     "semantic_hash": ""
   },
   "backend/Tests/Unit/UseCases/GetMessagesUseCaseTests.cs": {
-    "mtime": 1784319158.9647622,
-    "ast_hash": "54a152102737c470f2cffd173ca156c6",
+    "mtime": 1784385808.8350036,
+    "ast_hash": "3b28763761966b85c928705942939c44",
     "semantic_hash": ""
   },
   "backend/Tests/Unit/UseCases/SendMessageUseCaseTests.cs": {
-    "mtime": 1784319003.9014401,
-    "ast_hash": "8b0a12526fc9168538245a13d7945926",
+    "mtime": 1784386610.71101,
+    "ast_hash": "36a0359a87d923382041c370341d5889",
     "semantic_hash": ""
   },
   "backend/WebApi/Endpoints/ConversationEndpoints.cs": {
@@ -355,9 +355,9 @@
     "semantic_hash": "70b5b57f0e128374dc6837bb37f369a7"
   },
   "frontend/src/test/stores/chat-stores.test.ts": {
-    "mtime": 1784229939.38395,
-    "ast_hash": "edbe90e68d8c04f0ffa209431dd86dc5",
-    "semantic_hash": "edbe90e68d8c04f0ffa209431dd86dc5"
+    "mtime": 1784387782.2210183,
+    "ast_hash": "56375f16a13b20f2f83b9e9ec7479e9c",
+    "semantic_hash": ""
   },
   "frontend/src/types/api.ts": {
     "mtime": 1784127222.704041,
@@ -395,8 +395,8 @@
     "semantic_hash": ""
   },
   "frontend/index.html": {
-    "mtime": 1783860894.8368604,
-    "ast_hash": "86980a27b5cabc588098d7090137b67d",
+    "mtime": 1784388280.4832973,
+    "ast_hash": "0b74abbfad5104e5736eacf74487d9e1",
     "semantic_hash": ""
   },
   "backend/Application/Common/StreamEvent.cs": {
@@ -405,9 +405,9 @@
     "semantic_hash": "8ea93529b716fb221aa96388e618a28f"
   },
   "frontend/src/test/services/api.test.ts": {
-    "mtime": 1784230059.7768638,
-    "ast_hash": "1be03515887bfc9a301dfd06aa70b472",
-    "semantic_hash": "1be03515887bfc9a301dfd06aa70b472"
+    "mtime": 1784387899.2240076,
+    "ast_hash": "fa509b94857e4d99e8af9a2f845bdd7a",
+    "semantic_hash": ""
   },
   "backend/Application/UseCases/DeleteConversationUseCase.cs": {
     "mtime": 1784314709.9956255,
@@ -440,9 +440,9 @@
     "semantic_hash": ""
   },
   "backend/Tests/Integration/ExternalServices/LocalImageStorageServiceTests.cs": {
-    "mtime": 1784126084.4095159,
-    "ast_hash": "c37d23f4dd160e1a264dbda5fc937619",
-    "semantic_hash": "c37d23f4dd160e1a264dbda5fc937619"
+    "mtime": 1784381016.2549934,
+    "ast_hash": "df8f2ddb8f885efb1c4b5f91f89f6bd4",
+    "semantic_hash": ""
   },
   "backend/Tests/Unit/Domain/ImageAttachmentRulesTest.cs": {
     "mtime": 1784122802.0477614,
@@ -450,13 +450,13 @@
     "semantic_hash": "feb1b6c61df10d35c06e3995c92351be"
   },
   "backend/Tests/Unit/UseCases/DeleteConversationUseCaseTests.cs": {
-    "mtime": 1784318859.1640449,
-    "ast_hash": "52682c7de485b4ac9c9283d094e99a3d",
+    "mtime": 1784386600.025827,
+    "ast_hash": "24d997c1d78d961632bc49df61a194fb",
     "semantic_hash": ""
   },
   "backend/Tests/Unit/UseCases/RenameConversationUseCaseTest.cs": {
-    "mtime": 1784318727.4505,
-    "ast_hash": "835bc7cad2acf6eb9b44b5a1e4283d8d",
+    "mtime": 1784385721.529309,
+    "ast_hash": "0e3b8fdfe383cfd790f91782d92e1b8d",
     "semantic_hash": ""
   },
   "frontend/src/components/conversation/DeleteConversationDialog.tsx": {
@@ -522,6 +522,31 @@
   "frontend/public/logo.svg": {
     "mtime": 1784289514.8611825,
     "ast_hash": "787f4033777e9222da65fd28a88c7b36",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs": {
+    "mtime": 1784385556.8360903,
+    "ast_hash": "b32c38f2375babe848718ea6ca672399",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Integration/Caching/RedisCacheServiceTests.cs": {
+    "mtime": 1784383088.7397258,
+    "ast_hash": "47e9294258376fe1e2df44775377d2be",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Integration/Caching/RedisContainerFixture.cs": {
+    "mtime": 1784384766.3946896,
+    "ast_hash": "888834cb7055705fc673dc23d3c2df5d",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Integration/WebApi/HealthEndpointTests.cs": {
+    "mtime": 1784386709.6293597,
+    "ast_hash": "3dbbe2a49ad448d683b30617bf575cbe",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Unit/Infrastructure/NoOpCacheServiceTests.cs": {
+    "mtime": 1784383828.3601375,
+    "ast_hash": "52a40814a5be2a1493adad0543ffcdcc",
     "semantic_hash": ""
   }
 }

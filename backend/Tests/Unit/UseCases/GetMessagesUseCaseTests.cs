@@ -123,4 +123,201 @@ public class GetMessagesUseCaseTests
         Assert.Equal("Hello", result.Value[0].Content);
         Assert.Equal("Hi", result.Value[2].Content);
     }
+
+    [Fact]
+    public async Task ExecuteAsync_WithNoMessages_ShouldReturnCachedValueWithoutQueryingRepository()
+    {
+        // Arrange
+        var conversationId = Guid.NewGuid();
+        var cachedResponse = new List<MessageResponse>
+        {
+            new MessageResponse
+            (
+                Guid.NewGuid(),
+                "user",
+                "Cached message",
+                null,
+                DateTime.UtcNow
+            )
+        };
+
+        var mockRepo = new Mock<IConversationRepository>();
+        var mockCache = new Mock<ICacheService>();
+
+        // Setup do Cache para retornar o valor em cache
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<MessageResponse>>(
+            CacheKeys.ConversationsMessages(conversationId),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync(cachedResponse);
+
+        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockCache.Object);
+
+        // Act
+        var result = await mockUseCase.ExecuteAsync(conversationId, CancellationToken.None);
+
+        // Assert
+        Assert.True(result.IsSuccess);
+        Assert.Same(cachedResponse, result.Value);
+
+        // Assert -> comportamento crítico: nem sequer verifica se a conversa existe
+        mockRepo.Verify(repo => repo.GetByIdWithMessagesAsync(
+            It.IsAny<Guid>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WithValidCacheMiss_ShouldPopulateCacheWithCorrectTtl()
+    {
+        // Arrange
+        var conversationId = Guid.NewGuid();
+        var conversation = new Conversation
+        {
+            Id = conversationId,
+            UserId = Guid.NewGuid(),
+            Title = "Conversation",
+            Messages = new List<Message>
+            {
+                new Message
+                {
+                    Id = Guid.NewGuid(),
+                    ConversationId = conversationId,
+                    Role = "user",
+                    Content = "Hi",
+                    ImageUrl = null,
+                    CreatedAt = DateTime.UtcNow
+                }
+            },
+        };
+
+        var mockRepo = new Mock<IConversationRepository>();
+        var mockCache = new Mock<ICacheService>();
+
+        // Setup do Cache para simular cache vazio
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<MessageResponse>>(
+            CacheKeys.ConversationsMessages(conversationId),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyList<MessageResponse>?)null);
+
+        mockRepo.Setup(repo => repo.GetByIdWithMessagesAsync(
+            conversationId,
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync(conversation);
+
+        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockCache.Object);
+
+        // Act
+        await mockUseCase.ExecuteAsync(conversationId, CancellationToken.None);
+
+        // Assert
+        mockCache.Verify(cache => cache.SetAsync(
+            CacheKeys.ConversationsMessages(conversationId),
+            It.IsAny<IReadOnlyList<MessageResponse>>(),
+            CacheKeys.ConversationsMessagesTTL,
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WithNonExistentConversation_ShouldNotPopulateCache()
+    {
+        // Arrange
+        var conversationId = Guid.NewGuid();
+
+        var mockRepo = new Mock<IConversationRepository>();
+        var mockCache = new Mock<ICacheService>();
+
+        // Setup do Cache para simular cache vazio
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<MessageResponse>>(
+            CacheKeys.ConversationsMessages(conversationId),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyList<MessageResponse>?)null);
+
+        // Setup do GetByIdWithMessagesAsync para retornar null, simulando que a conversa não existe
+        mockRepo.Setup(repo => repo.GetByIdWithMessagesAsync(
+            conversationId,
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Conversation?)null);
+
+        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockCache.Object);
+
+        // Act
+        await mockUseCase.ExecuteAsync(conversationId, CancellationToken.None);
+
+        // Assert -> comportamento crítico: a cache não deve ser populada
+        mockCache.Verify(cache => cache.SetAsync(
+            It.IsAny<string>(),
+            It.IsAny<IReadOnlyList<MessageResponse>>(),
+            It.IsAny<TimeSpan>(),
+            It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WithEqualCreateAt_ShouldOrderByIdAndCacheTheSameOrder()
+    {
+        // Arrange -> o empate em CreatedAt obriga o use case a usar o Id como desempate.
+        var conversationId = Guid.NewGuid();
+        var createdAt = DateTime.UtcNow;
+        var firstId = Guid.Parse("00000000-0000-0000-0000-000000000001");
+        var secondId = Guid.Parse("00000000-0000-0000-0000-000000000002");
+        var conversation = new Conversation
+        {
+            Id = conversationId,
+            UserId = Guid.NewGuid(),
+            Title = "Conversation",
+            Messages =
+            [
+                new Message
+                {
+                    Id = secondId,
+                    ConversationId = conversationId,
+                    Role = "assistant",
+                    Content = "Second",
+                    ImageUrl = null,
+                    CreatedAt = createdAt
+                },
+                new Message
+                {
+                    Id = firstId,
+                    ConversationId = conversationId,
+                    Role = "user",
+                    Content = "First",
+                    ImageUrl = null,
+                    CreatedAt = createdAt
+                }
+            ]
+        };
+
+        var mockRepo = new Mock<IConversationRepository>();
+        var mockCache = new Mock<ICacheService>();
+        List<MessageResponse>? cachedMessages = null;
+
+        // Setup do Cache para simular cache vazio
+        mockCache.Setup(cache => cache.GetAsync<IReadOnlyList<MessageResponse>>(
+            CacheKeys.ConversationsMessages(conversationId),
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyList<MessageResponse>?)null);
+
+        mockCache.Setup(cache => cache.SetAsync(
+            CacheKeys.ConversationsMessages(conversationId),
+            It.IsAny<List<MessageResponse>>(),
+            CacheKeys.ConversationsMessagesTTL,
+            It.IsAny<CancellationToken>()))
+            .Callback<string, List<MessageResponse>, TimeSpan, CancellationToken>(
+                (_, value, _, _) => cachedMessages = value);
+
+        mockRepo.Setup(repo => repo.GetByIdWithMessagesAsync(
+            conversationId,
+            It.IsAny<CancellationToken>()))
+            .ReturnsAsync(conversation);
+
+        var mockUseCase = new GetMessagesUseCase(mockRepo.Object, mockCache.Object);
+
+        // Act
+        var result = await mockUseCase.ExecuteAsync(conversationId, CancellationToken.None);
+
+        // Assert
+        Assert.NotNull(result.Value);
+        Assert.Equal(new[] { firstId, secondId }, result.Value.Select(m => m.Id));
+        Assert.NotNull(cachedMessages);
+        Assert.Equal(new[] { firstId, secondId }, cachedMessages.Select(m => m.Id));
+    }
 }

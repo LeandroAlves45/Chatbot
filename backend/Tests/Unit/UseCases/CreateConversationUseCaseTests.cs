@@ -6,6 +6,7 @@ using Application.UseCases;
 using Application.DTOs;
 using Domain.Interfaces;
 using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Tests.Unit.UseCases;
 
@@ -43,6 +44,32 @@ public class CreateConversationUseCaseTests
         mockCache.Verify(
             cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
             Times.Once
+        );
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WhenSaveFails_ShouldNotInvalidateCache()
+    {
+        var mockRepo = new Mock<IConversationRepository>();
+        var mockUnitOfWork = new Mock<IUnitOfWork>();
+        var mockCache = new Mock<ICacheService>();
+        mockUnitOfWork
+            .Setup(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new DbUpdateException("Persistence failed"));
+
+        var useCase = new CreateConversationUseCase(
+            mockRepo.Object,
+            mockUnitOfWork.Object,
+            mockCache.Object
+        );
+
+        await Assert.ThrowsAsync<DbUpdateException>(
+            () => useCase.ExecuteAsync(new CreateConversationRequest("Conversation"))
+        );
+
+        mockCache.Verify(
+            cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
+            Times.Never
         );
     }
 }

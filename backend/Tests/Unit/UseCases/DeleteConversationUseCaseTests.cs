@@ -3,6 +3,7 @@ using Application.Common;
 using Application.UseCases;
 using Domain.Entities;
 using Domain.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 using Moq;
 using Xunit;
@@ -178,6 +179,40 @@ public class DeleteConversationUseCaseTests
         mockUnitOfWork.Verify(
             unitOfWork => unitOfWork.SaveChangesAsync(cancellationToken),
             Times.Once()
+        );
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WhenSaveFails_ShouldNotDeleteImagesOrInvalidateCache()
+    {
+        var conversation = CreateConversation();
+        mockRepo
+            .Setup(repo => repo.GetByIdAsync(conversation.Id, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(conversation);
+
+        mockRepo
+            .Setup(repo => repo.DeleteAsync(conversation, It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+
+        mockUnitOfWork
+            .Setup(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new DbUpdateException("Persistence failed"));
+
+        var useCase = CreateUseCase();
+
+        await Assert.ThrowsAsync<DbUpdateException>(
+            () => useCase.ExecuteAsync(conversation.Id)
+        );
+
+        mockImageStorage.Verify(
+            storage => storage.DeleteConversationImagesAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never
+        );
+        mockCache.Verify(
+            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            Times.Never
         );
     }
 }
