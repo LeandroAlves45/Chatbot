@@ -8,6 +8,8 @@
 
 **Sprint 2.2 — CRUD conversas, upload de imagem, toasts, animações concluído** (17 jul 2026). Ver [sessão de conclusão](Sessions/2026-07-17-sprint2.2-crud-media-completed.md). Rename/delete de conversas, anexo de imagem ao enviar mensagem, toasts (`sonner`) em erros de rename/delete, animações `tw-animate-css` na lista de conversas e mensagens, logo próprio da app (`/logo.svg`, corrigido nesta sessão — C recortado a transparente sem opacidade estava a desaparecer contra o fundo). `dotnet test` 34/34, `npm run test` 112/112.
 
+**Sprint 3 — Redis/Cache concluído** (18 jul 2026). Ver [sessão de conclusão](Sessions/2026-07-18-sprint3-redis-cache-completed.md). Cache-aside em todos os use cases, `RedisCacheService` com fallback gracioso (RedisException absorvido, JSON corrompido tratado como cache miss), `NoOpCacheService` quando Redis não configurado, `/health` reporta estado do cache sem nunca devolver 503 só por causa dele. `dotnet test` 67/67, `npm run test` 115/115.
+
 ### Backend
 - 4 endpoints: `POST/GET /api/conversations`, `GET/POST /api/conversations/{id}/messages`
 - `POST .../messages` devolve **SSE** (`chunk`, `done`, `error`) via `TypedResults.ServerSentEvents`
@@ -34,7 +36,7 @@
 
 ## Próximos Passos
 
-Sprint 2 concluída (2.1 + 2.2). Avançar para Sprint 3 (Redis/cache), ou fechar primeiro as verificações manuais opcionais de casos de erro do backend listadas em `docs/sprints/sprint2-crud-media/13-testing-checklist.md` (não bloqueiam, já cobertas por teste automatizado).
+Sprint 3 concluída (Redis/cache). Avançar para Sprint 4 (coverage alvo 80%+, conforme golden rules do CLAUDE.md).
 
 ## Gotchas / Notas Importantes
 
@@ -47,3 +49,4 @@ Sprint 2 concluída (2.1 + 2.2). Avançar para Sprint 3 (Redis/cache), ou fechar
 - Hooks Claude vs Cursor: protocolos JSON diferentes — `PreToolUse` em `.claude/settings.json` bloqueia Cursor Agent; usar `.cursor/hooks.json` para o Cursor
 - Convenção de idiomas: backend em inglês (código, erros técnicos e payloads da API); frontend em português de Portugal para o utilizador final. `services/api.ts` traduz códigos SSE/HTTP estáveis para PT antes de entregar mensagens ao store; stores e componentes não mostram diretamente `error.message` vindo do backend.
 - Um `.svg` exportado do Inkscape pode ser só um wrapper `<image xlink:href="data:image/png;base64,...">` à volta de um PNG — continua raster, não vetorial. Extrair o base64 e inspecionar antes de assumir nitidez infinita.
+- DTOs de teste que desserializam JSON: não baixar a propriedade C# para lowercase só para bater certo com a chave JSON (ex.: `public string cache`). Usar PascalCase + `[JsonPropertyName("cache")]` explícito — o mapping fica visível no código em vez de escondido na casing.

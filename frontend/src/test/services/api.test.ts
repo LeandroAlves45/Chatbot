@@ -1,12 +1,20 @@
 /**
  * Testes da camada de acesso HTTP/SSE.
  * Verificam o comportamento público de sendMessageStream:
- * parsing incremental, eventos terminais e tradução de erros.
+ * parsing incremental, eventos terminais, tradução de erros e distinção
+ * entre rejeição anterior à aceitação e interrupção posterior.
  * A única fronteira mockada é global.fetch.
  */
 
-import { sendMessageStream, type StreamCallbacks } from '@/services/api'
-import { renameConversation, deleteConversation, uploadImage, ApiError } from '@/services/api'
+import {
+  ApiError,
+  StreamInterruptedError,
+  deleteConversation,
+  renameConversation,
+  sendMessageStream,
+  uploadImage,
+  type StreamCallbacks,
+} from '@/services/api'
 import type { ConversationResponse, UploadImageResponse, SendMessageResponse } from '@/types/api'
 
 /**
@@ -164,11 +172,11 @@ describe('sendMessageStream', () => {
         sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
       ).rejects.toThrowError('A conversa não foi encontrada.')
 
-      // onError não deve ser chamado, pois quem trata do erro é o catch so store
+      // O pedido não foi aceite; a store precisa da rejeição para restaurar o input.
       expect(callbacks.onError).not.toHaveBeenCalled()
     })
 
-    it('should throw when the response body is missing', async () => {
+    it('should identify a missing response body as an interruption after acceptance', async () => {
       fetchMock.mockResolvedValue(
         new Response(null, {
           status: 200,
@@ -177,7 +185,7 @@ describe('sendMessageStream', () => {
 
       await expect(
         sendMessageStream('conversation-id', { content: 'Olá' }, buildCallbacks())
-      ).rejects.toThrow('O servidor não devolveu um stream válido.')
+      ).rejects.toBeInstanceOf(StreamInterruptedError)
     })
 
     it('should use fallback message for unknown error code and still forward userMessage', async () => {
@@ -208,7 +216,7 @@ describe('sendMessageStream', () => {
     })
   })
 
-  it('should throw when the stream ends without a done or error event', async () => {
+  it('should identify a stream without a terminal event as interrupted after acceptance', async () => {
     const callbacks = buildCallbacks()
 
     // Simula uma ligação cortada: envia um chunk e fecha, sem "done" nem "error"
@@ -216,10 +224,20 @@ describe('sendMessageStream', () => {
 
     await expect(
       sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
-    ).rejects.toThrow('O streaming foi interrompido antes de terminar. Tenta novamente.')
+    ).rejects.toBeInstanceOf(StreamInterruptedError)
 
     expect(callbacks.onChunk).toHaveBeenCalledWith('Olá')
     expect(callbacks.onDone).not.toHaveBeenCalled()
+  })
+
+  it('should identify malformed SSE data as an interruption after acceptance', async () => {
+    fetchMock.mockResolvedValue(
+      buildSseResponse(['event: chunk\ndata: {invalid-json}\n\n'])
+    )
+
+    await expect(
+      sendMessageStream('conversation-id', { content: 'Olá' }, buildCallbacks())
+    ).rejects.toBeInstanceOf(StreamInterruptedError)
   })
 })
 

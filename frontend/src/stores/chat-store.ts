@@ -5,7 +5,7 @@
  */
 
 import { create } from 'zustand'
-import { api, ApiError } from '@/services/api'
+import { api, ApiError, StreamInterruptedError } from '@/services/api'
 import type { ConversationResponse, MessageResponse } from '@/types/api'
 
 /**
@@ -61,7 +61,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       const conversations = await api.getConversations()
       set({ conversations, isLoadingConversations: false })
     } catch (err) {
-      // toErrorMessage: converter execeção em estado -> componentes nunca trazem try/catch
+      // A store converte falhas em estado para manter tratamento HTTP fora dos componentes.
       set({ error: toErrorMessage(err), isLoadingConversations: false })
     }
   },
@@ -130,12 +130,9 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
   /**
    * Envia mensagem na conversa ativa, consumindo a resposta em streaming:
-   *   1. mostra já a mensagem do utilizador (id temporário)
-   *   2. cria uma mensagem "em construção" do assistant (content vazio)
-   *   3. a cada chunk recebido, cresce o content dessa mensagem
-   *   4. quando o streaming termina, substitui as duas mensagens temporárias
-   *      pelas versões reais da BD (userMessage + assistantMessage)
-   *   5. em erro: remove ambas as temporárias e relança para o input repor o texto
+   * Mantém updates otimistas enquanto recebe chunks e reconcilia com o backend
+   * quando um pedido aceite perde o evento terminal. Apenas falhas anteriores à
+   * aceitação restauram o input.
    */
   sendMessage: async (content: string) => {
     const conversationId = get().activeConversationId
@@ -159,10 +156,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       }
     }
 
-    // Guard isSending: Enter repetido enquanto o Claude responde
-    // não pode disparar 2 pedidos paralelos na mesma conversa
-
-    // 1) Update otimista: mostra já a mensagem do utilizador (id temporário)
+    // IDs temporários distinguem o estado otimista das mensagens persistidas.
     const optimisticMessage: MessageResponse = {
       id: `temp-${Date.now()}`, // Prefixo temp: nunca colide com Guid real
       role: 'user',
@@ -171,7 +165,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
       createdAt: new Date().toISOString(),
     }
 
-    // 2) Mensagem "em construção" do assistant
     const assistantDraftId = `streaming-${Date.now()}`
     const assistantDraft: MessageResponse = {
       id: assistantDraftId,
@@ -192,7 +185,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
     activeStreamController = controller
 
     try {
-      // 3) Consome o streaming do Claude
       await api.sendMessageStream(
         conversationId,
         { content, imageUrl },
@@ -268,7 +260,45 @@ export const useChatStore = create<ChatState>((set, get) => ({
         return
       }
 
-      // 4) Erro de rede/fetch em si (não um "onError" do negócio) -> mesmo rollback
+      if (err instanceof StreamInterruptedError) {
+        if (get().activeConversationId !== conversationId) {
+          set((state) => ({
+            isSending: false,
+            conversations: moveToTop(state.conversations, conversationId),
+          }))
+          return
+        }
+
+        try {
+          const persistedMessages = await api.getMessages(conversationId)
+
+          if (get().activeConversationId === conversationId) {
+            set((state) => ({
+              messages: persistedMessages,
+              conversations: moveToTop(state.conversations, conversationId),
+              isSending: false,
+              error: err.message,
+            }))
+          }
+        } catch {
+          if (get().activeConversationId === conversationId) {
+            set((state) => ({
+              // O HTTP 200 confirma a persistência. Preservar a mensagem otimista
+              // evita restaurar o input e duplicar o envio se a reconciliação falhar.
+              messages: state.messages.filter((message) => message.id !== assistantDraftId),
+              conversations: moveToTop(state.conversations, conversationId),
+              isSending: false,
+              error: err.message,
+            }))
+          }
+        }
+
+        set({ isSending: false })
+        return
+      }
+
+      // Sem uma resposta HTTP bem-sucedida, o backend não confirmou a persistência.
+      // O rollback permite ao input restaurar o texto para uma nova tentativa segura.
       if (get().activeConversationId === conversationId) {
         set((state) => ({
           messages: state.messages.filter(
@@ -300,7 +330,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
     try {
       const updated = await api.renameConversation(id, { title: newTitle })
-      // Sincroniza com updateAt da API
+      // A resposta é a fonte de verdade para UpdatedAt e para o título normalizado.
       set((state) => ({
         conversations: state.conversations.map((c) => (c.id === id ? updated : c)),
       }))

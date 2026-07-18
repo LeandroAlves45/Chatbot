@@ -10,7 +10,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice",
-      "community": 0,
+      "community": 22,
       "norm_label": "icacheservice.cs"
     },
     {
@@ -41,7 +41,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice_application_abstractions_icacheservice",
-      "community": 0,
+      "community": 22,
       "norm_label": "icacheservice"
     },
     {
@@ -57,7 +57,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_getasync",
-      "community": 0,
+      "community": 22,
       "norm_label": ".getasync()"
     },
     {
@@ -67,7 +67,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice_cs_cancellationtoken",
-      "community": 0,
+      "community": 22,
       "norm_label": "cancellationtoken"
     },
     {
@@ -77,7 +77,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice_cs_task",
-      "community": 0,
+      "community": 22,
       "norm_label": "task"
     },
     {
@@ -93,7 +93,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_setasync",
-      "community": 0,
+      "community": 22,
       "norm_label": ".setasync()"
     },
     {
@@ -103,7 +103,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice_cs_timespan",
-      "community": 0,
+      "community": 22,
       "norm_label": "timespan"
     },
     {
@@ -119,7 +119,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_removeasync",
-      "community": 0,
+      "community": 22,
       "norm_label": ".removeasync()"
     },
     {
@@ -179,7 +179,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_application_common_cachekeys",
-      "community": 18,
+      "community": 28,
       "norm_label": "cachekeys.cs"
     },
     {
@@ -210,7 +210,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_common_cachekeys_application_common_cachekeys",
-      "community": 18,
+      "community": 28,
       "norm_label": "cachekeys"
     },
     {
@@ -220,7 +220,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_common_cachekeys_cs_timespan",
-      "community": 18,
+      "community": 28,
       "norm_label": "timespan"
     },
     {
@@ -230,7 +230,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_common_cachekeys_cs_string",
-      "community": 18,
+      "community": 28,
       "norm_label": "string"
     },
     {
@@ -266,7 +266,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_application_common_result",
-      "community": 0,
+      "community": 23,
       "norm_label": "result.cs"
     },
     {
@@ -282,7 +282,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_common_result_application_common_result",
-      "community": 0,
+      "community": 23,
       "norm_label": "result"
     },
     {
@@ -298,7 +298,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_common_result_application_common_result_success",
-      "community": 0,
+      "community": 23,
       "norm_label": ".success()"
     },
     {
@@ -314,7 +314,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_common_result_application_common_result_failure",
-      "community": 0,
+      "community": 23,
       "norm_label": ".failure()"
     },
     {
@@ -566,7 +566,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase",
-      "community": 0,
+      "community": 15,
       "norm_label": "createconversationusecase"
     },
     {
@@ -582,7 +582,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase_executeasync",
-      "community": 0,
+      "community": 15,
       "norm_label": ".executeasync()"
     },
     {
@@ -592,7 +592,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_createconversationusecase_cs_cancellationtoken",
-      "community": 0,
+      "community": 15,
       "norm_label": "cancellationtoken"
     },
     {
@@ -602,7 +602,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_createconversationusecase_cs_task",
-      "community": 0,
+      "community": 15,
       "norm_label": "task"
     },
     {
@@ -628,7 +628,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_deleteconversationusecase_application_usecases_deleteconversationusecase",
-      "community": 0,
+      "community": 14,
       "norm_label": "deleteconversationusecase"
     },
     {
@@ -644,7 +644,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_deleteconversationusecase_application_usecases_deleteconversationusecase_executeasync",
-      "community": 0,
+      "community": 17,
       "norm_label": ".executeasync()"
     },
     {
@@ -654,7 +654,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_deleteconversationusecase_cs_guid",
-      "community": 0,
+      "community": 17,
       "norm_label": "guid"
     },
     {
@@ -664,7 +664,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_deleteconversationusecase_cs_cancellationtoken",
-      "community": 0,
+      "community": 17,
       "norm_label": "cancellationtoken"
     },
     {
@@ -674,7 +674,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_deleteconversationusecase_cs_task",
-      "community": 0,
+      "community": 17,
       "norm_label": "task"
     },
     {
@@ -772,7 +772,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
-      "community": 0,
+      "community": 18,
       "norm_label": "getmessagesusecase"
     },
     {
@@ -854,7 +854,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase",
-      "community": 0,
+      "community": 15,
       "norm_label": "renameconversationusecase"
     },
     {
@@ -870,7 +870,7 @@
       },
       "_origin": "ast",
       "id": "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase_executeasync",
-      "community": 0,
+      "community": 23,
       "norm_label": ".executeasync()"
     },
     {
@@ -880,7 +880,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_renameconversationusecase_cs_guid",
-      "community": 0,
+      "community": 23,
       "norm_label": "guid"
     },
     {
@@ -890,7 +890,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_renameconversationusecase_cs_cancellationtoken",
-      "community": 0,
+      "community": 23,
       "norm_label": "cancellationtoken"
     },
     {
@@ -900,7 +900,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_application_usecases_renameconversationusecase_cs_task",
-      "community": 0,
+      "community": 23,
       "norm_label": "task"
     },
     {
@@ -1772,7 +1772,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository",
-      "community": 0,
+      "community": 15,
       "norm_label": "iconversationrepository"
     },
     {
@@ -1788,7 +1788,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidasync",
-      "community": 0,
+      "community": 17,
       "norm_label": ".getbyidasync()"
     },
     {
@@ -1798,7 +1798,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_guid",
-      "community": 0,
+      "community": 17,
       "norm_label": "guid"
     },
     {
@@ -1808,7 +1808,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_cancellationtoken",
-      "community": 0,
+      "community": 17,
       "norm_label": "cancellationtoken"
     },
     {
@@ -1818,7 +1818,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_task",
-      "community": 0,
+      "community": 17,
       "norm_label": "task"
     },
     {
@@ -1834,7 +1834,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidwithmessagesasync",
-      "community": 0,
+      "community": 17,
       "norm_label": ".getbyidwithmessagesasync()"
     },
     {
@@ -1850,7 +1850,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getallbyuseridasync",
-      "community": 0,
+      "community": 17,
       "norm_label": ".getallbyuseridasync()"
     },
     {
@@ -1860,7 +1860,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_cs_ireadonlylist",
-      "community": 0,
+      "community": 17,
       "norm_label": "ireadonlylist"
     },
     {
@@ -1876,7 +1876,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_add",
-      "community": 0,
+      "community": 15,
       "norm_label": ".add()"
     },
     {
@@ -1892,7 +1892,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_deleteasync",
-      "community": 0,
+      "community": 17,
       "norm_label": ".deleteasync()"
     },
     {
@@ -1902,7 +1902,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice",
-      "community": 0,
+      "community": 14,
       "norm_label": "iimagestorageservice.cs"
     },
     {
@@ -1918,7 +1918,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice_domain_interfaces_iimagestorageservice",
-      "community": 0,
+      "community": 14,
       "norm_label": "iimagestorageservice"
     },
     {
@@ -1934,7 +1934,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice_domain_interfaces_iimagestorageservice_saveasync",
-      "community": 0,
+      "community": 14,
       "norm_label": ".saveasync()"
     },
     {
@@ -1944,7 +1944,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice_cs_guid",
-      "community": 0,
+      "community": 14,
       "norm_label": "guid"
     },
     {
@@ -1954,7 +1954,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice_cs_stream",
-      "community": 0,
+      "community": 14,
       "norm_label": "stream"
     },
     {
@@ -1964,7 +1964,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice_cs_cancellationtoken",
-      "community": 0,
+      "community": 14,
       "norm_label": "cancellationtoken"
     },
     {
@@ -1974,7 +1974,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice_cs_task",
-      "community": 0,
+      "community": 14,
       "norm_label": "task"
     },
     {
@@ -1990,7 +1990,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iimagestorageservice_domain_interfaces_iimagestorageservice_deleteconversationimagesasync",
-      "community": 0,
+      "community": 14,
       "norm_label": ".deleteconversationimagesasync()"
     },
     {
@@ -2000,7 +2000,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork",
-      "community": 0,
+      "community": 15,
       "norm_label": "iunitofwork.cs"
     },
     {
@@ -2016,7 +2016,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork_domain_interfaces_iunitofwork",
-      "community": 0,
+      "community": 15,
       "norm_label": "iunitofwork"
     },
     {
@@ -2032,7 +2032,7 @@
       },
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork_domain_interfaces_iunitofwork_savechangesasync",
-      "community": 0,
+      "community": 15,
       "norm_label": ".savechangesasync()"
     },
     {
@@ -2042,7 +2042,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork_cs_cancellationtoken",
-      "community": 0,
+      "community": 15,
       "norm_label": "cancellationtoken"
     },
     {
@@ -2052,7 +2052,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_domain_interfaces_iunitofwork_cs_task",
-      "community": 0,
+      "community": 15,
       "norm_label": "task"
     },
     {
@@ -3664,6 +3664,38 @@
       "norm_label": ".getasync_whencancellationrequested_throwsinsteadoffallingback()"
     },
     {
+      "label": ".SetAsync_WhenCancellationRequested_ThrowsInsteadOfFallingBack()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L74",
+      "metadata": {
+        "namespace": "Tests.Integration.Caching",
+        "scope_chain": [
+          "s154"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_setasync_whencancellationrequested_throwsinsteadoffallingback",
+      "community": 24,
+      "norm_label": ".setasync_whencancellationrequested_throwsinsteadoffallingback()"
+    },
+    {
+      "label": ".RemoveAsync_WhenCancellationRequested_ThrowsInsteadOfFallingBack()",
+      "file_type": "code",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L89",
+      "metadata": {
+        "namespace": "Tests.Integration.Caching",
+        "scope_chain": [
+          "s154"
+        ]
+      },
+      "_origin": "ast",
+      "id": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_removeasync_whencancellationrequested_throwsinsteadoffallingback",
+      "community": 24,
+      "norm_label": ".removeasync_whencancellationrequested_throwsinsteadoffallingback()"
+    },
+    {
       "label": "RedisCacheServiceTests.cs",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceTests.cs",
@@ -4117,7 +4149,7 @@
       "label": "Tests.Integration.WebApi",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L13",
+      "source_location": "L14",
       "type": "namespace",
       "metadata": {
         "kind": "csharp_namespace",
@@ -4132,11 +4164,11 @@
       "label": "HealthWebApplicationFactory",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L19",
+      "source_location": "L20",
       "metadata": {
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
@@ -4158,11 +4190,11 @@
       "label": ".ConfigureWebHost()",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L28",
+      "source_location": "L29",
       "metadata": {
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
@@ -4184,11 +4216,11 @@
       "label": "HealthEndpointTests",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L60",
+      "source_location": "L61",
       "metadata": {
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
@@ -4200,11 +4232,11 @@
       "label": ".Health_WithConnectedRedis_ReturnsHealthyWithCachedConnected()",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L62",
+      "source_location": "L63",
       "metadata": {
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
@@ -4236,11 +4268,11 @@
       "label": ".Health_WithDisconnectedRedis_ReturnsDegradedWithCacheUnavailable()",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L81",
+      "source_location": "L82",
       "metadata": {
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
@@ -4252,11 +4284,11 @@
       "label": ".Health_WithoutRedisConfigured_ReturnsDegradedWithCacheDisabled()",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L100",
+      "source_location": "L101",
       "metadata": {
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
@@ -4265,31 +4297,51 @@
       "norm_label": ".health_withoutredisconfigured_returnsdegradedwithcachedisabled()"
     },
     {
-      "label": ".Health_WithUnreachableDatabase_Returns503()",
+      "label": ".Health_WithUnreachableDatabase_Returns503RegardlessOfCacheStatus()",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L119",
+      "source_location": "L120",
       "metadata": {
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
-      "id": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503",
+      "id": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503regardlessofcachestatus",
       "community": 27,
-      "norm_label": ".health_withunreachabledatabase_returns503()"
+      "norm_label": ".health_withunreachabledatabase_returns503regardlessofcachestatus()"
+    },
+    {
+      "label": "Theory",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_tests_integration_webapi_healthendpointtests_cs_theory",
+      "community": 27,
+      "norm_label": "theory"
+    },
+    {
+      "label": "InlineData",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "backend_tests_integration_webapi_healthendpointtests_cs_inlinedata",
+      "community": 27,
+      "norm_label": "inlinedata"
     },
     {
       "label": "HealthResponseBody",
       "file_type": "code",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L139",
+      "source_location": "L144",
       "metadata": {
         "is_nested_type": true,
         "namespace": "Tests.Integration.WebApi",
         "scope_chain": [
-          "s330"
+          "s369"
         ]
       },
       "_origin": "ast",
@@ -4708,7 +4760,7 @@
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "theory",
+      "id": "backend_tests_unit_domain_imageattachmentrulestest_cs_theory",
       "community": 8,
       "norm_label": "theory"
     },
@@ -4718,7 +4770,7 @@
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "inlinedata",
+      "id": "backend_tests_unit_domain_imageattachmentrulestest_cs_inlinedata",
       "community": 8,
       "norm_label": "inlinedata"
     },
@@ -4885,7 +4937,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests",
-      "community": 0,
+      "community": 26,
       "norm_label": "createconversationusecasetests"
     },
     {
@@ -4901,7 +4953,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests_executeasync_withvalidtitle_shouldreturnresultsuccesswithtitle",
-      "community": 0,
+      "community": 26,
       "norm_label": ".executeasync_withvalidtitle_shouldreturnresultsuccesswithtitle()"
     },
     {
@@ -4911,7 +4963,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_cs_task",
-      "community": 0,
+      "community": 26,
       "norm_label": "task"
     },
     {
@@ -4921,7 +4973,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_cs_fact",
-      "community": 0,
+      "community": 26,
       "norm_label": "fact"
     },
     {
@@ -4937,7 +4989,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_createconversationusecasetests_tests_unit_usecases_createconversationusecasetests_executeasync_whensavefails_shouldnotinvalidatecache",
-      "community": 0,
+      "community": 26,
       "norm_label": ".executeasync_whensavefails_shouldnotinvalidatecache()"
     },
     {
@@ -4963,7 +5015,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests",
-      "community": 18,
+      "community": 14,
       "norm_label": "deleteconversationusecasetests"
     },
     {
@@ -4973,7 +5025,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_cs_mock",
-      "community": 18,
+      "community": 14,
       "norm_label": "mock"
     },
     {
@@ -4989,7 +5041,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_createusecase",
-      "community": 18,
+      "community": 14,
       "norm_label": ".createusecase()"
     },
     {
@@ -5005,7 +5057,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_createconversation",
-      "community": 18,
+      "community": 14,
       "norm_label": ".createconversation()"
     },
     {
@@ -5021,7 +5073,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withexistingconversation_deletesandreturnssuccess",
-      "community": 18,
+      "community": 14,
       "norm_label": ".executeasync_withexistingconversation_deletesandreturnssuccess()"
     },
     {
@@ -5031,7 +5083,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_cs_task",
-      "community": 18,
+      "community": 14,
       "norm_label": "task"
     },
     {
@@ -5041,7 +5093,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_cs_fact",
-      "community": 18,
+      "community": 14,
       "norm_label": "fact"
     },
     {
@@ -5057,7 +5109,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withnonexistingconversation_returnsfailure",
-      "community": 18,
+      "community": 14,
       "norm_label": ".executeasync_withnonexistingconversation_returnsfailure()"
     },
     {
@@ -5073,7 +5125,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withexistingconversation_callsunitofworksavechangesasync",
-      "community": 18,
+      "community": 14,
       "norm_label": ".executeasync_withexistingconversation_callsunitofworksavechangesasync()"
     },
     {
@@ -5089,7 +5141,7 @@
       },
       "_origin": "ast",
       "id": "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_whensavefails_shouldnotdeleteimagesorinvalidatecache",
-      "community": 18,
+      "community": 14,
       "norm_label": ".executeasync_whensavefails_shouldnotdeleteimagesorinvalidatecache()"
     },
     {
@@ -8255,10 +8307,30 @@
       "norm_label": ".constructor()"
     },
     {
+      "label": "StreamInterruptedError",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L86",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_streaminterruptederror",
+      "community": 9,
+      "norm_label": "streaminterruptederror"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L87",
+      "_origin": "ast",
+      "id": "frontend_src_services_api_streaminterruptederror_constructor",
+      "community": 9,
+      "norm_label": ".constructor()"
+    },
+    {
       "label": "request()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L88",
+      "source_location": "L100",
       "_origin": "ast",
       "id": "frontend_src_services_api_request",
       "community": 9,
@@ -8268,7 +8340,7 @@
       "label": "getConversations()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L108",
+      "source_location": "L120",
       "_origin": "ast",
       "id": "frontend_src_services_api_getconversations",
       "community": 9,
@@ -8278,7 +8350,7 @@
       "label": "createConversation()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L116",
+      "source_location": "L128",
       "_origin": "ast",
       "id": "frontend_src_services_api_createconversation",
       "community": 9,
@@ -8288,7 +8360,7 @@
       "label": "getMessages()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L129",
+      "source_location": "L141",
       "_origin": "ast",
       "id": "frontend_src_services_api_getmessages",
       "community": 9,
@@ -8298,7 +8370,7 @@
       "label": "sendMessageStream()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L137",
+      "source_location": "L151",
       "_origin": "ast",
       "id": "frontend_src_services_api_sendmessagestream",
       "community": 9,
@@ -8308,7 +8380,7 @@
       "label": "parseSseBlock()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L202",
+      "source_location": "L240",
       "_origin": "ast",
       "id": "frontend_src_services_api_parsesseblock",
       "community": 9,
@@ -8318,7 +8390,7 @@
       "label": "renameConversation()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L222",
+      "source_location": "L260",
       "_origin": "ast",
       "id": "frontend_src_services_api_renameconversation",
       "community": 9,
@@ -8328,7 +8400,7 @@
       "label": "uploadImage()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L237",
+      "source_location": "L275",
       "_origin": "ast",
       "id": "frontend_src_services_api_uploadimage",
       "community": 9,
@@ -8338,7 +8410,7 @@
       "label": "deleteConversation()",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L259",
+      "source_location": "L297",
       "_origin": "ast",
       "id": "frontend_src_services_api_deleteconversation",
       "community": 9,
@@ -8348,7 +8420,7 @@
       "label": "api",
       "file_type": "code",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L273",
+      "source_location": "L311",
       "_origin": "ast",
       "id": "frontend_src_services_api_api",
       "community": 9,
@@ -8388,7 +8460,7 @@
       "label": "toErrorMessage()",
       "file_type": "code",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L351",
+      "source_location": "L381",
       "_origin": "ast",
       "id": "frontend_src_stores_chat_store_toerrormessage",
       "community": 13,
@@ -8398,7 +8470,7 @@
       "label": "moveToTop()",
       "file_type": "code",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L359",
+      "source_location": "L389",
       "_origin": "ast",
       "id": "frontend_src_stores_chat_store_movetotop",
       "community": 13,
@@ -8608,7 +8680,7 @@
       "label": "buildSendMessageResponse()",
       "file_type": "code",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L15",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "frontend_src_test_services_api_test_buildsendmessageresponse",
       "community": 9,
@@ -8618,7 +8690,7 @@
       "label": "buildCallbacks()",
       "file_type": "code",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L34",
+      "source_location": "L42",
       "_origin": "ast",
       "id": "frontend_src_test_services_api_test_buildcallbacks",
       "community": 9,
@@ -8628,7 +8700,7 @@
       "label": "buildSseResponse()",
       "file_type": "code",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L42",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "frontend_src_test_services_api_test_buildsseresponse",
       "community": 9,
@@ -8638,7 +8710,7 @@
       "label": "buildConversationResponse()",
       "file_type": "code",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L62",
+      "source_location": "L70",
       "_origin": "ast",
       "id": "frontend_src_test_services_api_test_buildconversationresponse",
       "community": 9,
@@ -8648,7 +8720,7 @@
       "label": "fetchMock",
       "file_type": "code",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L77",
+      "source_location": "L85",
       "_origin": "ast",
       "id": "frontend_src_test_services_api_test_fetchmock",
       "community": 9,
@@ -8658,7 +8730,7 @@
       "label": "buildImageFile()",
       "file_type": "code",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L285",
+      "source_location": "L303",
       "_origin": "ast",
       "id": "frontend_src_test_services_api_test_buildimagefile",
       "community": 9,
@@ -8698,7 +8770,7 @@
       "label": "buildConversation()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L80",
+      "source_location": "L79",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_buildconversation",
       "community": 9,
@@ -8708,7 +8780,7 @@
       "label": "buildMessage()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L90",
+      "source_location": "L89",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_buildmessage",
       "community": 9,
@@ -8718,7 +8790,7 @@
       "label": "buildSendMessageResponse()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L101",
+      "source_location": "L100",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
       "community": 9,
@@ -8728,7 +8800,7 @@
       "label": "Deferred",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L112",
+      "source_location": "L111",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_deferred",
       "community": 9,
@@ -8738,7 +8810,7 @@
       "label": "deferredPromise()",
       "file_type": "code",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L118",
+      "source_location": "L117",
       "_origin": "ast",
       "id": "frontend_src_test_stores_chat_stores_test_deferredpromise",
       "community": 9,
@@ -16059,6 +16131,17 @@
       "context": "call",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_setasync_whencancellationrequested_throwsinsteadoffallingback",
+      "target": "backend_infrastructure_caching_rediscacheservice_infrastructure_caching_rediscacheservice_setasync"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
       "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceTests.cs",
       "source_location": "L84",
       "weight": 1.0,
@@ -16118,6 +16201,17 @@
       "source_location": "L50",
       "weight": 1.0,
       "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_catchoperations_whenredisisstopped_fallbackwithoutthrowing",
+      "target": "backend_infrastructure_caching_rediscacheservice_infrastructure_caching_rediscacheservice_removeasync"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_removeasync_whencancellationrequested_throwsinsteadoffallingback",
       "target": "backend_infrastructure_caching_rediscacheservice_infrastructure_caching_rediscacheservice_removeasync"
     },
     {
@@ -17755,6 +17849,26 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests",
+      "target": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_removeasync_whencancellationrequested_throwsinsteadoffallingback",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests",
+      "target": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_setasync_whencancellationrequested_throwsinsteadoffallingback",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "implements",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
@@ -17840,6 +17954,34 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_removeasync_whencancellationrequested_throwsinsteadoffallingback",
+      "target": "backend_tests_integration_caching_rediscacheservicefallbacktests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_setasync_whencancellationrequested_throwsinsteadoffallingback",
+      "target": "backend_tests_integration_caching_rediscacheservicefallbacktests_cs_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
       "source_location": "L38",
       "weight": 1.0,
       "context": "attribute",
@@ -17861,6 +18003,34 @@
         "ref_token": "Fact"
       },
       "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_getasync_whencancellationrequested_throwsinsteadoffallingback",
+      "target": "backend_tests_integration_caching_rediscacheservicefallbacktests_cs_fact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Fact"
+      },
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_removeasync_whencancellationrequested_throwsinsteadoffallingback",
+      "target": "backend_tests_integration_caching_rediscacheservicefallbacktests_cs_fact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/Caching/RedisCacheServiceFallbackTests.cs",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Fact"
+      },
+      "source": "backend_tests_integration_caching_rediscacheservicefallbacktests_tests_integration_caching_rediscacheservicefallbacktests_setasync_whencancellationrequested_throwsinsteadoffallingback",
       "target": "backend_tests_integration_caching_rediscacheservicefallbacktests_cs_fact",
       "confidence_score": 1.0
     },
@@ -18605,7 +18775,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests",
       "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests",
@@ -18615,7 +18785,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L139",
+      "source_location": "L144",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests",
       "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthresponsebody",
@@ -18625,7 +18795,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests",
       "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthwebapplicationfactory",
@@ -18635,7 +18805,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests",
       "target": "csharp_namespace:81bed60c54916e44",
@@ -18646,7 +18816,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "metadata": {
         "using_kind": "namespace",
@@ -18661,7 +18831,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthwebapplicationfactory",
       "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthwebapplicationfactory_configurewebhost",
@@ -18671,7 +18841,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0,
       "context": "field",
       "metadata": {
@@ -18685,7 +18855,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "context": "generic_arg",
       "metadata": {
@@ -18699,7 +18869,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "metadata": {
         "ref_token": "WebApplicationFactory"
@@ -18712,7 +18882,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "context": "parameter_type",
       "metadata": {
@@ -18726,7 +18896,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests",
       "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withconnectedredis_returnshealthywithcachedconnected",
@@ -18736,7 +18906,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L81",
+      "source_location": "L82",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests",
       "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withdisconnectedredis_returnsdegradedwithcacheunavailable",
@@ -18746,7 +18916,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests",
       "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withoutredisconfigured_returnsdegradedwithcachedisabled",
@@ -18756,17 +18926,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L119",
+      "source_location": "L120",
       "weight": 1.0,
       "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests",
-      "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503",
+      "target": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503regardlessofcachestatus",
       "confidence_score": 1.0
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "context": "attribute",
       "metadata": {
@@ -18780,7 +18950,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "context": "return_type",
       "metadata": {
@@ -18794,7 +18964,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L81",
+      "source_location": "L82",
       "weight": 1.0,
       "context": "return_type",
       "metadata": {
@@ -18808,7 +18978,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0,
       "context": "return_type",
       "metadata": {
@@ -18822,13 +18992,13 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L119",
+      "source_location": "L120",
       "weight": 1.0,
       "context": "return_type",
       "metadata": {
         "ref_token": "Task"
       },
-      "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503",
+      "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503regardlessofcachestatus",
       "target": "backend_tests_integration_webapi_healthendpointtests_cs_task",
       "confidence_score": 1.0
     },
@@ -18836,7 +19006,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L81",
+      "source_location": "L82",
       "weight": 1.0,
       "context": "attribute",
       "metadata": {
@@ -18850,7 +19020,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0,
       "context": "attribute",
       "metadata": {
@@ -18864,14 +19034,42 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
-      "source_location": "L119",
+      "source_location": "L120",
       "weight": 1.0,
       "context": "attribute",
       "metadata": {
-        "ref_token": "Fact"
+        "ref_token": "InlineData"
       },
-      "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503",
-      "target": "backend_tests_integration_webapi_healthendpointtests_cs_fact",
+      "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503regardlessofcachestatus",
+      "target": "backend_tests_integration_webapi_healthendpointtests_cs_inlinedata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
+      "source_location": "L120",
+      "weight": 1.0,
+      "context": "attribute",
+      "metadata": {
+        "ref_token": "Theory"
+      },
+      "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503regardlessofcachestatus",
+      "target": "backend_tests_integration_webapi_healthendpointtests_cs_theory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/Tests/Integration/WebApi/HealthEndpointTests.cs",
+      "source_location": "L120",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "CacheHealthStatus"
+      },
+      "source": "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503regardlessofcachestatus",
+      "target": "backend_webapi_health_ihealthstatusservice_webapi_health_cachehealthstatus",
       "confidence_score": 1.0
     },
     {
@@ -19278,7 +19476,7 @@
         "ref_token": "InlineData"
       },
       "source": "backend_tests_unit_domain_imageattachmentrulestest_tests_unit_domain_imageattachmentrulestest_validate_withzeroornegativesize_throwsargumentexception",
-      "target": "inlinedata",
+      "target": "backend_tests_unit_domain_imageattachmentrulestest_cs_inlinedata",
       "confidence_score": 1.0
     },
     {
@@ -19292,7 +19490,7 @@
         "ref_token": "Theory"
       },
       "source": "backend_tests_unit_domain_imageattachmentrulestest_tests_unit_domain_imageattachmentrulestest_validate_withzeroornegativesize_throwsargumentexception",
-      "target": "theory",
+      "target": "backend_tests_unit_domain_imageattachmentrulestest_cs_theory",
       "confidence_score": 1.0
     },
     {
@@ -25026,7 +25224,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L273",
+      "source_location": "L311",
       "weight": 1.0,
       "source": "frontend_src_services_api",
       "target": "frontend_src_services_api_api",
@@ -25046,7 +25244,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L275",
+      "source_location": "L313",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -25057,7 +25255,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L280",
+      "source_location": "L318",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -25068,7 +25266,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L274",
+      "source_location": "L312",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -25079,7 +25277,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L276",
+      "source_location": "L314",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -25100,7 +25298,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L202",
+      "source_location": "L240",
       "weight": 1.0,
       "source": "frontend_src_services_api",
       "target": "frontend_src_services_api_parsesseblock",
@@ -25110,7 +25308,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L278",
+      "source_location": "L316",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -25121,7 +25319,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L88",
+      "source_location": "L100",
       "weight": 1.0,
       "source": "frontend_src_services_api",
       "target": "frontend_src_services_api_request",
@@ -25131,7 +25329,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L277",
+      "source_location": "L315",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -25172,6 +25370,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "frontend_src_services_api",
+      "target": "frontend_src_services_api_streaminterruptederror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
       "source_location": "L35",
       "weight": 1.0,
       "source": "frontend_src_services_api",
@@ -25192,7 +25400,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L279",
+      "source_location": "L317",
       "weight": 1.0,
       "context": "collection",
       "source": "frontend_src_services_api",
@@ -25325,7 +25533,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L10",
+      "source_location": "L9",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_services_api",
@@ -25336,7 +25544,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L265",
+      "source_location": "L303",
       "weight": 1.0,
       "source": "frontend_src_services_api_deleteconversation",
       "target": "frontend_src_services_api_tohttperrormessage",
@@ -25347,7 +25555,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L98",
+      "source_location": "L110",
       "weight": 1.0,
       "source": "frontend_src_services_api_request",
       "target": "frontend_src_services_api_tohttperrormessage",
@@ -25358,7 +25566,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L153",
+      "source_location": "L166",
       "weight": 1.0,
       "source": "frontend_src_services_api_sendmessagestream",
       "target": "frontend_src_services_api_tohttperrormessage",
@@ -25369,7 +25577,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L250",
+      "source_location": "L288",
       "weight": 1.0,
       "source": "frontend_src_services_api_uploadimage",
       "target": "frontend_src_services_api_tohttperrormessage",
@@ -25380,7 +25588,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L190",
+      "source_location": "L225",
       "weight": 1.0,
       "source": "frontend_src_services_api_sendmessagestream",
       "target": "frontend_src_services_api_tostreamerrormessage",
@@ -25392,7 +25600,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L183",
+      "source_location": "L218",
       "weight": 1.0,
       "source": "frontend_src_services_api_sendmessagestream",
       "target": "frontend_src_services_api_streamcallbacks"
@@ -25424,7 +25632,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_services_api_streamcallbacks",
@@ -25435,7 +25643,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L10",
+      "source_location": "L9",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_services_api_streamcallbacks",
@@ -25500,10 +25708,53 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_services_api_apierror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/api.ts",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "frontend_src_services_api_streaminterruptederror",
+      "target": "frontend_src_services_api_streaminterruptederror_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/stores/chat-store.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "frontend_src_stores_chat_store",
+      "target": "frontend_src_services_api_streaminterruptederror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/services/api.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "frontend_src_test_services_api_test",
+      "target": "frontend_src_services_api_streaminterruptederror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/test/stores/chat-stores.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "frontend_src_test_stores_chat_stores_test",
+      "target": "frontend_src_services_api_streaminterruptederror",
       "confidence_score": 1.0
     },
     {
@@ -25511,7 +25762,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L119",
+      "source_location": "L131",
       "weight": 1.0,
       "source": "frontend_src_services_api_createconversation",
       "target": "frontend_src_services_api_request",
@@ -25522,7 +25773,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L109",
+      "source_location": "L121",
       "weight": 1.0,
       "source": "frontend_src_services_api_getconversations",
       "target": "frontend_src_services_api_request",
@@ -25533,7 +25784,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L130",
+      "source_location": "L142",
       "weight": 1.0,
       "source": "frontend_src_services_api_getmessages",
       "target": "frontend_src_services_api_request",
@@ -25544,7 +25795,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L226",
+      "source_location": "L264",
       "weight": 1.0,
       "source": "frontend_src_services_api_renameconversation",
       "target": "frontend_src_services_api_request",
@@ -25555,7 +25806,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/api.ts",
-      "source_location": "L179",
+      "source_location": "L206",
       "weight": 1.0,
       "source": "frontend_src_services_api_sendmessagestream",
       "target": "frontend_src_services_api_parsesseblock",
@@ -25566,7 +25817,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_services_api_sendmessagestream",
@@ -25621,7 +25872,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_services_api_api",
@@ -25641,7 +25892,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L359",
+      "source_location": "L389",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store",
       "target": "frontend_src_stores_chat_store_movetotop",
@@ -25651,7 +25902,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/stores/chat-store.ts",
-      "source_location": "L351",
+      "source_location": "L381",
       "weight": 1.0,
       "source": "frontend_src_stores_chat_store",
       "target": "frontend_src_stores_chat_store_toerrormessage",
@@ -26010,7 +26261,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L34",
+      "source_location": "L42",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_test_services_api_test_buildcallbacks",
@@ -26020,7 +26271,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L62",
+      "source_location": "L70",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_test_services_api_test_buildconversationresponse",
@@ -26030,7 +26281,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L285",
+      "source_location": "L303",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_test_services_api_test_buildimagefile",
@@ -26040,7 +26291,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L15",
+      "source_location": "L23",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_test_services_api_test_buildsendmessageresponse",
@@ -26050,7 +26301,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L42",
+      "source_location": "L50",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_test_services_api_test_buildsseresponse",
@@ -26060,7 +26311,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L77",
+      "source_location": "L85",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_test_services_api_test_fetchmock",
@@ -26071,7 +26322,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L10",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_types_api",
@@ -26082,7 +26333,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L10",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_types_api_conversationresponse",
@@ -26093,7 +26344,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L10",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_types_api_sendmessageresponse",
@@ -26104,7 +26355,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/services/api.test.ts",
-      "source_location": "L10",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "frontend_src_test_services_api_test",
       "target": "frontend_src_types_api_uploadimageresponse",
@@ -26114,7 +26365,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L80",
+      "source_location": "L79",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_buildconversation",
@@ -26124,7 +26375,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L90",
+      "source_location": "L89",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_buildmessage",
@@ -26134,7 +26385,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L101",
+      "source_location": "L100",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
@@ -26154,7 +26405,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L112",
+      "source_location": "L111",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_deferred",
@@ -26164,7 +26415,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L118",
+      "source_location": "L117",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_test_stores_chat_stores_test_deferredpromise",
@@ -26175,7 +26426,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_types_api",
@@ -26186,7 +26437,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_types_api_conversationresponse",
@@ -26197,7 +26448,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_types_api_messageresponse",
@@ -26208,7 +26459,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test",
       "target": "frontend_src_types_api_sendmessageresponse",
@@ -26241,7 +26492,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/test/stores/chat-stores.test.ts",
-      "source_location": "L103",
+      "source_location": "L102",
       "weight": 1.0,
       "source": "frontend_src_test_stores_chat_stores_test_buildsendmessageresponse",
       "target": "frontend_src_test_stores_chat_stores_test_buildmessage",
@@ -27040,5 +27291,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3539bda6072d5e8ae39162cbb59d420c1bf11283"
+  "built_at_commit": "b40ae671ee3a81deb427125eebc3adda1333423a"
 }

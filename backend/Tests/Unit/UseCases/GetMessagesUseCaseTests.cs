@@ -90,7 +90,7 @@ public class GetMessagesUseCaseTests
             },
         };
 
-        // Mock do IMessageRepository e do Cache
+        // A conversa agrega as mensagens; não existe um repositório separado para esta leitura.
         var mockRepo = new Mock<IConversationRepository>();
         var mockCache = new Mock<ICacheService>();
 

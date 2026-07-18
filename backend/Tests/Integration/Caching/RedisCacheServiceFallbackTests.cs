@@ -70,4 +70,30 @@ public class RedisCacheServiceFallbackTests : IAsyncLifetime
         await Assert.ThrowsAsync<OperationCanceledException>(
             () => cacheService.GetAsync<string>("test-key", cts.Token));
     }
+
+    [Fact]
+    public async Task SetAsync_WhenCancellationRequested_ThrowsInsteadOfFallingBack()
+    {
+        var cacheService = new RedisCacheService(_connection, NullLogger<RedisCacheService>.Instance);
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+
+        await Assert.ThrowsAsync<OperationCanceledException>(
+            () => cacheService.SetAsync(
+                "test-key",
+                "value",
+                TimeSpan.FromMinutes(5),
+                cts.Token));
+    }
+
+    [Fact]
+    public async Task RemoveAsync_WhenCancellationRequested_ThrowsInsteadOfFallingBack()
+    {
+        var cacheService = new RedisCacheService(_connection, NullLogger<RedisCacheService>.Instance);
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+
+        await Assert.ThrowsAsync<OperationCanceledException>(
+            () => cacheService.RemoveAsync("test-key", cts.Token));
+    }
 }

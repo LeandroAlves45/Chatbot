@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json.Serialization;
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -75,7 +76,7 @@ public class HealthEndpointTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var body = await response.Content.ReadFromJsonAsync<HealthResponseBody>();
         Assert.Equal("healthy", body!.Status);
-        Assert.Equal("connected", body.cache);
+        Assert.Equal("connected", body.Cache);
     }
 
     [Fact]
@@ -94,7 +95,7 @@ public class HealthEndpointTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var body = await response.Content.ReadFromJsonAsync<HealthResponseBody>();
         Assert.Equal("degraded", body!.Status);
-        Assert.Equal("unavailable", body.cache);
+        Assert.Equal("unavailable", body.Cache);
     }
 
     [Fact]
@@ -113,16 +114,20 @@ public class HealthEndpointTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var body = await response.Content.ReadFromJsonAsync<HealthResponseBody>();
         Assert.Equal("degraded", body!.Status);
-        Assert.Equal("disabled", body.cache);
+        Assert.Equal("disabled", body.Cache);
     }
 
-    [Fact]
-    public async Task Health_WithUnreachableDatabase_Returns503()
+    [Theory]
+    [InlineData(CacheHealthStatus.Connected)]
+    [InlineData(CacheHealthStatus.Unavailable)]
+    [InlineData(CacheHealthStatus.Disabled)]
+    public async Task Health_WithUnreachableDatabase_Returns503RegardlessOfCacheStatus(
+        CacheHealthStatus cacheStatus)
     {
         // Arrange -> o estado da base de dados domina o resultado HTTP,
         // independentemente do estado apresentado pelo cache.
         using var factory = new HealthWebApplicationFactory(
-            new ApplicationHealthStatus(false, CacheHealthStatus.Connected)
+            new ApplicationHealthStatus(false, cacheStatus)
         );
         using var client = factory.CreateClient();
 
@@ -139,6 +144,8 @@ public class HealthEndpointTests
     private sealed class HealthResponseBody
     {
         public string Status { get; set; } = null!;
-        public string cache { get; set; } = null!;
+
+        [JsonPropertyName("cache")]
+        public string Cache { get; set; } = null!;
     }
 }

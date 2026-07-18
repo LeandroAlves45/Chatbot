@@ -78,6 +78,18 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Indica que o backend aceitou e persistiu a mensagem do utilizador, mas o
+ * frontend perdeu o evento terminal do stream. Permite reconciliar com a API
+ * sem restaurar o input e arriscar um envio duplicado.
+ */
+export class StreamInterruptedError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'StreamInterruptedError'
+  }
+}
+
 // Módulo privado: só o request() precisa da base URL
 const BASE_URL = import.meta.env.VITE_API_URL
 
@@ -132,7 +144,9 @@ export async function getMessages(conversationId: string): Promise<MessageRespon
 
 /**
  * POST /api/conversations/{id}/messages, consumido como stream SSE.
- * Envia uma nova mensagem e espera pela resposta do LLM em streaming.
+ * ApiError representa rejeição anterior à persistência. Depois de HTTP 200,
+ * uma falha de transporte ou protocolo usa StreamInterruptedError porque a
+ * mensagem do utilizador já precisa de ser reconciliada com o backend.
  */
 export async function sendMessageStream(
   conversationId: string,
@@ -148,41 +162,62 @@ export async function sendMessageStream(
   })
 
   if (!response.ok) {
-    // Falha ANTES do streaming começar (404 conversa não encontrada, 400 validação)
-    // —> ainda é JSON normal, mas a UI não mostra o texto técnico do backend.
+    // Sem HTTP 2xx, o endpoint não confirmou a persistência da mensagem.
     throw new ApiError(response.status, toHttpErrorMessage(response.status))
   }
 
   if (!response.body) {
-    throw new ApiError(0, 'O servidor não devolveu um stream válido.')
+    throw new StreamInterruptedError('O servidor não devolveu um stream válido.')
   }
 
-  // A partir daqui, o corpo é text/event-stream -> parsing manual
+  // O endpoint prepara e persiste a mensagem antes de devolver HTTP 200.
+  // Qualquer falha posterior exige reconciliação, não rollback do input.
   const reader = response.body.getReader()
   const decoder = new TextDecoder()
   let buffer = ''
 
   while (true) {
-    const { done, value } = await reader.read()
+    let readResult: ReadableStreamReadResult<Uint8Array>
+
+    try {
+      readResult = await reader.read()
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        throw error
+      }
+
+      throw new StreamInterruptedError(
+        'O streaming foi interrompido antes de terminar. Tenta novamente.'
+      )
+    }
+
+    const { done, value } = readResult
     if (done) break
 
-    // stream: true -> lida corretamente com caracteres multi-byte cortados a meio entre chunks de rede
+    // O decoder mantém caracteres multibyte que chegam divididos entre chunks de rede.
     buffer += decoder.decode(value, { stream: true })
 
-    // Um bloco SSE completo termina em "\n\n" -> pode haver mais que um
-    // bloco completo no buffer de uma vez, ou nenhum ainda.
+    // Um chunk de rede pode conter zero, um ou vários blocos SSE completos.
     while (buffer.includes('\n\n')) {
       const endIndex = buffer.indexOf('\n\n')
       const bruteBlock = buffer.slice(0, endIndex)
       buffer = buffer.slice(endIndex + 2)
 
       const { event, data } = parseSseBlock(bruteBlock)
-      const payload = JSON.parse(data)
+      let payload: unknown
+
+      try {
+        payload = JSON.parse(data)
+      } catch {
+        throw new StreamInterruptedError(
+          'O servidor devolveu um evento de streaming inválido. Tenta novamente.'
+        )
+      }
 
       if (event === 'chunk') {
-        callbacks.onChunk(payload.text)
+        callbacks.onChunk((payload as { text: string }).text)
       } else if (event === 'done') {
-        callbacks.onDone(payload)
+        callbacks.onDone(payload as SendMessageResponse)
         return
       } else if (event === 'error') {
         const errorPayload = payload as StreamErrorPayload
@@ -192,7 +227,10 @@ export async function sendMessageStream(
       }
     }
   }
-  throw new ApiError(0, 'O streaming foi interrompido antes de terminar. Tenta novamente.')
+
+  throw new StreamInterruptedError(
+    'O streaming foi interrompido antes de terminar. Tenta novamente.'
+  )
 }
 
 /**

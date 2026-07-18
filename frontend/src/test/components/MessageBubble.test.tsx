@@ -40,99 +40,81 @@ function renderMessageBubble(messageOverrides?: Partial<MessageResponse>) {
 }
 
 describe('MessageBubble - role user', () => {
-  it('should renders user content in the bubble', () => {
+  it('should render user content in the bubble', () => {
     renderMessageBubble({ role: 'user', content: 'Texto do utilizador' })
 
     expect(screen.getByText('Texto do utilizador')).toBeInTheDocument()
   })
 
-  it('should does not render assistant avatar for the user messages', () => {
-    // Arrange
+  it('should not render assistant avatar for user messages', () => {
     renderMessageBubble({ role: 'user' })
 
-    // Assert
     expect(screen.queryByRole('img', { name: 'Claude' })).toBeNull()
   })
 
-  it('should renders formatted timestamp below user bubble', () => {
-    // Arrange
+  it('should render formatted timestamp below user bubble', () => {
     renderMessageBubble({ role: 'user', createdAt: FIXTURE_DATE })
 
-    // Assert
     expect(screen.getByText(formatMessageTime(FIXTURE_DATE))).toBeInTheDocument()
   })
 })
 
 describe('MessageBubble - role assistant', () => {
-  it('should renders assistant avatar with accessible name Claude', () => {
-    // Arrange
+  it('should render assistant avatar with accessible name Claude', () => {
     renderMessageBubble({ role: 'assistant' })
 
-    // Assert
     expect(screen.getByRole('img', { name: 'Claude' })).toBeInTheDocument()
   })
 
-  it('should renders assistant content as a plain text', () => {
-    // Arrange
+  it('should render assistant content as plain text', () => {
     renderMessageBubble({
       role: 'assistant',
       content: 'Resposta do Claude',
     })
 
-    // Assert
     expect(screen.getByText('Resposta do Claude')).toBeInTheDocument()
   })
 
-  it('should strips markdown heading markers from assistant content', () => {
-    // Arrange
+  it('should strip markdown heading markers from assistant content', () => {
     renderMessageBubble({
       role: 'assistant',
       content: '# Título\n\nParágrafo normal',
     })
 
-    // Assert
     expect(screen.getByText(/Título/)).toBeInTheDocument()
     expect(screen.queryByText('# Título')).toBeNull()
     expect(screen.getByText(/Parágrafo normal/)).toBeInTheDocument()
   })
 
-  it('should preserves newlines in assistant content (whitespace-pre-wrap)', () => {
-    // Arrange
+  it('should preserve newlines in assistant content (whitespace-pre-wrap)', () => {
     renderMessageBubble({
       role: 'assistant',
       content: 'Linha 1\nLinha 2',
     })
 
-    // Assert
     const paragraph = screen.getByText(/Linha 1/)
     expect(paragraph).toHaveClass('whitespace-pre-wrap')
     expect(paragraph.textContent).toContain('Linha 2')
   })
 
-  it('should renders formatted timestamp below assistant bubble', () => {
-    // Arrange
+  it('should render formatted timestamp below assistant bubble', () => {
     renderMessageBubble({ role: 'assistant', createdAt: FIXTURE_DATE })
 
-    // Assert
     expect(screen.getByText(formatMessageTime(FIXTURE_DATE))).toBeInTheDocument()
   })
 })
 
 describe('MessageBubble - layout / visual contract', () => {
-  it('should aligns user bubble to the right', () => {
-    // Arrange
+  it('should align user bubble to the right', () => {
     renderMessageBubble({ role: 'user', content: 'Alinhado à direita' })
 
-    // Assert
     const wrapper = screen.getByText('Alinhado à direita').closest('.items-end')
     expect(wrapper).not.toBeNull()
   })
 
   it('should assistant block is left aligned with avatar + text column', () => {
-    // Arrange
     renderMessageBubble({ role: 'assistant' })
 
-    // Assert
     const avatar = screen.getByRole('img', { name: 'Claude' })
     expect(avatar.parentElement).toHaveClass('flex')
   })

@@ -167,7 +167,7 @@ public class RenameConversationUseCaseTest
         await Assert.ThrowsAsync<DbUpdateException>(
             () => useCase.ExecuteAsync(
                 conversation.Id,
-                new RenameConversationRequest("New Title"), It.IsAny<CancellationToken>())
+                new RenameConversationRequest("New Title"), CancellationToken.None)
         );
 
         mockCache.Verify(

@@ -53,173 +53,136 @@ async function typeAndSend(textarea: HTMLElement, content: string) {
 }
 
 describe('ChatInput', () => {
-  it('should calls onSend with trimmed content when Enter is pressed', async () => {
-    // Arrange
+  it('should call onSend with trimmed content when Enter is pressed', async () => {
     const onSend = vi.fn().mockResolvedValue(undefined)
     const { textarea } = renderChatInput({ onSend })
 
-    // Act
     await typeAndSend(textarea, ' Olá ')
 
-    // Assert
     expect(onSend).toHaveBeenCalledOnce()
     expect(onSend).toHaveBeenCalledWith('Olá')
   })
 
-  it('should calls onSend when send button is clicked', async () => {
-    // Arrange
+  it('should call onSend when send button is clicked', async () => {
     const user = userEvent.setup()
     const onSend = vi.fn().mockResolvedValue(undefined)
     const { textarea, sendButton } = renderChatInput({ onSend })
 
-    // Act
     await user.type(textarea, ' Olá ')
     await user.click(sendButton)
 
-    // Assert
     await waitFor(() => {
       expect(onSend).toHaveBeenCalledWith('Olá')
     })
   })
 
-  it('should inserts a newline instead of sending on Shift + Enter', async () => {
-    // Arrange
+  it('should insert a newline instead of sending on Shift + Enter', async () => {
     const user = userEvent.setup()
     const onSend = vi.fn()
     const { textarea } = renderChatInput({ onSend })
 
-    // Act
     await user.type(textarea, ' linha 1 ')
     await user.keyboard('{Shift>}{Enter}{/Shift}')
     await user.type(textarea, ' linha 2 ')
 
-    // Assert
     expect(onSend).not.toHaveBeenCalled()
     expect(textarea).toHaveValue(' linha 1 \n linha 2 ')
   })
 
-  it('should does not send empty messages on Enter', async () => {
-    // Arrange
+  it('should not send empty messages on Enter', async () => {
     const user = userEvent.setup()
     const onSend = vi.fn()
     const { textarea } = renderChatInput({ onSend })
 
-    // Act
     await user.type(textarea, '   ')
     await user.keyboard('{Enter}')
 
-    // Assert
     expect(onSend).not.toHaveBeenCalled()
   })
 
-  it('should does not send when textarea is empty and Enter is pressed', async () => {
-    // Arrange
+  it('should not send when textarea is empty and Enter is pressed', async () => {
     const user = userEvent.setup()
     const onSend = vi.fn()
     const { textarea } = renderChatInput({ onSend })
 
-    // Act
     await user.click(textarea)
     await user.keyboard('{Enter}')
 
-    // Assert
     expect(onSend).not.toHaveBeenCalled()
   })
 
-  it('should disables send button when content is only whitespace', async () => {
-    // Arrange
+  it('should disable send button when content is only whitespace', async () => {
     const user = userEvent.setup()
     const { textarea, sendButton } = renderChatInput({ isDisabled: false })
 
-    // Act
     await user.type(textarea, '   ')
 
-    // Assert
     expect(sendButton).toBeDisabled()
   })
 
-  it('should clears textarea after a successful send', async () => {
-    // Arrange
+  it('should clear textarea after a successful send', async () => {
     const { textarea } = renderChatInput({
       onSend: vi.fn().mockResolvedValue(undefined),
     })
 
     await typeAndSend(textarea, ' Olá ')
 
-    // Assert
     expect(textarea).toHaveValue('')
   })
 
-  it('should restores the text when onSend rejects', async () => {
-    // Arrange
+  it('should restore the text when onSend rejects', async () => {
     const onSend = vi.fn().mockRejectedValue(new Error('Falhou'))
     const { textarea } = renderChatInput({ onSend })
 
-    // Act
     await typeAndSend(textarea, ' Olá ')
 
-    // Assert
     await waitFor(() => {
       expect(textarea).toHaveValue('Olá')
     })
   })
 
-  it('should clears textarea optimistically even when onSend is slow', async () => {
-    // Arrange
+  it('should clear textarea optimistically even when onSend is slow', async () => {
     const { promise } = deferredPromise<void>()
     const onSend = vi.fn().mockReturnValue(promise)
     const { textarea } = renderChatInput({ onSend })
 
-    // Act
     await typeAndSend(textarea, ' Olá ')
 
-    // Assert
     expect(textarea).toHaveValue('')
   })
 
-  it('should disables the send button while disabled prop is true', () => {
-    // Arrange
+  it('should disable the send button while disabled prop is true', () => {
     const { sendButton } = renderChatInput({ isDisabled: true })
 
-    // Assert
     expect(sendButton).toBeDisabled()
   })
 
-  it('should disables the textarea while disabled prop is true', async () => {
-    // Arrange
+  it('should disable the textarea while disabled prop is true', async () => {
     const { textarea } = renderChatInput({ isDisabled: true })
 
-    // Assert
     expect(textarea).toBeDisabled()
   })
 
-  it('should does not call onSend when disabled and Enter is pressed', async () => {
-    // Arrange
+  it('should not call onSend when disabled and Enter is pressed', async () => {
     const user = userEvent.setup()
     const onSend = vi.fn()
     const { textarea } = renderChatInput({ onSend, isDisabled: true })
 
-    // Act
     await user.type(textarea, ' Olá ')
     await user.keyboard('{Enter}')
 
-    // Assert
     expect(onSend).not.toHaveBeenCalled()
   })
 
-  it('should renders disclaimer text', () => {
-    // Arrange
+  it('should render disclaimer text', () => {
     renderChatInput()
 
-    // Assert
     expect(screen.getByText(/Claude é uma IA/)).toBeInTheDocument()
   })
 
-  it('should renders send button with accessible label', async () => {
-    // Arrange
+  it('should render send button with accessible label', async () => {
     renderChatInput()
 
-    // Assert
     expect(screen.getByRole('button', { name: 'Enviar mensagem' })).toBeInTheDocument()
   })
 })
