@@ -69,11 +69,14 @@ try
     }
 
     // --- CORS ---
+    var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+        ?? ["http://localhost:5173"];
+
     builder.Services.AddCors(options =>
     {
         options.AddPolicy("AllowFrontend", policy =>
         {
-            policy.WithOrigins("http://localhost:5173", "https://localhost:5173");
+            policy.WithOrigins(allowedOrigins);
             policy.AllowAnyMethod();
             policy.AllowAnyHeader();
         });
@@ -115,6 +118,14 @@ try
     });
 
     var app = builder.Build();
+
+    // --- Migrations: em produção aplica migrations pendentes no arranque ---
+    if (app.Environment.IsProduction())
+    {
+        using var scope = app.Services.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ChatbotDbContext>();
+        await dbContext.Database.MigrateAsync();
+    }
 
     // --- Middleware pipeline ---
     app.UseMiddleware<ErrorHandlingMiddleware>();

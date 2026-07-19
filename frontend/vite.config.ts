@@ -17,6 +17,14 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     // WHY: sem testes ainda (chegam com 05-frontend-tests.md) — não falhar o CI local
     passWithNoTests: true,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html', 'lcov'],
+      exclude: ['src/test/**', 'src/**/*.d.ts', 'src/main.tsx', 'src/vite-env.d.ts'],
+      thresholds: {
+        lines: 80,
+      },
+    },
   },
   server: {
     port: 5173,

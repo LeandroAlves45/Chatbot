@@ -22,7 +22,7 @@ export function MessageList() {
   }, [messages, isSendingMessage])
 
   return (
-    <div className="flex-1 overflow-y-auto px-7 pt-8 pb-4">
+    <div className="flex-1 overflow-y-auto px-4 pt-8 pb-4 md:px-7">
       <div className="mx-auto flex max-w-190 flex-col gap-7">
         {isLoadingMessages ? (
           <div className="flex flex-col gap-3">

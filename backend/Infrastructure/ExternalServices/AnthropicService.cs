@@ -20,13 +20,20 @@ public class AnthropicService : IAnthropicService
     private readonly string _model;
 
     /// <summary>
-    /// Constrói o cliente da Anthropic lendo a API key da configuração
-    /// (user secrets em dev, environment variables em prod).
+    /// Cria o serviço com o transporte HTTP configurado pelo SDK para uso em produção.
+    /// </summary>
+    public AnthropicService(IConfiguration configuration) : this(configuration, null)
+    {
+    }
+
+    /// <summary>
+    /// Permite substituir o transporte HTTP sem expor essa seam na API pública nem
+    /// duplicar a validação da configuração e a seleção do modelo.
     /// </summary>
     /// <exception cref="InvalidOperationException">
     /// Lançada se ANTHROPIC_API_KEY não estiver configurada -> falha rápida no startup.
     /// </exception>
-    public AnthropicService(IConfiguration configuration)
+    internal AnthropicService(IConfiguration configuration, HttpClient? httpClient)
     {
         var anthropicApiKey = configuration["ANTHROPIC_API_KEY"];
 
@@ -35,7 +42,11 @@ public class AnthropicService : IAnthropicService
             throw new InvalidOperationException("ANTHROPIC_API_KEY not configured");
         }
 
-        _anthropicClient = new AnthropicClient(new ClientOptions { ApiKey = anthropicApiKey });
+        var options = httpClient is null
+            ? new ClientOptions { ApiKey = anthropicApiKey }
+            : new ClientOptions { ApiKey = anthropicApiKey, HttpClient = httpClient };
+
+        _anthropicClient = new AnthropicClient(options);
 
         // Nome do modelo também vem de configuração, não hardcoded —
         // facilita trocar de modelo (ex. Sonnet -> Haiku) sem recompilar

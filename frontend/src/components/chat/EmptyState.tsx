@@ -20,7 +20,7 @@ export function EmptyState() {
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center px-7">
+    <div className="flex flex-1 flex-col items-center justify-center px-4 md:px-7">
       <div className="flex w-full max-w-160 -translate-y-8 flex-col items-center gap-6">
         <div className="hero-logo-glow">
           <img src="/logo.svg" alt="Claude Personal Assistant" className="relative h-30 w-30" />

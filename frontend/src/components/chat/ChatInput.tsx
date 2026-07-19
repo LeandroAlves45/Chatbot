@@ -66,7 +66,7 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
   }
 
   return (
-    <div className="shrink-0 px-7 pb-5 pt-3">
+    <div className="shrink-0 px-4 pb-5 pt-3 md:px-7">
       <div className="mx-auto max-w-190">
         {pendingImage && (
           <div className="flex items-center gap-2 px-4 py-1 text-[12px] text-text-muted">
@@ -94,7 +94,7 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
             rows={1}
             placeholder="Como posso ajudar-te hoje?"
             className="max-h-40 min-h-5.5 flex-1 resize-none bg-transparent py-2
-            text-[14.5px] leading-normal outline-none placeholder:text-text-muted"
+            text-[16px] leading-normal outline-none placeholder:text-text-muted md:text-[14.5px]"
             value={content}
             onChange={(e) => handleInput(e)}
             onKeyDown={handleKeyDown}

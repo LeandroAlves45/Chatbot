@@ -58,6 +58,7 @@ public sealed class HealthWebApplicationFactory : WebApplicationFactory<Program>
 /// <summary>
 /// Verifica o mapping HTTP real de /health para cada estado técnico possível.
 /// </summary>
+[Collection(WebApiIntegrationCollection.Name)]
 public class HealthEndpointTests
 {
     [Fact]

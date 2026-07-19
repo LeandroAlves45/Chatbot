@@ -11,7 +11,13 @@ import { DeleteConversationDialog } from '@/components/conversation/DeleteConver
 import { toast } from 'sonner'
 import { ApiError } from '@/services/api'
 
-export function Sidebar() {
+export interface SidebarProps {
+  /** Controla o drawer em mobile; em desktop (md+) a sidebar é sempre visível */
+  isOpen?: boolean
+  onClose?: () => void
+}
+
+export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const conversations = useChatStore((state) => state.conversations)
   const activeConversationId = useChatStore((state) => state.activeConversationId)
   const selectConversation = useChatStore((state) => state.selectConversation)
@@ -26,6 +32,12 @@ export function Sidebar() {
 
   function handleNewConversation() {
     startNewConversation()
+    onClose?.()
+  }
+
+  function handleSelectConversation(id: string) {
+    selectConversation(id)
+    onClose?.()
   }
 
   function handleRenameStart(id: string, currentTitle: string) {
@@ -64,69 +76,84 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="flex w-70 shrink-0 flex-col bg-surface border-r border-border-subtle">
-      {/* Header */}
-      <div className="flex items-center gap-2.5 px-5 pt-5 pb-4">
-        <img src="/logo.svg" alt="Claude Personal Assistant" className="h-[60px] w-[60px]" />
-        <div>
-          <p className="text-[18px] leading-tight font-semibold">Claude</p>
-          <p className="text-[12px] text-text-muted tracking-wide">Personal Assistant</p>
+    <>
+      {/* Backdrop mobile: fecha o drawer ao tocar fora */}
+      {isOpen ? (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          aria-hidden="true"
+          onClick={onClose}
+        />
+      ) : null}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-70 shrink-0 flex-col bg-surface border-r border-border-subtle transition-transform duration-200 motion-reduce:transition-none md:static md:translate-x-0 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Header */}
+        <div className="flex items-center gap-2.5 px-5 pt-5 pb-4">
+          <img src="/logo.svg" alt="Claude Personal Assistant" className="h-15 w-15" />
+          <div>
+            <p className="text-[18px] leading-tight font-semibold">Claude</p>
+            <p className="text-[12px] text-text-muted tracking-wide">Personal Assistant</p>
+          </div>
         </div>
-      </div>
 
-      {/* Botão "Nova conversa" */}
-      <div className="px-4 pb-4">
-        <Button
-          type="button"
-          disabled={isLoadingConversations}
-          className="h-10 w-full gap-2 rounded-[10px] bg-brand text-sm font-semibold text-app-background hover:bg-brand-hover"
-          onClick={handleNewConversation}
-        >
-          <PlusIcon className="size-4" />
-          Novo bate-papo
-        </Button>
-      </div>
+        {/* Botão "Nova conversa" */}
+        <div className="px-4 pb-4">
+          <Button
+            type="button"
+            disabled={isLoadingConversations}
+            className="h-10 w-full gap-2 rounded-[10px] bg-brand text-sm font-semibold text-app-background hover:bg-brand-hover"
+            onClick={handleNewConversation}
+          >
+            <PlusIcon className="size-4" />
+            Novo bate-papo
+          </Button>
+        </div>
 
-      {/* Label de "Conversas" */}
-      <p className="px-5 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-muted">
-        Recent
-      </p>
+        {/* Label de "Conversas" */}
+        <p className="px-5 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-muted">
+          Recent
+        </p>
 
-      {/* Lista de conversas */}
-      <ScrollArea className="flex-1 px-2.5 pb-4">
-        {conversations.map((conv) =>
-          editingId === conv.id ? (
-            <input
-              key={conv.id}
-              autoFocus
-              value={editingValue}
-              onChange={(e) => setEditingValue(e.target.value)}
-              onBlur={handleRenameConfirm}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') handleRenameConfirm()
-                if (e.key === 'Escape') setEditingId(null)
-              }}
-              className="w-full rounded-[10px] border border-brand/50 bg-surface-active px-3 py-2.5 text-[13.5px] font-medium text-text-primary outline-none"
-            />
-          ) : (
-            <ConversationListItem
-              key={conv.id}
-              conversation={conv}
-              isActive={conv.id === activeConversationId}
-              onSelect={selectConversation}
-              onRename={handleRenameStart}
-              onRequestDelete={(id) => setPendingDeleteId(id)}
-            />
-          )
-        )}
-      </ScrollArea>
+        {/* Lista de conversas */}
+        <ScrollArea className="flex-1 px-2.5 pb-4">
+          {conversations.map((conv) =>
+            editingId === conv.id ? (
+              <input
+                key={conv.id}
+                autoFocus
+                value={editingValue}
+                onChange={(e) => setEditingValue(e.target.value)}
+                onBlur={handleRenameConfirm}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleRenameConfirm()
+                  if (e.key === 'Escape') setEditingId(null)
+                }}
+                className="w-full rounded-[10px] border border-brand/50 bg-surface-active px-3 py-2.5 text-[13.5px] font-medium text-text-primary outline-none"
+              />
+            ) : (
+              <ConversationListItem
+                key={conv.id}
+                conversation={conv}
+                isActive={conv.id === activeConversationId}
+                onSelect={handleSelectConversation}
+                onRename={handleRenameStart}
+                onRequestDelete={(id) => setPendingDeleteId(id)}
+              />
+            )
+          )}
+        </ScrollArea>
 
-      <DeleteConversationDialog
-        isOpen={pendingDeleteId !== null}
-        conversationTitle={conversations.find((conv) => conv.id === pendingDeleteId)?.title ?? ''}
-        onConfirm={handleDeleteConfirm}
-        onCancel={() => setPendingDeleteId(null)}
-      />
-    </aside>
+        <DeleteConversationDialog
+          isOpen={pendingDeleteId !== null}
+          conversationTitle={conversations.find((conv) => conv.id === pendingDeleteId)?.title ?? ''}
+          onConfirm={handleDeleteConfirm}
+          onCancel={() => setPendingDeleteId(null)}
+        />
+      </aside>
+    </>
   )
 }

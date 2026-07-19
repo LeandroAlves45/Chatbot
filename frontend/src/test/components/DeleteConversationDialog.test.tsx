@@ -52,4 +52,13 @@ describe('DeleteConversationDialog', () => {
 
     expect(onCancel).toHaveBeenCalled()
   })
+
+  it('should call onCancel when dismissed via Escape key (not the Cancel button)', async () => {
+    const user = userEvent.setup()
+    const { onCancel } = renderDialog(true)
+
+    await user.keyboard('{Escape}')
+
+    expect(onCancel).toHaveBeenCalledTimes(1)
+  })
 })

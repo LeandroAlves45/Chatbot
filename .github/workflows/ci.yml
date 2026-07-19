@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (.NET)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore backend/Chatbot.slnx
+
+      - name: Build
+        run: dotnet build backend/Chatbot.slnx --no-restore --configuration Release
+
+      - name: Test
+        # The PostgreSQL and Redis Testcontainers use Docker on the hosted runner.
+        run: >-
+          dotnet test backend/Tests/Tests.csproj
+          --no-build
+          --configuration Release
+          --collect:"XPlat Code Coverage"
+          --settings backend/coverlet.runsettings
+          --results-directory backend/Tests/TestResults
+
+      - name: Enforce backend line coverage
+        shell: python
+        run: |
+          from glob import glob
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          threshold = 0.80
+          reports = glob("backend/Tests/TestResults/**/coverage.cobertura.xml", recursive=True)
+
+          if len(reports) != 1:
+              raise SystemExit(f"Expected one backend coverage report, found {len(reports)}")
+
+          report = Path(reports[0])
+          coverage = ElementTree.parse(report).getroot()
+          line_rate = float(coverage.attrib["line-rate"])
+
+          print(f"Backend line coverage: {line_rate:.2%}")
+          for package in coverage.findall("./packages/package"):
+              package_rate = float(package.attrib["line-rate"])
+              print(f"{package.attrib['name']}: {package_rate:.2%}")
+
+          if line_rate < threshold:
+              raise SystemExit(
+                  f"Backend line coverage {line_rate:.2%} is below the required {threshold:.0%}"
+              )
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: backend-coverage
+          path: backend/Tests/TestResults/**/coverage.cobertura.xml
+          retention-days: 7
+
+  frontend:
+    name: Frontend (Node)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm run test:coverage
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: frontend-coverage
+          path: frontend/coverage
+          retention-days: 7

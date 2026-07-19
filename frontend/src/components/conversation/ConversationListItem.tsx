@@ -24,7 +24,7 @@ export function ConversationListItem({
     <div className={cn('group relative flex w-full items-center rounded-[10px]')}>
       <button
         className={cn(
-          'flex w-full flex-col gap-0.5 rounded-[10px] py-2.5 pl-3 pr-16 text-left',
+          'flex w-full flex-col gap-0.5 rounded-[10px] py-2.5 pl-3 pr-22 text-left md:pr-16',
           isActive ? 'bg-surface-active' : 'hover:bg-white/5'
         )}
         onClick={() => onSelect(conversation.id)}
@@ -42,26 +42,30 @@ export function ConversationListItem({
         </span>
       </button>
 
-      <div className="absolute right-2 top-1/2 flex -translate-y-1/2 gap-1 opacity-0 group-hover:opacity-100">
+      {/*
+        Mobile: sem hover, botões ficam sempre visíveis (touch target 44x44).
+        Desktop (md+): reveal só no hover do item, como antes.
+      */}
+      <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 gap-0.5 opacity-100 md:right-2 md:gap-1 md:opacity-0 md:group-hover:opacity-100">
         <button
           aria-label="Renomear conversa"
-          className="rounded-[6px] p-1.5 text-text-muted transition-colors hover:bg-white/10 hover:text-text-primary"
+          className="flex h-11 w-11 items-center justify-center rounded-[6px] text-text-muted transition-colors hover:bg-white/10 hover:text-text-primary md:h-auto md:w-auto md:p-1.5"
           onClick={(e) => {
             e.stopPropagation()
             onRename(conversation.id, conversation.title)
           }}
         >
-          <PencilIcon className="size-3.5" />
+          <PencilIcon className="size-4 md:size-3.5" />
         </button>
         <button
           aria-label="Apagar conversa"
-          className="rounded-[6px] p-1.5 text-text-muted transition-colors hover:bg-red-500/15 hover:text-red-400"
+          className="flex h-11 w-11 items-center justify-center rounded-[6px] text-text-muted transition-colors hover:bg-red-500/15 hover:text-red-400 md:h-auto md:w-auto md:p-1.5"
           onClick={(e) => {
             e.stopPropagation()
             onRequestDelete(conversation.id)
           }}
         >
-          <TrashIcon className="size-3.5" />
+          <TrashIcon className="size-4 md:size-3.5" />
         </button>
       </div>
     </div>
