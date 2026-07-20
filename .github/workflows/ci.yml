@@ -13,6 +13,12 @@ jobs:
   backend:
     name: Backend (.NET)
     runs-on: ubuntu-latest
+    env:
+      DOTNET_ENVIRONMENT: Testing
+      ConnectionStrings__DefaultConnection: >-
+        Host=127.0.0.1;Port=5432;Database=ci_bootstrap;Username=test;Password=test;Timeout=1
+      Authentication__SupabaseUrl: https://test-project.supabase.co
+      Authentication__AllowedUserId: 11111111-1111-1111-1111-111111111111
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -86,7 +92,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 

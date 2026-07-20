@@ -37,7 +37,7 @@ export default function AuthenticatedChat() {
         <button
           type="button"
           aria-label="Abrir lista de conversas"
-          className="absolute left-3 top-2 z-20 flex h-10 w-10 items-center justify-center rounded-[10px] text-text-muted transition-colors hover:bg-surface hover:text-text-primary md:hidden"
+          className="absolute left-3 top-2 z-20 flex h-10 w-10 items-center justify-center rounded-[10px] text-text-muted transition-colors hover:bg-surface hover:text-brand md:hidden"
           onClick={() => setIsSidebarOpen(true)}
         >
           <MenuIcon className="size-5" aria-hidden="true" />

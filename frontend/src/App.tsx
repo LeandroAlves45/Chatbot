@@ -19,7 +19,7 @@ function AuthenticationLoadingState() {
     <main
       aria-live="polite"
       aria-busy="true"
-      className="chat-panel-bg flex min-h-dvh items-center justify-center text-sm text-text-muted"
+      className="login-bg flex min-h-dvh items-center justify-center text-sm text-text-muted"
     >
       A verificar sessão...
     </main>

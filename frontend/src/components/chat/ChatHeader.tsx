@@ -10,7 +10,11 @@ export function ChatHeader() {
   )
 
   return (
-    <header className="flex h-14 shrink-0 items-center border-b border-border-subtle pl-14 pr-4 md:px-7">
+    <header className="relative flex h-14 shrink-0 items-center border-b border-border-subtle bg-surface/40 pl-14 pr-4 backdrop-blur-md md:px-7">
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-px h-px bg-linear-to-r from-transparent via-brand/40 to-transparent"
+      />
       <h1 className="text-[14.5px] font-semibold">{title}</h1>
     </header>
   )

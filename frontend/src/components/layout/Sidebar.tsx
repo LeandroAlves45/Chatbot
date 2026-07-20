@@ -100,13 +100,15 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       ) : null}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-70 shrink-0 flex-col bg-surface border-r border-border-subtle transition-transform duration-200 motion-reduce:transition-none md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-70 shrink-0 flex-col border-r border-border-subtle bg-surface/85 shadow-[4px_0_32px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-transform duration-200 motion-reduce:transition-none md:static md:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Header */}
         <div className="flex items-center gap-2.5 px-5 pt-5 pb-4">
-          <img src="/logo.svg" alt="Claude Personal Assistant" className="h-15 w-15" />
+          <div className="hero-logo-glow">
+            <img src="/logo.svg" alt="Claude Personal Assistant" className="relative h-15 w-15" />
+          </div>
           <div>
             <p className="text-[18px] leading-tight font-semibold">Claude</p>
             <p className="text-[12px] text-text-muted tracking-wide">Personal Assistant</p>
@@ -118,7 +120,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
           <Button
             type="button"
             disabled={isLoadingConversations}
-            className="h-10 w-full gap-2 rounded-[10px] bg-brand text-sm font-semibold text-app-background hover:bg-brand-hover"
+            className="h-10 w-full gap-2 rounded-[10px] bg-linear-to-r from-brand to-brand-secondary text-sm font-semibold text-app-background shadow-[0_0_0_rgba(45,212,191,0)] transition-shadow hover:shadow-[0_0_20px_rgba(45,212,191,0.35)]"
             onClick={handleNewConversation}
           >
             <PlusIcon className="size-4" />

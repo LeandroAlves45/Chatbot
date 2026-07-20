@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 1058 nodes · 2056 edges · 46 communities (44 shown, 2 thin omitted)
+- 1058 nodes · 2056 edges · 46 communities (43 shown, 3 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 95 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9d82f39c`
+- Built from commit: `99a0c4fb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -47,9 +47,9 @@
 - ConversationEndpointsTests
 - tsconfig.json
 - ConversationTests
-- Sidebar.tsx
+- Sidebar.test.tsx
 - .SetAsync
-- cn
+- Sidebar.tsx
 - Chatbot
 - MessageBubble.tsx
 - vite-env.d.ts
@@ -86,7 +86,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (46 total, 2 thin omitted)
+## Communities (46 total, 3 thin omitted)
 
 ### Community 0 - ".ExecuteAsync"
 Cohesion: 0.35
@@ -141,8 +141,8 @@ Cohesion: 0.10
 Nodes (20): compilerOptions, allowImportingTsExtensions, composite, erasableSyntaxOnly, lib, module, moduleDetection, noEmit (+12 more)
 
 ### Community 13 - "chat-store.ts"
-Cohesion: 0.15
-Nodes (12): AuthenticatedChat(), ChatHeader(), ChatInput(), ChatInputProps, EmptyState(), ErrorBanner(), ErrorBannerProps, MessageList() (+4 more)
+Cohesion: 0.14
+Nodes (13): AuthenticatedChat(), ChatHeader(), ChatInput(), ChatInputProps, EmptyState(), ErrorBanner(), ErrorBannerProps, MessageList() (+5 more)
 
 ### Community 14 - "IImageStorageService"
 Cohesion: 0.36
@@ -220,17 +220,13 @@ Nodes (6): compilerOptions, paths, files, ./src/*, @/*, references
 Cohesion: 0.17
 Nodes (8): Fact, Task, ConversationPersistencePostgresTests, DateTime, Fact, ConversationTests, PostgreSqlContainer, Trait
 
-### Community 33 - "Sidebar.tsx"
-Cohesion: 0.19
-Nodes (8): DeleteConversationDialog(), DeleteConversationDialogProps, Sidebar(), SidebarProps, Button(), buttonVariants, ApiError, initialChatState
-
 ### Community 34 - ".SetAsync"
 Cohesion: 0.28
 Nodes (7): CancellationToken, Task, TimeSpan, NoOpCacheService, Fact, Task, NoOpCacheServiceTests
 
-### Community 35 - "cn"
-Cohesion: 0.23
-Nodes (11): Avatar(), AvatarBadge(), AvatarFallback(), AvatarGroup(), AvatarGroupCount(), AvatarImage(), ScrollArea(), ScrollBar() (+3 more)
+### Community 35 - "Sidebar.tsx"
+Cohesion: 0.15
+Nodes (16): DeleteConversationDialog(), DeleteConversationDialogProps, SidebarProps, Avatar(), AvatarBadge(), AvatarFallback(), AvatarGroup(), AvatarGroupCount() (+8 more)
 
 ### Community 36 - "Chatbot"
 Cohesion: 0.12
@@ -259,7 +255,7 @@ Nodes (3): CacheKeys, string, TimeSpan
 ## Knowledge Gaps
 - **196 isolated node(s):** `net10.0`, `FluentValidation.DependencyInjectionExtensions (12.1.1)`, `Microsoft.NET.Sdk`, `StreamPreparation`, `net10.0` (+191 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

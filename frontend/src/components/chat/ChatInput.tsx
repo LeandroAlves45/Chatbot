@@ -77,8 +77,8 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
           </div>
         )}
         <div
-          className="flex items-end gap-2.5 rounded-[14px] border border-white/10 bg-surface
-          py-2.5 pl-3 pr-2.5 transition-colors focus-within:border-brand/40 hover:border-brand/40"
+          className="flex items-end gap-2.5 rounded-[14px] border border-white/10 bg-surface/80 backdrop-blur-md
+          py-2.5 pl-3 pr-2.5 transition-[border-color,box-shadow] focus-within:border-brand/40 focus-within:shadow-[0_0_20px_rgba(45,212,191,0.15)] hover:border-brand/40"
         >
           <label className="cursor-pointer">
             <PaperclipIcon className="size-4 text-text-muted" />
@@ -103,7 +103,7 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
           <Button
             type="button"
             disabled={isDisabled || isUploadingImage || (!content.trim() && !pendingImage)}
-            className="h-9 w-9 shrink-0 rounded-[10px] bg-brand hover:bg-brand-hover"
+            className="h-9 w-9 shrink-0 rounded-[10px] bg-linear-to-r from-brand to-brand-secondary shadow-[0_0_0_rgba(45,212,191,0)] transition-shadow hover:shadow-[0_0_16px_rgba(45,212,191,0.4)]"
             onClick={handleSend}
             aria-label="Enviar mensagem"
           >

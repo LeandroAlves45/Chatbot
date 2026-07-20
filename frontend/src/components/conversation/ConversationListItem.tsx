@@ -22,6 +22,12 @@ export function ConversationListItem({
 }: ConversationListItemProps) {
   return (
     <div className={cn('group relative flex w-full items-center rounded-[10px]')}>
+      {isActive ? (
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-linear-to-b from-brand to-brand-secondary"
+        />
+      ) : null}
       <button
         className={cn(
           'flex w-full flex-col gap-0.5 rounded-[10px] py-2.5 pl-3 pr-22 text-left md:pr-16',

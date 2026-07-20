@@ -285,11 +285,13 @@ try
 }
 catch (Exception ex) when (ex is not HostAbortedException)
 {
-    // APANHA qualquer excepção COMO ex e REGISTA log fatal
+    // Regista a falha, mas preserva a exceção original para que o processo e os testes
+    // consigam identificar a causa real do erro de arranque.
     // HostAbortedException é lançada internamente pelo WebApplicationFactory (testes de
     // integração) para parar a app logo após builder.Build(), sem chegar a app.Run().
     // Se for apanhada aqui, o sinal perde-se e o host de testes nunca é construído.
     Log.Fatal(ex, "Application terminated unexpectedly");
+    throw;
 }
 finally
 {

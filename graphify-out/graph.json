@@ -9823,7 +9823,7 @@
       "label": "Program",
       "file_type": "code",
       "source_file": "backend/WebApi/Program.cs",
-      "source_location": "L303",
+      "source_location": "L305",
       "_origin": "ast",
       "community": 30,
       "norm_label": "program",
@@ -11541,7 +11541,7 @@
       "source_file": "frontend/src/components/conversation/DeleteConversationDialog.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "deleteconversationdialog.tsx",
       "id": "frontend_src_components_conversation_deleteconversationdialog",
       "community_name": "Sidebar.tsx"
@@ -11552,7 +11552,7 @@
       "source_file": "frontend/src/components/conversation/DeleteConversationDialog.tsx",
       "source_location": "L7",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "deleteconversationdialogprops",
       "id": "frontend_src_components_conversation_deleteconversationdialog_deleteconversationdialogprops",
       "community_name": "Sidebar.tsx"
@@ -11563,7 +11563,7 @@
       "source_file": "frontend/src/components/conversation/DeleteConversationDialog.tsx",
       "source_location": "L14",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "deleteconversationdialog()",
       "id": "frontend_src_components_conversation_deleteconversationdialog_deleteconversationdialog",
       "community_name": "Sidebar.tsx"
@@ -11574,7 +11574,7 @@
       "source_file": "frontend/src/components/layout/Sidebar.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "sidebar.tsx",
       "id": "frontend_src_components_layout_sidebar",
       "community_name": "Sidebar.tsx"
@@ -11585,7 +11585,7 @@
       "source_file": "frontend/src/components/layout/Sidebar.tsx",
       "source_location": "L15",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "sidebarprops",
       "id": "frontend_src_components_layout_sidebar_sidebarprops",
       "community_name": "Sidebar.tsx"
@@ -11596,10 +11596,10 @@
       "source_file": "frontend/src/components/layout/Sidebar.tsx",
       "source_location": "L21",
       "_origin": "ast",
-      "community": 33,
+      "community": 13,
       "norm_label": "sidebar()",
       "id": "frontend_src_components_layout_sidebar_sidebar",
-      "community_name": "Sidebar.tsx"
+      "community_name": "chat-store.ts"
     },
     {
       "label": "avatar.tsx",
@@ -11610,7 +11610,7 @@
       "community": 35,
       "norm_label": "avatar.tsx",
       "id": "frontend_src_components_ui_avatar",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "Avatar()",
@@ -11621,7 +11621,7 @@
       "community": 35,
       "norm_label": "avatar()",
       "id": "frontend_src_components_ui_avatar_avatar",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "AvatarImage()",
@@ -11632,7 +11632,7 @@
       "community": 35,
       "norm_label": "avatarimage()",
       "id": "frontend_src_components_ui_avatar_avatarimage",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "AvatarFallback()",
@@ -11643,7 +11643,7 @@
       "community": 35,
       "norm_label": "avatarfallback()",
       "id": "frontend_src_components_ui_avatar_avatarfallback",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "AvatarBadge()",
@@ -11654,7 +11654,7 @@
       "community": 35,
       "norm_label": "avatarbadge()",
       "id": "frontend_src_components_ui_avatar_avatarbadge",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "AvatarGroup()",
@@ -11665,7 +11665,7 @@
       "community": 35,
       "norm_label": "avatargroup()",
       "id": "frontend_src_components_ui_avatar_avatargroup",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "AvatarGroupCount()",
@@ -11676,7 +11676,7 @@
       "community": 35,
       "norm_label": "avatargroupcount()",
       "id": "frontend_src_components_ui_avatar_avatargroupcount",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "button.tsx",
@@ -11684,7 +11684,7 @@
       "source_file": "frontend/src/components/ui/button.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "button.tsx",
       "id": "frontend_src_components_ui_button",
       "community_name": "Sidebar.tsx"
@@ -11695,7 +11695,7 @@
       "source_file": "frontend/src/components/ui/button.tsx",
       "source_location": "L6",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "buttonvariants",
       "id": "frontend_src_components_ui_button_buttonvariants",
       "community_name": "Sidebar.tsx"
@@ -11706,7 +11706,7 @@
       "source_file": "frontend/src/components/ui/button.tsx",
       "source_location": "L43",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "button()",
       "id": "frontend_src_components_ui_button_button",
       "community_name": "Sidebar.tsx"
@@ -11720,7 +11720,7 @@
       "community": 35,
       "norm_label": "scroll-area.tsx",
       "id": "frontend_src_components_ui_scroll_area",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "ScrollArea()",
@@ -11731,7 +11731,7 @@
       "community": 35,
       "norm_label": "scrollarea()",
       "id": "frontend_src_components_ui_scroll_area_scrollarea",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "ScrollBar()",
@@ -11742,7 +11742,7 @@
       "community": 35,
       "norm_label": "scrollbar()",
       "id": "frontend_src_components_ui_scroll_area_scrollbar",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "skeleton.tsx",
@@ -11753,7 +11753,7 @@
       "community": 35,
       "norm_label": "skeleton.tsx",
       "id": "frontend_src_components_ui_skeleton",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "Skeleton()",
@@ -11764,7 +11764,7 @@
       "community": 35,
       "norm_label": "skeleton()",
       "id": "frontend_src_components_ui_skeleton_skeleton",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "textarea.tsx",
@@ -11775,7 +11775,7 @@
       "community": 35,
       "norm_label": "textarea.tsx",
       "id": "frontend_src_components_ui_textarea",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "Textarea",
@@ -11786,7 +11786,7 @@
       "community": 35,
       "norm_label": "textarea",
       "id": "frontend_src_components_ui_textarea_textarea",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "format-date.ts",
@@ -11907,7 +11907,7 @@
       "community": 35,
       "norm_label": "utils.ts",
       "id": "frontend_src_lib_utils",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "cn()",
@@ -11918,7 +11918,7 @@
       "community": 35,
       "norm_label": "cn()",
       "id": "frontend_src_lib_utils_cn",
-      "community_name": "cn"
+      "community_name": "Sidebar.tsx"
     },
     {
       "label": "main.tsx",
@@ -12017,7 +12017,7 @@
       "community": 33,
       "norm_label": "apierror",
       "id": "frontend_src_services_api_apierror",
-      "community_name": "Sidebar.tsx"
+      "community_name": "Sidebar.test.tsx"
     },
     {
       "label": ".constructor()",
@@ -12028,7 +12028,7 @@
       "community": 33,
       "norm_label": ".constructor()",
       "id": "frontend_src_services_api_apierror_constructor",
-      "community_name": "Sidebar.tsx"
+      "community_name": "Sidebar.test.tsx"
     },
     {
       "label": "StreamInterruptedError",
@@ -12421,7 +12421,7 @@
       "source_file": "frontend/src/test/components/DeleteConversationDialog.test.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "deleteconversationdialog.test.tsx",
       "id": "frontend_src_test_components_deleteconversationdialog_test",
       "community_name": "Sidebar.tsx"
@@ -12432,7 +12432,7 @@
       "source_file": "frontend/src/test/components/DeleteConversationDialog.test.tsx",
       "source_location": "L9",
       "_origin": "ast",
-      "community": 33,
+      "community": 35,
       "norm_label": "renderdialog()",
       "id": "frontend_src_test_components_deleteconversationdialog_test_renderdialog",
       "community_name": "Sidebar.tsx"
@@ -12490,7 +12490,7 @@
       "community": 33,
       "norm_label": "sidebar.test.tsx",
       "id": "frontend_src_test_components_sidebar_test",
-      "community_name": "Sidebar.tsx"
+      "community_name": "Sidebar.test.tsx"
     },
     {
       "label": "buildConversation()",
@@ -12501,7 +12501,7 @@
       "community": 33,
       "norm_label": "buildconversation()",
       "id": "frontend_src_test_components_sidebar_test_buildconversation",
-      "community_name": "Sidebar.tsx"
+      "community_name": "Sidebar.test.tsx"
     },
     {
       "label": "initialChatState",
@@ -12512,7 +12512,7 @@
       "community": 33,
       "norm_label": "initialchatstate",
       "id": "frontend_src_test_components_sidebar_test_initialchatstate",
-      "community_name": "Sidebar.tsx"
+      "community_name": "Sidebar.test.tsx"
     },
     {
       "label": "format-date.test.ts",
@@ -32705,7 +32705,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/WebApi/Program.cs",
-      "source_location": "L303",
+      "source_location": "L305",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "backend_webapi_program",
@@ -34919,7 +34919,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/components/conversation/ConversationListItem.tsx",
-      "source_location": "L41",
+      "source_location": "L47",
       "weight": 1.0,
       "source": "frontend_src_components_conversation_conversationlistitem_conversationlistitem",
       "target": "frontend_src_lib_format_date_formatrelativetime"
@@ -38277,5 +38277,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "9d82f39ce77e071f066a4deca333f14e77d25977"
+  "built_at_commit": "99a0c4fb3df894d9db3115a325d06c5d5229cbc6"
 }
