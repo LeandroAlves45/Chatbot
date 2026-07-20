@@ -30,6 +30,7 @@
       "frontend_package_dependencies_react_dom",
       "frontend_package_dependencies_shadcn",
       "frontend_package_dependencies_sonner",
+      "frontend_package_dependencies_supabase_supabase_js",
       "frontend_package_dependencies_tailwind_merge",
       "frontend_package_dependencies_tailwindcss",
       "frontend_package_dependencies_tailwindcss_vite",
@@ -53,6 +54,7 @@
       "react_dom",
       "shadcn",
       "sonner",
+      "supabase_supabase_js",
       "tailwind_merge",
       "tailwindcss",
       "tailwindcss_vite",
@@ -127,25 +129,31 @@
       "backend_tests_integration_caching_rediscacheservicetests",
       "backend_tests_integration_caching_rediscacheservicetests_tests_integration_caching_sampledto",
       "backend_tests_integration_caching_rediscontainerfixture",
+      "backend_tests_integration_externalservices_localimagestorageservicetests",
       "backend_tests_integration_persistence_conversationpersistencepostgrestests",
       "backend_tests_integration_persistence_conversationrepositorytests",
       "backend_tests_integration_persistence_unitofworktests",
+      "backend_tests_integration_webapi_authenticationtests",
       "backend_tests_integration_webapi_conversationendpointstests",
       "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_parsedsseevent",
-      "backend_tests_unit_domain_conversationtests",
-      "backend_tests_unit_domain_imageattachmentrulestest",
+      "backend_tests_integration_webapi_webapiintegrationcollection",
+      "backend_tests_integration_webapi_webapiintegrationcollection_cs_string",
+      "backend_tests_integration_webapi_webapiintegrationcollection_tests_integration_webapi_webapiintegrationcollection",
+      "backend_tests_unit_infrastructure_anthropicservicetests",
+      "backend_tests_unit_infrastructure_noopcacheservicetests",
       "backend_tests_unit_usecases_createconversationusecasetests",
       "backend_tests_unit_usecases_deleteconversationusecasetests",
       "backend_tests_unit_usecases_getconversationsusecasetests",
       "backend_tests_unit_usecases_getmessagesusecasetests",
       "backend_tests_unit_usecases_renameconversationusecasetest",
       "backend_tests_unit_usecases_sendmessageusecasetests",
-      "backend_tests_unit_webapi_healthstatusservicetests",
       "backend_tests_unit_webapi_validationfiltertests",
       "backend_tests_unit_webapi_validationfiltertests_webapi_tests_unit_httpobservation",
+      "backend_webapi_authentication_supabaseauthenticationoptions",
+      "backend_webapi_authentication_supabaseauthenticationoptions_cs_string",
+      "backend_webapi_authentication_supabaseauthenticationoptions_webapi_authentication_supabaseauthenticationoptions",
       "backend_webapi_endpoints_conversationendpoints",
       "backend_webapi_filters_validationfilter",
-      "backend_webapi_health_healthstatusservice",
       "backend_webapi_program",
       "csharp_namespace:07c248f7658b582e",
       "csharp_namespace:09969061e47e0e2c",
@@ -154,17 +162,18 @@
       "csharp_namespace:2d7d071d774e74a5",
       "csharp_namespace:3707127dfa35c0b7",
       "csharp_namespace:7e1733d1c389d1c4",
+      "csharp_namespace:81bed60c54916e44",
+      "csharp_namespace:8555db96160e7fb8",
       "csharp_namespace:887e17e0abdfb52b",
       "csharp_namespace:8d9a3890802d764e",
       "csharp_namespace:97ca8c104b3cab9d",
       "csharp_namespace:a0abfc5f7b392255",
-      "csharp_namespace:a7dde3c49f35781d",
       "csharp_namespace:a900b7241df61815",
       "csharp_namespace:ae66df19a08362e3",
       "csharp_namespace:af07ae8165382971",
       "csharp_namespace:c4d9ddff5954bb98",
-      "csharp_namespace:d5535ff762598e4d",
-      "csharp_namespace:e1f862ceab32d7e3",
+      "csharp_namespace:c6533eeb125be3fa",
+      "csharp_namespace:d175b6e2b0e803ba",
       "csharp_namespace:fa47f60173f1174f"
     ],
     "4": [
@@ -286,6 +295,7 @@
       "nuget_anthropic",
       "nuget_coverlet_collector",
       "nuget_fluentvalidation_dependencyinjectionextensions",
+      "nuget_microsoft_aspnetcore_authentication_jwtbearer",
       "nuget_microsoft_aspnetcore_mvc_testing",
       "nuget_microsoft_aspnetcore_openapi",
       "nuget_microsoft_entityframeworkcore",
@@ -323,6 +333,8 @@
       "backend_infrastructure_externalservices_localimagestorageservice_infrastructure_externalservices_localimagestorageservice_mapcontenttypetoextension",
       "backend_infrastructure_externalservices_localimagestorageservice_infrastructure_externalservices_localimagestorageservice_resolvewebrootpath",
       "backend_infrastructure_externalservices_localimagestorageservice_infrastructure_externalservices_localimagestorageservice_saveasync",
+      "backend_tests_unit_domain_conversationtests",
+      "backend_tests_unit_domain_imageattachmentrulestest",
       "backend_tests_unit_domain_imageattachmentrulestest_cs_fact",
       "backend_tests_unit_domain_imageattachmentrulestest_cs_inlinedata",
       "backend_tests_unit_domain_imageattachmentrulestest_cs_theory",
@@ -331,14 +343,17 @@
       "backend_tests_unit_domain_imageattachmentrulestest_tests_unit_domain_imageattachmentrulestest_validate_withdisallowedcontenttype_throwsargumentexception",
       "backend_tests_unit_domain_imageattachmentrulestest_tests_unit_domain_imageattachmentrulestest_validate_withzeroornegativesize_throwsargumentexception",
       "byte",
+      "csharp_namespace:e1f862ceab32d7e3",
       "int",
       "iwebhostenvironment",
       "long"
     ],
     "9": [
       "frontend_src_services_api",
+      "frontend_src_services_api_createauthenticatedheaders",
       "frontend_src_services_api_createconversation",
       "frontend_src_services_api_deleteconversation",
+      "frontend_src_services_api_ensuresuccessfulresponse",
       "frontend_src_services_api_getconversations",
       "frontend_src_services_api_getmessages",
       "frontend_src_services_api_http_error_messages",
@@ -358,6 +373,7 @@
       "frontend_src_test_services_api_test_buildsendmessageresponse",
       "frontend_src_test_services_api_test_buildsseresponse",
       "frontend_src_test_services_api_test_fetchmock",
+      "frontend_src_test_services_api_test_supabaseauthmocks",
       "frontend_src_types_api",
       "frontend_src_types_api_createconversationrequest",
       "frontend_src_types_api_renameconversationrequest",
@@ -440,8 +456,8 @@
       "ref_vite_config_ts"
     ],
     "13": [
-      "frontend_src_app",
-      "frontend_src_app_app",
+      "frontend_src_components_chat_authenticatedchat",
+      "frontend_src_components_chat_authenticatedchat_authenticatedchat",
       "frontend_src_components_chat_chatheader",
       "frontend_src_components_chat_chatheader_chatheader",
       "frontend_src_components_chat_chatinput",
@@ -456,8 +472,8 @@
       "frontend_src_components_chat_messagelist_messagelist",
       "frontend_src_components_chat_typingindicator",
       "frontend_src_components_chat_typingindicator_typingindicator",
-      "frontend_src_main",
       "frontend_src_stores_chat_store",
+      "frontend_src_stores_chat_store_createinitialstate",
       "frontend_src_stores_chat_store_movetotop",
       "frontend_src_stores_chat_store_toerrormessage",
       "frontend_src_stores_chat_store_usechatstore",
@@ -469,11 +485,6 @@
       "frontend_src_test_components_chatinput_test_typeandsend"
     ],
     "14": [
-      "backend_application_usecases_deleteconversationusecase_application_usecases_deleteconversationusecase",
-      "backend_application_usecases_deleteconversationusecase_application_usecases_deleteconversationusecase_executeasync",
-      "backend_application_usecases_deleteconversationusecase_cs_cancellationtoken",
-      "backend_application_usecases_deleteconversationusecase_cs_guid",
-      "backend_application_usecases_deleteconversationusecase_cs_task",
       "backend_domain_interfaces_iimagestorageservice",
       "backend_domain_interfaces_iimagestorageservice_cs_cancellationtoken",
       "backend_domain_interfaces_iimagestorageservice_cs_guid",
@@ -484,12 +495,24 @@
       "backend_domain_interfaces_iimagestorageservice_domain_interfaces_iimagestorageservice_saveasync"
     ],
     "15": [
+      "backend_application_abstractions_icacheservice",
+      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice",
+      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_getasync",
+      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_removeasync",
+      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_setasync",
+      "backend_application_abstractions_icacheservice_cs_cancellationtoken",
+      "backend_application_abstractions_icacheservice_cs_task",
+      "backend_application_abstractions_icacheservice_cs_timespan",
       "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase",
+      "backend_application_usecases_deleteconversationusecase_application_usecases_deleteconversationusecase",
+      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase",
+      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
       "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase",
       "backend_application_usecases_renameconversationusecase_application_usecases_renameconversationusecase_executeasync",
       "backend_application_usecases_renameconversationusecase_cs_cancellationtoken",
       "backend_application_usecases_renameconversationusecase_cs_guid",
       "backend_application_usecases_renameconversationusecase_cs_task",
+      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository",
       "backend_domain_interfaces_iunitofwork",
       "backend_domain_interfaces_iunitofwork_cs_cancellationtoken",
       "backend_domain_interfaces_iunitofwork_cs_task",
@@ -505,7 +528,6 @@
       "backend_application_common_streamevent_application_common_streamevent_error",
       "backend_application_common_streamevent_application_common_streameventkind",
       "backend_application_dtos_dtos",
-      "backend_application_dtos_dtos_application_dtos_conversationresponse",
       "backend_application_dtos_dtos_application_dtos_createconversationrequest",
       "backend_application_dtos_dtos_application_dtos_messageresponse",
       "backend_application_dtos_dtos_application_dtos_renameconversationrequest",
@@ -547,51 +569,38 @@
       "backend_webapi_endpoints_conversationendpoints_cs_cancellationtoken",
       "backend_webapi_endpoints_conversationendpoints_cs_iasyncenumerable",
       "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints",
-      "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
       "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tosseitem",
       "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_tossestreamasync",
       "csharp_namespace:3dda07eef4c1e8c7",
       "csharp_namespace:3f967380a8a68b95",
       "eventname",
       "payload",
-      "sseitem",
-      "webapplication"
+      "sseitem"
     ],
     "17": [
-      "backend_application_usecases_getconversationsusecase_application_usecases_getconversationsusecase",
-      "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase",
+      "backend_application_usecases_deleteconversationusecase_application_usecases_deleteconversationusecase_executeasync",
+      "backend_application_usecases_deleteconversationusecase_cs_cancellationtoken",
+      "backend_application_usecases_deleteconversationusecase_cs_guid",
+      "backend_application_usecases_deleteconversationusecase_cs_task",
       "backend_domain_interfaces_iconversationrepository_cs_cancellationtoken",
       "backend_domain_interfaces_iconversationrepository_cs_guid",
       "backend_domain_interfaces_iconversationrepository_cs_ireadonlylist",
       "backend_domain_interfaces_iconversationrepository_cs_task",
-      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository",
       "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_deleteasync",
       "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getallbyuseridasync",
       "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidasync",
-      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidwithmessagesasync"
+      "backend_domain_interfaces_iconversationrepository_domain_interfaces_iconversationrepository_getbyidwithmessagesasync",
+      "backend_webapi_endpoints_conversationendpoints_webapi_endpoints_conversationendpoints_mapconversationendpoints",
+      "webapplication"
     ],
     "18": [
-      "backend_application_common_cachekeys",
-      "backend_application_common_cachekeys_application_common_cachekeys",
       "backend_application_common_cachekeys_application_common_cachekeys_conversationsmessages",
       "backend_application_common_cachekeys_cs_guid",
-      "backend_application_common_cachekeys_cs_string",
-      "backend_application_common_cachekeys_cs_timespan",
       "backend_application_usecases_getmessagesusecase_application_usecases_getmessagesusecase_executeasync",
       "backend_application_usecases_getmessagesusecase_cs_cancellationtoken",
       "backend_application_usecases_getmessagesusecase_cs_guid",
       "backend_application_usecases_getmessagesusecase_cs_ireadonlylist",
       "backend_application_usecases_getmessagesusecase_cs_task",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_cs_fact",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_cs_mock",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_cs_task",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_createconversation",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_createusecase",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_whensavefails_shouldnotdeleteimagesorinvalidatecache",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withexistingconversation_callsunitofworksavechangesasync",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withexistingconversation_deletesandreturnssuccess",
-      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withnonexistingconversation_returnsfailure",
       "backend_tests_unit_usecases_getmessagesusecasetests_cs_fact",
       "backend_tests_unit_usecases_getmessagesusecasetests_cs_task",
       "backend_tests_unit_usecases_getmessagesusecasetests_tests_unit_usecases_getmessagesusecasetests",
@@ -663,7 +672,6 @@
       "idesigntimedbcontextfactory"
     ],
     "20": [
-      "backend_tests_integration_externalservices_localimagestorageservicetests",
       "backend_tests_integration_externalservices_localimagestorageservicetests_cs_fact",
       "backend_tests_integration_externalservices_localimagestorageservicetests_cs_task",
       "backend_tests_integration_externalservices_localimagestorageservicetests_tests_integration_externalservices_localimagestorageservicetests",
@@ -674,8 +682,7 @@
       "backend_tests_integration_externalservices_localimagestorageservicetests_tests_integration_externalservices_localimagestorageservicetests_deleteconversationimagesasync_withnonexistingfolder_completeswithoutthrowing",
       "backend_tests_integration_externalservices_localimagestorageservicetests_tests_integration_externalservices_localimagestorageservicetests_saveasync_withinvalicontenttype_throwsargumentexception",
       "backend_tests_integration_externalservices_localimagestorageservicetests_tests_integration_externalservices_localimagestorageservicetests_saveasync_withspoofedcontenttype_throwsargumentexception",
-      "backend_tests_integration_externalservices_localimagestorageservicetests_tests_integration_externalservices_localimagestorageservicetests_saveasync_withvalidimage_writesfileandreturnsrelativeurl",
-      "csharp_namespace:d175b6e2b0e803ba"
+      "backend_tests_integration_externalservices_localimagestorageservicetests_tests_integration_externalservices_localimagestorageservicetests_saveasync_withvalidimage_writesfileandreturnsrelativeurl"
     ],
     "21": [
       "backend_webapi_properties_launchsettings",
@@ -690,20 +697,40 @@
       "backend_webapi_properties_launchsettings_schema"
     ],
     "22": [
-      "backend_application_abstractions_icacheservice",
-      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice",
-      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_getasync",
-      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_removeasync",
-      "backend_application_abstractions_icacheservice_application_abstractions_icacheservice_setasync",
-      "backend_application_abstractions_icacheservice_cs_cancellationtoken",
-      "backend_application_abstractions_icacheservice_cs_task",
-      "backend_application_abstractions_icacheservice_cs_timespan"
+      "frontend_src_app",
+      "frontend_src_app_app",
+      "frontend_src_app_authenticatedchat",
+      "frontend_src_app_authenticationloadingstate",
+      "frontend_src_components_auth_loginpage",
+      "frontend_src_components_auth_loginpage_loginpage",
+      "frontend_src_lib_supabase",
+      "frontend_src_lib_supabase_requireenvironmentvariable",
+      "frontend_src_lib_supabase_supabase",
+      "frontend_src_lib_supabase_supabasepublishablekey",
+      "frontend_src_lib_supabase_supabaseurl",
+      "frontend_src_main",
+      "frontend_src_stores_auth_store",
+      "frontend_src_stores_auth_store_authstate",
+      "frontend_src_stores_auth_store_useauthstore",
+      "frontend_src_test_app_test",
+      "frontend_src_test_app_test_buildsession",
+      "frontend_src_test_components_loginpage_test",
+      "frontend_src_test_stores_auth_store_test",
+      "frontend_src_test_stores_auth_store_test_authmocks",
+      "frontend_src_test_stores_auth_store_test_authstatechangecallback",
+      "frontend_src_test_stores_auth_store_test_buildsession"
     ],
     "23": [
-      "backend_application_common_result",
-      "backend_application_common_result_application_common_result",
-      "backend_application_common_result_application_common_result_failure",
-      "backend_application_common_result_application_common_result_success"
+      "backend_tests_integration_webapi_authenticationtests_cs_fact",
+      "backend_tests_integration_webapi_authenticationtests_cs_task",
+      "backend_tests_integration_webapi_authenticationtests_cs_webapplicationfactoryclientoptions",
+      "backend_tests_integration_webapi_authenticationtests_tests_integration_webapi_authenticationtests",
+      "backend_tests_integration_webapi_authenticationtests_tests_integration_webapi_authenticationtests_conversations_withallowedsubject_returnsok",
+      "backend_tests_integration_webapi_authenticationtests_tests_integration_webapi_authenticationtests_conversations_withdifferentsubject_returnsforbidden",
+      "backend_tests_integration_webapi_authenticationtests_tests_integration_webapi_authenticationtests_conversations_withoutauthenticateduser_returnsunauthorized",
+      "backend_tests_integration_webapi_authenticationtests_tests_integration_webapi_authenticationtests_createclientoptions",
+      "backend_tests_integration_webapi_authenticationtests_tests_integration_webapi_authenticationtests_health_withoutauthenticateduser_doesnotreturnunauthorized",
+      "backend_tests_integration_webapi_authenticationtests_tests_integration_webapi_authenticationtests_setuprepositoryforconversationslist"
     ],
     "24": [
       "backend_infrastructure_caching_rediscacheservice_cs_cancellationtoken",
@@ -773,6 +800,11 @@
       "valuetask"
     ],
     "26": [
+      "backend_application_common_result",
+      "backend_application_common_result_application_common_result",
+      "backend_application_common_result_application_common_result_failure",
+      "backend_application_common_result_application_common_result_success",
+      "backend_application_dtos_dtos_application_dtos_conversationresponse",
       "backend_application_usecases_createconversationusecase_application_usecases_createconversationusecase_executeasync",
       "backend_application_usecases_createconversationusecase_cs_cancellationtoken",
       "backend_application_usecases_createconversationusecase_cs_task",
@@ -789,15 +821,15 @@
       "backend_tests_integration_webapi_healthendpointtests_cs_inlinedata",
       "backend_tests_integration_webapi_healthendpointtests_cs_task",
       "backend_tests_integration_webapi_healthendpointtests_cs_theory",
+      "backend_tests_integration_webapi_healthendpointtests_cs_webapplicationfactoryclientoptions",
       "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests",
+      "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_createclientoptions",
       "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withconnectedredis_returnshealthywithcachedconnected",
       "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withdisconnectedredis_returnsdegradedwithcacheunavailable",
       "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withoutredisconfigured_returnsdegradedwithcachedisabled",
       "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthendpointtests_health_withunreachabledatabase_returns503regardlessofcachestatus",
       "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthresponsebody",
-      "backend_tests_integration_webapi_webapiintegrationcollection",
-      "backend_tests_integration_webapi_webapiintegrationcollection_cs_string",
-      "backend_tests_integration_webapi_webapiintegrationcollection_tests_integration_webapi_webapiintegrationcollection",
+      "backend_tests_unit_webapi_healthstatusservicetests",
       "backend_tests_unit_webapi_healthstatusservicetests_cs_fact",
       "backend_tests_unit_webapi_healthstatusservicetests_cs_iconnectionmultiplexer",
       "backend_tests_unit_webapi_healthstatusservicetests_cs_task",
@@ -808,6 +840,7 @@
       "backend_tests_unit_webapi_healthstatusservicetests_webapi_tests_unit_healthstatusservicetests_gethealthstatusasync_withreachabledatabaseanddisconnectedredis_returnsunavailable",
       "backend_tests_unit_webapi_healthstatusservicetests_webapi_tests_unit_healthstatusservicetests_gethealthstatusasync_withreachabledatabaseandnoredis_returnsconnectedanddisabled",
       "backend_tests_unit_webapi_healthstatusservicetests_webapi_tests_unit_healthstatusservicetests_gethealthstatusasync_withunreachablepostgres_returnsdatabasedisconnected",
+      "backend_webapi_health_healthstatusservice",
       "backend_webapi_health_healthstatusservice_cs_cancellationtoken",
       "backend_webapi_health_healthstatusservice_cs_iserviceprovider",
       "backend_webapi_health_healthstatusservice_cs_task",
@@ -820,7 +853,8 @@
       "backend_webapi_health_ihealthstatusservice_webapi_health_cachehealthstatus",
       "backend_webapi_health_ihealthstatusservice_webapi_health_ihealthstatusservice",
       "backend_webapi_health_ihealthstatusservice_webapi_health_ihealthstatusservice_gethealthstatusasync",
-      "csharp_namespace:81bed60c54916e44",
+      "csharp_namespace:a7dde3c49f35781d",
+      "csharp_namespace:d5535ff762598e4d",
       "serviceprovider"
     ],
     "28": [
@@ -840,7 +874,6 @@
       "backend_infrastructure_externalservices_anthropicservice_cs_string",
       "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice",
       "backend_infrastructure_externalservices_anthropicservice_infrastructure_externalservices_anthropicservice_streamclaudeasync",
-      "backend_tests_unit_infrastructure_anthropicservicetests",
       "backend_tests_unit_infrastructure_anthropicservicetests_cs_cancellationtoken",
       "backend_tests_unit_infrastructure_anthropicservicetests_cs_fact",
       "backend_tests_unit_infrastructure_anthropicservicetests_cs_httpresponsemessage",
@@ -862,8 +895,6 @@
       "backend_tests_unit_infrastructure_anthropicservicetests_tests_unit_infrastructure_anthropicservicetests_streamclaudeasync_withuserandassistantmessages_mapsrolescorrectly",
       "backend_tests_unit_infrastructure_anthropicservicetests_tests_unit_infrastructure_fakeanthropichttpmessagehandler",
       "backend_tests_unit_infrastructure_anthropicservicetests_tests_unit_infrastructure_fakeanthropichttpmessagehandler_sendasync",
-      "backend_tests_unit_infrastructure_noopcacheservicetests",
-      "csharp_namespace:8555db96160e7fb8",
       "httpclient",
       "httpmessagehandler",
       "httprequestmessage",
@@ -887,8 +918,14 @@
       "backend_tests_integration_webapi_conversationendpointstests_cs_guid",
       "backend_tests_integration_webapi_conversationendpointstests_cs_httpresponsemessage",
       "backend_tests_integration_webapi_conversationendpointstests_cs_iasyncenumerable",
+      "backend_tests_integration_webapi_conversationendpointstests_cs_iwebhostbuilder",
       "backend_tests_integration_webapi_conversationendpointstests_cs_list",
+      "backend_tests_integration_webapi_conversationendpointstests_cs_mock",
+      "backend_tests_integration_webapi_conversationendpointstests_cs_string",
       "backend_tests_integration_webapi_conversationendpointstests_cs_task",
+      "backend_tests_integration_webapi_conversationendpointstests_cs_webapplicationfactoryclientoptions",
+      "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointsfactory",
+      "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointsfactory_configurewebhost",
       "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointstests",
       "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointstests_createclientoptions",
       "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointstests_createconversation",
@@ -918,9 +955,13 @@
       "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointstests_setupmessagescachemiss",
       "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointstests_streamchunks",
       "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointstests_streamchunkthenthrow",
+      "backend_tests_integration_webapi_healthendpointtests_cs_iwebhostbuilder",
+      "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthwebapplicationfactory",
+      "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthwebapplicationfactory_configurewebhost",
+      "backend_webapi_program_program",
       "multipartformdatacontent",
       "parsedsseevent",
-      "webapplicationfactoryclientoptions"
+      "webapplicationfactory"
     ],
     "31": [
       "frontend_tsconfig",
@@ -1029,18 +1070,29 @@
       "readme_testing"
     ],
     "37": [
+      "frontend_src_components_chat_messagebubble",
+      "frontend_src_components_chat_messagebubble_messagebubble",
+      "frontend_src_components_chat_messagebubble_messagebubbleprops",
       "frontend_src_components_conversation_conversationlistitem",
       "frontend_src_components_conversation_conversationlistitem_conversationlistitem",
       "frontend_src_components_conversation_conversationlistitem_conversationlistitemprops",
       "frontend_src_lib_format_date",
+      "frontend_src_lib_format_date_formatmessagetime",
       "frontend_src_lib_format_date_formatrelativetime",
+      "frontend_src_lib_format_message_content",
+      "frontend_src_lib_format_message_content_formatassistantcontent",
+      "frontend_src_services_api_streamerrorpayload",
       "frontend_src_stores_chat_store_chatstate",
       "frontend_src_test_components_conversationlistitem_test",
       "frontend_src_test_components_conversationlistitem_test_buildconversation",
       "frontend_src_test_components_conversationlistitem_test_renderitem",
       "frontend_src_test_components_conversationlistitem_test_renderoptions",
+      "frontend_src_test_components_messagebubble_test",
+      "frontend_src_test_components_messagebubble_test_buildmessage",
+      "frontend_src_test_components_messagebubble_test_rendermessagebubble",
       "frontend_src_test_lib_format_date_test",
-      "frontend_src_types_api_conversationresponse"
+      "frontend_src_types_api_conversationresponse",
+      "frontend_src_types_api_messageresponse"
     ],
     "38": [
       "frontend_src_vite_env_d",
@@ -1048,17 +1100,16 @@
       "frontend_src_vite_env_d_importmetaenv"
     ],
     "39": [
-      "frontend_src_components_chat_messagebubble",
-      "frontend_src_components_chat_messagebubble_messagebubble",
-      "frontend_src_components_chat_messagebubble_messagebubbleprops",
-      "frontend_src_lib_format_date_formatmessagetime",
-      "frontend_src_lib_format_message_content",
-      "frontend_src_lib_format_message_content_formatassistantcontent",
-      "frontend_src_services_api_streamerrorpayload",
-      "frontend_src_test_components_messagebubble_test",
-      "frontend_src_test_components_messagebubble_test_buildmessage",
-      "frontend_src_test_components_messagebubble_test_rendermessagebubble",
-      "frontend_src_types_api_messageresponse"
+      "backend_tests_unit_usecases_deleteconversationusecasetests_cs_fact",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_cs_mock",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_cs_task",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_createconversation",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_createusecase",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_whensavefails_shouldnotdeleteimagesorinvalidatecache",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withexistingconversation_callsunitofworksavechangesasync",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withexistingconversation_deletesandreturnssuccess",
+      "backend_tests_unit_usecases_deleteconversationusecasetests_tests_unit_usecases_deleteconversationusecasetests_executeasync_withnonexistingconversation_returnsfailure"
     ],
     "40": [
       "frontend_vite_config",
@@ -1077,69 +1128,76 @@
       "frontend_src_test_stores_chat_stores_test_deferredpromise"
     ],
     "42": [
-      "backend_tests_integration_webapi_conversationendpointstests_cs_iwebhostbuilder",
-      "backend_tests_integration_webapi_conversationendpointstests_cs_mock",
-      "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointsfactory",
-      "backend_tests_integration_webapi_conversationendpointstests_tests_integration_webapi_conversationendpointsfactory_configurewebhost",
-      "backend_tests_integration_webapi_healthendpointtests_cs_iwebhostbuilder",
-      "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthwebapplicationfactory",
-      "backend_tests_integration_webapi_healthendpointtests_tests_integration_webapi_healthwebapplicationfactory_configurewebhost",
-      "backend_webapi_program_program",
-      "webapplicationfactory"
+      "authenticateresult",
+      "authenticationhandler",
+      "authenticationschemeoptions",
+      "backend_tests_integration_webapi_testauthenticationhandler",
+      "backend_tests_integration_webapi_testauthenticationhandler_cs_string",
+      "backend_tests_integration_webapi_testauthenticationhandler_cs_task",
+      "backend_tests_integration_webapi_testauthenticationhandler_tests_integration_webapi_testauthenticationhandler",
+      "backend_tests_integration_webapi_testauthenticationhandler_tests_integration_webapi_testauthenticationhandler_handleauthenticateasync",
+      "backend_tests_integration_webapi_testauthenticationhandler_tests_integration_webapi_testauthenticationoptions"
     ],
     "43": [
       "frontend_eslint_config"
     ],
     "44": [
       "frontend_src_test_setup"
+    ],
+    "45": [
+      "backend_application_common_cachekeys",
+      "backend_application_common_cachekeys_application_common_cachekeys",
+      "backend_application_common_cachekeys_cs_string",
+      "backend_application_common_cachekeys_cs_timespan"
     ]
   },
   "cohesion": {
     "0": 0.3484848484848485,
-    "1": 0.046511627906976744,
+    "1": 0.044444444444444446,
     "2": 0.05,
-    "3": 0.08397337429595494,
+    "3": 0.07039337474120083,
     "4": 0.04878048780487805,
     "5": 0.16829268292682928,
     "6": 0.4888888888888889,
-    "7": 0.06606606606606606,
-    "8": 0.11083743842364532,
-    "9": 0.13756613756613756,
+    "7": 0.06401137980085349,
+    "8": 0.0967741935483871,
+    "9": 0.13333333333333333,
     "10": 0.09,
     "11": 0.09090909090909091,
     "12": 0.09523809523809523,
     "13": 0.1452991452991453,
-    "14": 0.20512820512820512,
-    "15": 0.2,
-    "16": 0.05201636469900643,
-    "17": 0.32727272727272727,
-    "18": 0.14482758620689656,
+    "14": 0.35714285714285715,
+    "15": 0.13438735177865613,
+    "16": 0.05519480519480519,
+    "17": 0.21978021978021978,
+    "18": 0.3,
     "19": 0.07683000604960677,
-    "20": 0.4358974358974359,
+    "20": 0.5818181818181818,
     "21": 0.2,
-    "22": 0.39285714285714285,
-    "23": 0.5,
+    "22": 0.15584415584415584,
+    "23": 0.4444444444444444,
     "24": 0.09291521486643438,
     "25": 0.17142857142857143,
-    "26": 0.3055555555555556,
-    "27": 0.08534850640113797,
-    "28": 0.0707070707070707,
+    "26": 0.17582417582417584,
+    "27": 0.08846153846153847,
+    "28": 0.07549361207897794,
     "29": 0.25,
-    "30": 0.1641025641025641,
+    "30": 0.11428571428571428,
     "31": 0.2857142857142857,
     "32": 0.17028985507246377,
     "33": 0.19166666666666668,
     "34": 0.2761904761904762,
     "35": 0.23333333333333334,
     "36": 0.125,
-    "37": 0.2727272727272727,
+    "37": 0.16205533596837945,
     "38": 0.6666666666666666,
-    "39": 0.32727272727272727,
+    "39": 0.4888888888888889,
     "40": 1.0,
     "41": 0.26666666666666666,
     "42": 0.25,
     "43": 1.0,
-    "44": 1.0
+    "44": 1.0,
+    "45": 0.5
   },
   "gods": [
     {
@@ -1173,6 +1231,11 @@
       "degree": 19
     },
     {
+      "id": "csharp_namespace:2488b83f70616623",
+      "label": "Application.DTOs",
+      "degree": 19
+    },
+    {
       "id": "backend_infrastructure_database_chatbotdbcontext_infrastructure_database_chatbotdbcontext",
       "label": "ChatbotDbContext",
       "degree": 19
@@ -1183,22 +1246,50 @@
       "degree": 19
     },
     {
-      "id": "csharp_namespace:09969061e47e0e2c",
-      "label": "Application.Abstractions",
-      "degree": 18
-    },
-    {
-      "id": "csharp_namespace:2488b83f70616623",
-      "label": "Application.DTOs",
-      "degree": 18
+      "id": "frontend_src_stores_chat_store_usechatstore",
+      "label": "useChatStore",
+      "degree": 19
     }
   ],
   "surprises": [
     {
-      "source": "CreateConversationUseCase",
+      "source": "SendMessageUseCase",
       "target": "ICacheService",
       "source_files": [
-        "backend/Application/UseCases/CreateConversationUseCase.cs",
+        "backend/Application/UseCases/SendMessageUseCase.cs",
+        "backend/Application/Abstractions/ICacheService.cs"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "NoOpCacheService",
+      "target": "ICacheService",
+      "source_files": [
+        "backend/Infrastructure/Caching/NoOpCacheService.cs",
+        "backend/Application/Abstractions/ICacheService.cs"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "implements",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "RedisCacheService",
+      "target": "ICacheService",
+      "source_files": [
+        "backend/Infrastructure/Caching/RedisCacheService.cs",
+        "backend/Application/Abstractions/ICacheService.cs"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "implements",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "ConversationEndpointsFactory",
+      "target": "ICacheService",
+      "source_files": [
+        "backend/Tests/Integration/WebApi/ConversationEndpointsTests.cs",
         "backend/Application/Abstractions/ICacheService.cs"
       ],
       "confidence": "EXTRACTED",
@@ -1207,43 +1298,10 @@
     },
     {
       "source": "DeleteConversationUseCase",
-      "target": "ICacheService",
+      "target": "IImageStorageService",
       "source_files": [
         "backend/Application/UseCases/DeleteConversationUseCase.cs",
-        "backend/Application/Abstractions/ICacheService.cs"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "references",
-      "why": "bridges separate communities"
-    },
-    {
-      "source": "GetConversationsUseCase",
-      "target": "ICacheService",
-      "source_files": [
-        "backend/Application/UseCases/GetConversationsUseCase.cs",
-        "backend/Application/Abstractions/ICacheService.cs"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "references",
-      "why": "bridges separate communities"
-    },
-    {
-      "source": "GetMessagesUseCase",
-      "target": "ICacheService",
-      "source_files": [
-        "backend/Application/UseCases/GetMessagesUseCase.cs",
-        "backend/Application/Abstractions/ICacheService.cs"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "references",
-      "why": "bridges separate communities"
-    },
-    {
-      "source": "RenameConversationUseCase",
-      "target": "ICacheService",
-      "source_files": [
-        "backend/Application/UseCases/RenameConversationUseCase.cs",
-        "backend/Application/Abstractions/ICacheService.cs"
+        "backend/Domain/Interfaces/IImageStorageService.cs"
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
@@ -1253,28 +1311,28 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `Conversation` connect `Conversation` to `ConversationTests`, `SendMessageUseCaseTests`, `RenameConversationUseCaseTest`, `IConversationRepository`, `.ExecuteAsync`, `.ExecuteAsync`, `Message`, `ConversationEndpointsTests`?",
-      "why": "High betweenness centrality (0.063) - this node is a cross-community bridge."
+      "question": "Why does `Conversation` connect `Conversation` to `ConversationTests`, `SendMessageUseCaseTests`, `RenameConversationUseCaseTest`, `DeleteConversationUseCaseTests`, `.ExecuteAsync`, `.ExecuteAsync`, `Message`, `ConversationEndpointsTests`?",
+      "why": "High betweenness centrality (0.064) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `ChatbotDbContext` connect `Conversation` to `ConversationTests`, `.GetHealthStatusAsync`, `Domain.Entities`, `Message`?",
-      "why": "High betweenness centrality (0.052) - this node is a cross-community bridge."
+      "question": "Why does `Application.DTOs` connect `Domain.Entities` to `Fact`?",
+      "why": "High betweenness centrality (0.048) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `Infrastructure.Database` connect `Domain.Entities` to `Infrastructure.Database.Migrations`, `Conversation`?",
-      "why": "High betweenness centrality (0.047) - this node is a cross-community bridge."
+      "question": "Why does `Domain.Entities` connect `Domain.Entities` to `LocalImageStorageService`, `Conversation`, `Message`?",
+      "why": "High betweenness centrality (0.046) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
       "question": "What connects `net10.0`, `FluentValidation.DependencyInjectionExtensions (12.1.1)`, `Microsoft.NET.Sdk` to the rest of the system?",
-      "why": "188 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "why": "197 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
       "type": "low_cohesion",
       "question": "Should `dependencies` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
@@ -1284,7 +1342,7 @@
     {
       "type": "low_cohesion",
       "question": "Should `Domain.Entities` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.08397337429595494 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.07039337474120083 - nodes in this community are weakly interconnected."
     }
   ]
 }

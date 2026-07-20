@@ -36,7 +36,9 @@ public sealed class HealthWebApplicationFactory : WebApplicationFactory<Program>
             {
                 ["ConnectionStrings:DefaultConnection"] =
                     "Host=localhost;Port=1;Database=health-tests;Username=x;Password=x;Timeout=1",
-                ["ConnectionStrings:Redis"] = string.Empty
+                ["ConnectionStrings:Redis"] = string.Empty,
+                ["Authentication:SupabaseUrl"] = "https://test-project.supabase.co",
+                ["Authentication:AllowedUserId"] = ConversationEndpointsFactory.AllowedSubject
             });
         });
 
@@ -68,7 +70,7 @@ public class HealthEndpointTests
         using var factory = new HealthWebApplicationFactory(
             new ApplicationHealthStatus(true, CacheHealthStatus.Connected)
         );
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(CreateClientOptions());
 
         // Act
         var response = await client.GetAsync("/health");
@@ -87,7 +89,7 @@ public class HealthEndpointTests
         using var factory = new HealthWebApplicationFactory(
             new ApplicationHealthStatus(true, CacheHealthStatus.Unavailable)
         );
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(CreateClientOptions());
 
         // Act
         var response = await client.GetAsync("/health");
@@ -106,7 +108,7 @@ public class HealthEndpointTests
         using var factory = new HealthWebApplicationFactory(
             new ApplicationHealthStatus(true, CacheHealthStatus.Disabled)
         );
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(CreateClientOptions());
 
         // Act
         var response = await client.GetAsync("/health");
@@ -130,7 +132,7 @@ public class HealthEndpointTests
         using var factory = new HealthWebApplicationFactory(
             new ApplicationHealthStatus(false, cacheStatus)
         );
-        using var client = factory.CreateClient();
+        using var client = factory.CreateClient(CreateClientOptions());
 
         // Act
         var response = await client.GetAsync("/health");
@@ -148,5 +150,17 @@ public class HealthEndpointTests
 
         [JsonPropertyName("cache")]
         public string Cache { get; set; } = null!;
+    }
+
+    /// <summary>
+    /// Mantém o pedido em HTTPS para testar diretamente o contrato do health endpoint.
+    /// </summary>
+    private static WebApplicationFactoryClientOptions CreateClientOptions()
+    {
+        return new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false,
+            BaseAddress = new Uri("https://localhost")
+        };
     }
 }

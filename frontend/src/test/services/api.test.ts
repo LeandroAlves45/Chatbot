@@ -8,6 +8,7 @@
 
 import {
   ApiError,
+  getConversations,
   StreamInterruptedError,
   deleteConversation,
   renameConversation,
@@ -79,6 +80,20 @@ function buildConversationResponse(
   }
 }
 
+const supabaseAuthMocks = vi.hoisted(() => ({
+  getSession: vi.fn(),
+  signOut: vi.fn(),
+}))
+
+vi.mock('@/lib/supabase', () => ({
+  supabase: {
+    auth: {
+      getSession: supabaseAuthMocks.getSession,
+      signOut: supabaseAuthMocks.signOut,
+    },
+  },
+}))
+
 /**
  * Setup do fetch mock e reset do store de chat-store
  */
@@ -86,6 +101,15 @@ const fetchMock = vi.fn<typeof fetch>()
 
 beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock)
+  supabaseAuthMocks.getSession.mockResolvedValue({
+    data: {
+      session: {
+        access_token: 'fake-access-token',
+      },
+    },
+    error: null,
+  })
+  supabaseAuthMocks.signOut.mockResolvedValue({ error: null })
 })
 
 afterEach(() => {
@@ -231,9 +255,7 @@ describe('sendMessageStream', () => {
   })
 
   it('should identify malformed SSE data as an interruption after acceptance', async () => {
-    fetchMock.mockResolvedValue(
-      buildSseResponse(['event: chunk\ndata: {invalid-json}\n\n'])
-    )
+    fetchMock.mockResolvedValue(buildSseResponse(['event: chunk\ndata: {invalid-json}\n\n']))
 
     await expect(
       sendMessageStream('conversation-id', { content: 'Olá' }, buildCallbacks())
@@ -328,5 +350,54 @@ describe('uploadImage', () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 400 }))
 
     await expect(uploadImage('c1', buildImageFile())).rejects.toBeInstanceOf(ApiError)
+  })
+})
+
+describe('authenticated requests', () => {
+  it('should adds the current bearer token to JSON requests', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify([]), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    )
+
+    await getConversations()
+
+    const headers = new Headers(fetchMock.mock.calls[0][1]?.headers)
+    expect(headers.get('Authorization')).toBe('Bearer fake-access-token')
+  })
+
+  it('should does not override the multipart content type', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ imageUrl: '/uploads/image.png' }), {
+        status: 200,
+      })
+    )
+    const file = new File(['image'], 'image.png', { type: 'image/png' })
+
+    await uploadImage('conversation-id', file)
+
+    const headers = new Headers(fetchMock.mock.calls[0][1]?.headers)
+    expect(headers.has('Content-Type')).toBe(false)
+  })
+
+  it('should clears the local Supabase session after a 401 response', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 401 }))
+
+    await getConversations().catch(() => undefined)
+
+    expect(supabaseAuthMocks.signOut).toHaveBeenCalledWith({ scope: 'local' })
+  })
+
+  it('should fails before fetch when no access token exists', async () => {
+    supabaseAuthMocks.getSession.mockResolvedValue({
+      data: { session: null },
+      error: null,
+    })
+
+    await getConversations().catch(() => undefined)
+
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 })

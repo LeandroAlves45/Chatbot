@@ -175,8 +175,8 @@
     "semantic_hash": ""
   },
   "backend/WebApi/Endpoints/ConversationEndpoints.cs": {
-    "mtime": 1784315409.5948079,
-    "ast_hash": "3e4af6c76d652c6ade9633e2e5d85694",
+    "mtime": 1784553448.1144552,
+    "ast_hash": "4e39beaa9769e7062f23175b848db310",
     "semantic_hash": ""
   },
   "backend/WebApi/Filters/ValidationFilter.cs": {
@@ -190,8 +190,8 @@
     "semantic_hash": "cff83d6d9ca4f569c0b2623a4c3c033c"
   },
   "backend/WebApi/Program.cs": {
-    "mtime": 1784481972.2021153,
-    "ast_hash": "1d32b69ae9e142d513a1bda3a7ea5fbd",
+    "mtime": 1784553407.9924285,
+    "ast_hash": "cc5d04dbfe353a4f7928b43d5f067ba6",
     "semantic_hash": ""
   },
   "backend/WebApi/Properties/launchSettings.json": {
@@ -200,9 +200,9 @@
     "semantic_hash": "b73fe630025fbc301a04d227e41b705d"
   },
   "backend/WebApi/WebApi.csproj": {
-    "mtime": 1783698189.5634494,
-    "ast_hash": "14e3c6e09a66acf084f9b0cefe2377c2",
-    "semantic_hash": "14e3c6e09a66acf084f9b0cefe2377c2"
+    "mtime": 1784545269.3247666,
+    "ast_hash": "9cf801720a556d4f4f02edb40328c8df",
+    "semantic_hash": ""
   },
   "backend/WebApi/appsettings.Development.json": {
     "mtime": 1783701465.6660008,
@@ -210,8 +210,8 @@
     "semantic_hash": "804b473502a4c415cf75db61c56c32aa"
   },
   "backend/WebApi/appsettings.json": {
-    "mtime": 1784481815.443632,
-    "ast_hash": "fe99b9f2be0f96aefcda9e39457e89aa",
+    "mtime": 1784545378.7978966,
+    "ast_hash": "0a1b6e4d629d4cf020e6f77708cab182",
     "semantic_hash": ""
   },
   "frontend/components.json": {
@@ -225,13 +225,13 @@
     "semantic_hash": "158ecba57c9091ad255dfce0f80d650b"
   },
   "frontend/package.json": {
-    "mtime": 1784393301.7312498,
-    "ast_hash": "a1d7cc5f530fb628cb573edc0e311931",
+    "mtime": 1784550338.8743925,
+    "ast_hash": "b524d7fbf3c623fb25b8773fbcfc5a7b",
     "semantic_hash": ""
   },
   "frontend/src/App.tsx": {
-    "mtime": 1784480946.2737315,
-    "ast_hash": "530cb6106a0952c06158d990d8b7401e",
+    "mtime": 1784559212.714121,
+    "ast_hash": "367e985e2dee351832b4caad9849afe4",
     "semantic_hash": ""
   },
   "frontend/src/components/chat/ChatHeader.tsx": {
@@ -275,8 +275,8 @@
     "semantic_hash": ""
   },
   "frontend/src/components/layout/Sidebar.tsx": {
-    "mtime": 1784482064.9383936,
-    "ast_hash": "89362e810c68b1d409e578131989ceee",
+    "mtime": 1784555067.2972236,
+    "ast_hash": "d17adbc450f5cd8289fa7fb7dedd8d9b",
     "semantic_hash": ""
   },
   "frontend/src/components/ui/avatar.tsx": {
@@ -325,13 +325,13 @@
     "semantic_hash": "787e5a07efeb2bf6209d5937195f2f68"
   },
   "frontend/src/services/api.ts": {
-    "mtime": 1784390834.5200334,
-    "ast_hash": "ed9cb0c83084b529ad6237e1c7f1f711",
+    "mtime": 1784557861.913129,
+    "ast_hash": "4eb8179948a1cc6714a6359e76763bbe",
     "semantic_hash": ""
   },
   "frontend/src/stores/chat-store.ts": {
-    "mtime": 1784390838.6671276,
-    "ast_hash": "11f7e282e40fc40ab806fb55af0d8907",
+    "mtime": 1784554849.3721473,
+    "ast_hash": "d05f4d3d9ea14358c1b060e9f49de958",
     "semantic_hash": ""
   },
   "frontend/src/test/components/ChatInput.test.tsx": {
@@ -350,13 +350,13 @@
     "semantic_hash": "9419fdd25a95ba88e6f63190dfe99229"
   },
   "frontend/src/test/setup.ts": {
-    "mtime": 1783785005.0699527,
-    "ast_hash": "70b5b57f0e128374dc6837bb37f369a7",
-    "semantic_hash": "70b5b57f0e128374dc6837bb37f369a7"
+    "mtime": 1784552335.7247548,
+    "ast_hash": "72e215045b5b6c61a0d14e7ec4156b59",
+    "semantic_hash": ""
   },
   "frontend/src/test/stores/chat-stores.test.ts": {
-    "mtime": 1784391225.195765,
-    "ast_hash": "d840f1b6faede538701cb3abde485a58",
+    "mtime": 1784557431.532817,
+    "ast_hash": "c31db049c74e916c625c8137298e7fd6",
     "semantic_hash": ""
   },
   "frontend/src/types/api.ts": {
@@ -365,9 +365,9 @@
     "semantic_hash": "7db22c56268932d15b13ed3a2b868b06"
   },
   "frontend/src/vite-env.d.ts": {
-    "mtime": 1783784780.371372,
-    "ast_hash": "90b58525df0fb9e00dbb0ede6c4e6a7e",
-    "semantic_hash": "90b58525df0fb9e00dbb0ede6c4e6a7e"
+    "mtime": 1784549999.7053628,
+    "ast_hash": "79f19b5e5b57985223288d495a080839",
+    "semantic_hash": ""
   },
   "frontend/tsconfig.app.json": {
     "mtime": 1783785197.4457748,
@@ -405,8 +405,8 @@
     "semantic_hash": "8ea93529b716fb221aa96388e618a28f"
   },
   "frontend/src/test/services/api.test.ts": {
-    "mtime": 1784390842.273136,
-    "ast_hash": "defbb56b725499d25b9c988a53027b26",
+    "mtime": 1784557308.2260323,
+    "ast_hash": "d37ae3742b7ce2700b4f94e31911afbb",
     "semantic_hash": ""
   },
   "backend/Application/UseCases/DeleteConversationUseCase.cs": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "backend/Tests/Integration/WebApi/HealthEndpointTests.cs": {
-    "mtime": 1784480817.5215366,
-    "ast_hash": "67748d98fb500f88b39bed895fb32cbc",
+    "mtime": 1784548241.4854417,
+    "ast_hash": "f9fec825f695e2dd4fa7a154a7d2afbb",
     "semantic_hash": ""
   },
   "backend/Tests/Unit/Infrastructure/NoOpCacheServiceTests.cs": {
@@ -560,8 +560,8 @@
     "semantic_hash": ""
   },
   "backend/Tests/Integration/WebApi/ConversationEndpointsTests.cs": {
-    "mtime": 1784480794.2343588,
-    "ast_hash": "5c33d2e3796a6d752c9ec3d126e194c9",
+    "mtime": 1784549342.077676,
+    "ast_hash": "ab4391e5168097cb296c7b158a0c3654",
     "semantic_hash": ""
   },
   "backend/Tests/Integration/WebApi/WebApiIntegrationCollection.cs": {
@@ -617,6 +617,56 @@
   "frontend/public/screenshot3.png": {
     "mtime": 1784392674.2687118,
     "ast_hash": "876b0dd047f4ce32771bfcab49ad8f58",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Integration/WebApi/AuthenticationTests.cs": {
+    "mtime": 1784549523.8180854,
+    "ast_hash": "f0c473ef523894d8a4af22f21ed23c52",
+    "semantic_hash": ""
+  },
+  "backend/Tests/Integration/WebApi/TestAuthenticationHandler.cs": {
+    "mtime": 1784549318.6864603,
+    "ast_hash": "165fdedeccfc214320ba7126ad6a04b3",
+    "semantic_hash": ""
+  },
+  "backend/WebApi/Authentication/SupabaseAuthenticationOptions.cs": {
+    "mtime": 1784552702.01897,
+    "ast_hash": "3afeb2518b861275580df37e0bb14f51",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/auth/LoginPage.tsx": {
+    "mtime": 1784557998.9083903,
+    "ast_hash": "4d4a79ee34629fcfa1a7085df9cd2ad2",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/chat/AuthenticatedChat.tsx": {
+    "mtime": 1784559183.311374,
+    "ast_hash": "0cd84244a9b5f17edeb1cb71ecb44455",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/supabase.ts": {
+    "mtime": 1784550247.1210976,
+    "ast_hash": "e0b0ea48a6ae04844bf5ba0785b1b10d",
+    "semantic_hash": ""
+  },
+  "frontend/src/stores/auth-store.ts": {
+    "mtime": 1784554068.5907438,
+    "ast_hash": "814c7efe7cb30a39b61d6b9ee81b8507",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/App.test.tsx": {
+    "mtime": 1784559256.9003224,
+    "ast_hash": "48cc1f2c2862ede1c568e3342e962176",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/components/LoginPage.test.tsx": {
+    "mtime": 1784556413.038257,
+    "ast_hash": "207c493e84f4da553a132f8aaab6c96b",
+    "semantic_hash": ""
+  },
+  "frontend/src/test/stores/auth-store.test.ts": {
+    "mtime": 1784556136.7307124,
+    "ast_hash": "53c395bcedb23f358fe7e931d63719d2",
     "semantic_hash": ""
   }
 }

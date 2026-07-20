@@ -14,6 +14,23 @@ import type { ConversationResponse, MessageResponse } from '@/types/api'
 let activeStreamController: AbortController | null = null
 
 /**
+ * Cria um snapshot novo para que arrays e objetos não sejam partilhados entre resets.
+ */
+function createInitialState() {
+  return {
+    conversations: [],
+    activeConversationId: null,
+    messages: [],
+    pendingImage: null,
+    isUploadingImage: false,
+    isLoadingConversations: false,
+    isLoadingMessages: false,
+    isSending: false,
+    error: null,
+  }
+}
+
+/**
  * Forma completa do store: estado + ações
  */
 export interface ChatState {
@@ -38,19 +55,12 @@ export interface ChatState {
   deleteConversation: (id: string) => Promise<void>
   setPendingImage: (file: File | null) => void
   clearError: () => void
+  reset: () => void
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
   // Estado inicial
-  conversations: [],
-  activeConversationId: null,
-  messages: [],
-  pendingImage: null,
-  isUploadingImage: false,
-  isLoadingConversations: false,
-  isLoadingMessages: false,
-  isSending: false,
-  error: null,
+  ...createInitialState(),
 
   /**
    * Carrega a lista de conversas (arranque da aplicação)
@@ -373,6 +383,14 @@ export const useChatStore = create<ChatState>((set, get) => ({
   setPendingImage: (file: File | null) => set({ pendingImage: file }),
 
   clearError: () => set({ error: null }),
+
+  reset: () => {
+    // O stream pode continuar a produzir chunks depois de o utilizador terminar a sessão.
+    // Abortá-lo antes de limpar o estado impede repovoamento tardio do store.
+    activeStreamController?.abort()
+    activeStreamController = null
+    set(createInitialState())
+  },
 }))
 
 /**

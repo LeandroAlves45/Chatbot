@@ -7,13 +7,20 @@ using Infrastructure.Caching;
 using Infrastructure.Database;
 using Infrastructure.ExternalServices;
 using Infrastructure.Repositories;
-using FluentValidation;
 using WebApi.Middleware;
 using WebApi.Endpoints;
 using WebApi.Health;
+using WebApi.Authentication;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Authorization;
 using Serilog;
 using StackExchange.Redis;
+using System.IdentityModel.Tokens.Jwt;
 
 // --- Serilog: Configurar antes de construir a app ---
 // (bootstrap logger: garante que há logs mesmo se o arranque falhar antes do host completo)
@@ -24,7 +31,6 @@ Log.Logger = new LoggerConfiguration()
 try
 {
     var builder = WebApplication.CreateBuilder(args);
-
 
     // Serilog lê a configuração do appsettings (Serilog:MinimumLevel, etc..)
     builder.Host.UseSerilog((context, services, configuration) =>
@@ -117,6 +123,86 @@ try
         });
     });
 
+    // --- Autenticação JWT: valida o token JWT do Supabase ---
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+
+        // O Render termina TLS no proxy. Estes headers permitem que o ASP.NET Core
+        // reconheça o protocolo HTTPS original e evite redirects incorretos.
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+    });
+
+    builder.Services
+        .AddOptions<SupabaseAuthenticationOptions>()
+        .BindConfiguration(SupabaseAuthenticationOptions.SectionName)
+        .Validate(
+            options =>
+                Uri.TryCreate(options.SupabaseUrl, UriKind.Absolute, out var uri) &&
+                uri.Scheme == Uri.UriSchemeHttps,
+            "Authentication:SupabaseUrl must be a valid HTTPS URL"
+        )
+        .Validate(
+            options => Guid.TryParse(options.AllowedUserId, out _),
+            "Authentication:AllowedUserId must be a valid Supabase user ID (UUID)"
+        )
+        .ValidateOnStart();
+
+    builder.Services
+        .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer();
+
+    builder.Services
+        .AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+        .Configure<IOptions<SupabaseAuthenticationOptions>>(
+            (jwtOptions, authenticationOptions) =>
+            {
+                var settings = authenticationOptions.Value;
+                var issuer = $"{settings.SupabaseUrl.TrimEnd('/')}/auth/v1";
+
+                jwtOptions.Authority = issuer;
+                jwtOptions.Audience = "authenticated";
+                jwtOptions.RequireHttpsMetadata = true;
+
+                // O Supabase emite o nome JWT original. Desativar o mapping permite que a
+                // policy procure diretamente o claim "sub" recebido no access token.
+                jwtOptions.MapInboundClaims = false;
+
+                jwtOptions.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    ValidateIssuer = true,
+                    ValidIssuer = issuer,
+                    ValidateAudience = true,
+                    ValidAudience = "authenticated",
+                    ValidateLifetime = true,
+                    RequireExpirationTime = true,
+
+                    // Uma tolerância curta evita rejeições causadas apenas por pequenas
+                    // diferenças de relógio entre a aplicação e o emissor do token.
+                    ClockSkew = TimeSpan.FromMinutes(1),
+                    NameClaimType = JwtRegisteredClaimNames.Sub,
+                };
+            });
+
+    builder.Services.AddAuthorization();
+
+    builder.Services
+        .AddOptions<AuthorizationOptions>()
+        .Configure<IOptions<SupabaseAuthenticationOptions>>(
+            (authorizationOptions, authenticationOptions) =>
+            {
+                authorizationOptions.AddPolicy("AllowedUser", policy =>
+                {
+                    policy.RequireAuthenticatedUser();
+                    policy.RequireClaim(
+                        JwtRegisteredClaimNames.Sub,
+                        authenticationOptions.Value.AllowedUserId
+                    );
+                });
+            });
+
     var app = builder.Build();
 
     // --- Migrations: em produção aplica migrations pendentes no arranque ---
@@ -128,6 +214,7 @@ try
     }
 
     // --- Middleware pipeline ---
+    app.UseForwardedHeaders(); // necessário para reconhecer o protocolo HTTPS original quando atrás de proxy (Render)
     app.UseMiddleware<ErrorHandlingMiddleware>();
     app.UseSerilogRequestLogging();
 
@@ -144,10 +231,15 @@ try
         });
     }
 
+    app.UseHttpsRedirection();
     app.UseCors("AllowFrontend");
 
     // --- Static Files: serviço de ficheiros estáticos para imagens anexadas ---
     app.UseStaticFiles();
+
+    // --- Autenticação e Autorização ---
+    app.UseAuthentication();
+    app.UseAuthorization();
 
     // --- API Routes ---
     app.MapConversationEndpoints();
@@ -182,20 +274,21 @@ try
             timestamp = DateTime.UtcNow
         });
     })
+    .AllowAnonymous()
     .WithName("Health")
     .WithTags("Health");
-
-
-    app.UseHttpsRedirection();
 
     // Logger de que a app está a correr
     Log.Information("Starting web application...");
 
     app.Run();
 }
-catch (Exception ex)
+catch (Exception ex) when (ex is not HostAbortedException)
 {
     // APANHA qualquer excepção COMO ex e REGISTA log fatal
+    // HostAbortedException é lançada internamente pelo WebApplicationFactory (testes de
+    // integração) para parar a app logo após builder.Build(), sem chegar a app.Run().
+    // Se for apanhada aqui, o sinal perde-se e o host de testes nunca é construído.
     Log.Fatal(ex, "Application terminated unexpectedly");
 }
 finally

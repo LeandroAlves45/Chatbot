@@ -16,8 +16,8 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
 
-# Render detecta a porta exposta; ouvir 0.0.0.0:8080
-ENV ASPNETCORE_URLS=http://+:8080
-EXPOSE 8080
+# O Render encaminha tráfego para a porta interna 10000 por omissão.
+ENV ASPNETCORE_URLS=http://+:10000
+EXPOSE 10000
 
 ENTRYPOINT ["dotnet", "WebApi.dll"]

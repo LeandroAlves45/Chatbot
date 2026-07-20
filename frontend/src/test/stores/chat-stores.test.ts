@@ -599,9 +599,7 @@ describe('sendMessageStream', () => {
 
     expect(api.getMessages).toHaveBeenCalledWith('c1')
     expect(useChatStore.getState().messages).toEqual([persistedUserMessage])
-    expect(useChatStore.getState().error).toBe(
-      'O streaming foi interrompido. Tenta novamente.'
-    )
+    expect(useChatStore.getState().error).toBe('O streaming foi interrompido. Tenta novamente.')
   })
 
   it('should preserve the optimistic user message when reconciliation also fails', async () => {
@@ -911,5 +909,35 @@ describe('sendMessage with pendingImage', () => {
     await expect(useChatStore.getState().sendMessage('Olha esta imagem')).rejects.toThrow()
 
     expect(useChatStore.getState().error).toBe('Tipo inválido')
+  })
+})
+
+describe('reset', () => {
+  it('should clears all user-specific chat data', () => {
+    useChatStore.setState({
+      conversations: [buildConversation()],
+      activeConversationId: 'c1',
+      messages: [buildMessage()],
+      pendingImage: new File(['image'], 'image.png', { type: 'image/png' }),
+      isUploadingImage: true,
+      isLoadingConversations: true,
+      isLoadingMessages: true,
+      isSending: true,
+      error: 'Erro anterior',
+    })
+
+    useChatStore.getState().reset()
+
+    expect(useChatStore.getState()).toMatchObject({
+      conversations: [],
+      activeConversationId: null,
+      messages: [],
+      pendingImage: null,
+      isUploadingImage: false,
+      isLoadingConversations: false,
+      isLoadingMessages: false,
+      isSending: false,
+      error: null,
+    })
   })
 })

@@ -18,7 +18,9 @@ public static class ConversationEndpoints
     /// </summary>
     public static void MapConversationEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("/api/conversations");
+        var group = app
+            .MapGroup("/api/conversations")
+            .RequireAuthorization("AllowedUser"); // Os endpoints de conversas requerem autenticação
 
         // POST /api/conversations
         group.MapPost("/", async (

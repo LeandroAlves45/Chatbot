@@ -13,12 +13,15 @@ import type {
   RenameConversationRequest,
   UploadImageResponse,
 } from '@/types/api'
+import { supabase } from '@/lib/supabase'
 
 /**
  * Traduz erros técnicos do backend para português de Portugal.
  */
 const HTTP_ERROR_MESSAGES: Readonly<Partial<Record<number, string>>> = {
   400: 'Os dados fornecidos são inválidos.',
+  401: 'A sessão expirou. Inicia sessão novamente.',
+  403: 'Esta conta não tem autorização para usar a aplicação.',
   404: 'A conversa não foi encontrada.',
   500: 'O servidor encontrou um erro inesperado. Tenta novamente.',
 }
@@ -94,22 +97,50 @@ export class StreamInterruptedError extends Error {
 const BASE_URL = import.meta.env.VITE_API_URL
 
 /**
- * Função privada genérica -> o coração da camada de acesso à API
- * genérica <T> -> quem chama declara o tipo de resposta
+ * Constrói headers autenticados com o access token mais recente do SDK.
+ * Pedir a sessão em cada chamada permite usar tokens renovados sem duplicar estado.
  */
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`${BASE_URL}${path}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-  })
+async function createAuthenticatedHeaders(initialHeaders?: HeadersInit): Promise<Headers> {
+  const { data, error } = await supabase.auth.getSession()
+  const accessToken = data.session?.access_token
 
-  if (!response.ok) {
-    throw new ApiError(response.status, toHttpErrorMessage(response.status))
+  if (error || !accessToken) {
+    throw new ApiError(401, toHttpErrorMessage(401))
   }
 
+  const headers = new Headers(initialHeaders)
+  headers.set('Authorization', `Bearer ${accessToken}`)
+  return headers
+}
+
+/**
+ * Converte respostas HTTP falhadas no erro seguro da aplicação.
+ * Uma resposta 401 remove a sessão local para o gate voltar ao ecrã de login.
+ */
+async function ensureSuccessfulResponse(response: Response): Promise<void> {
+  if (response.ok) return
+
+  if (response.status === 401) {
+    await supabase.auth.signOut({ scope: 'local' })
+  }
+
+  throw new ApiError(response.status, toHttpErrorMessage(response.status))
+}
+
+/**
+ * Executa pedidos JSON autenticados e devolve o corpo tipado.
+ */
+async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  const requestHeaders = new Headers(options?.headers)
+  requestHeaders.set('Content-Type', 'application/json')
+
+  const headers = await createAuthenticatedHeaders(requestHeaders)
+  const response = await fetch(`${BASE_URL}${path}`, {
+    ...options,
+    headers,
+  })
+
+  await ensureSuccessfulResponse(response)
   return response.json() as Promise<T>
 }
 
@@ -154,25 +185,29 @@ export async function sendMessageStream(
   callbacks: StreamCallbacks,
   signal?: AbortSignal
 ): Promise<void> {
+  const headers = await createAuthenticatedHeaders({
+    'Content-Type': 'application/json',
+  })
+
   const response = await fetch(`${BASE_URL}/api/conversations/${conversationId}/messages`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(body),
     signal,
   })
 
-  if (!response.ok) {
-    // Sem HTTP 2xx, o endpoint não confirmou a persistência da mensagem.
-    throw new ApiError(response.status, toHttpErrorMessage(response.status))
-  }
-
-  if (!response.body) {
-    throw new StreamInterruptedError('O servidor não devolveu um stream válido.')
-  }
+  // Sem HTTP 2xx, o endpoint não confirmou a persistência da mensagem
+  await ensureSuccessfulResponse(response)
 
   // O endpoint prepara e persiste a mensagem antes de devolver HTTP 200.
   // Qualquer falha posterior exige reconciliação, não rollback do input.
-  const reader = response.body.getReader()
+  const stream = response.body
+
+  if (stream === null) {
+    // Um Http 200 confirma a aceitação, mas sem body não existe um streaming consumível.
+    throw new StreamInterruptedError('O servidor não devolveu um stream válido. Tenta novamente.')
+  }
+  const reader = stream.getReader()
   const decoder = new TextDecoder()
   let buffer = ''
 
@@ -269,8 +304,8 @@ export async function renameConversation(
 
 /**
  * POST /api/conversations/{id}/attachments
- * Envia uma imagem para a conversa e devolve a URL relativa gerada pelo backend
- * Não usa request<T> porque  o corpo é FormData, não JSON
+ * Envia uma imagem num pedido multipart autenticado.
+ * O Content-Type não é definido manualmente porque o browser acrescenta o boundary.
  */
 export async function uploadImage(
   conversationId: string,
@@ -279,14 +314,15 @@ export async function uploadImage(
   const formData = new FormData()
   formData.append('image', file)
 
+  const headers = await createAuthenticatedHeaders()
+
   const response = await fetch(`${BASE_URL}/api/conversations/${conversationId}/attachments`, {
     method: 'POST',
+    headers,
     body: formData,
   })
 
-  if (!response.ok) {
-    throw new ApiError(response.status, toHttpErrorMessage(response.status))
-  }
+  await ensureSuccessfulResponse(response)
   return response.json() as Promise<UploadImageResponse>
 }
 
@@ -295,14 +331,13 @@ export async function uploadImage(
  * Apaga uma conversa e mensagens associadas
  */
 export async function deleteConversation(conversationId: string): Promise<void> {
+  const headers = await createAuthenticatedHeaders()
   const response = await fetch(`${BASE_URL}/api/conversations/${conversationId}`, {
     method: 'DELETE',
+    headers,
   })
 
-  if (!response.ok) {
-    throw new ApiError(response.status, toHttpErrorMessage(response.status))
-  }
-  // 204 No Content -> sucesso sem resposta
+  await ensureSuccessfulResponse(response)
 }
 
 /**

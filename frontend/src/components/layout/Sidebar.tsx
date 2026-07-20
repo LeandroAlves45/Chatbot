@@ -3,11 +3,12 @@
  */
 import { useState } from 'react'
 import { useChatStore } from '@/stores/chat-store'
-import { PlusIcon } from 'lucide-react'
+import { PlusIcon, LogOutIcon } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { ConversationListItem } from '@/components/conversation/ConversationListItem'
 import { Button } from '@/components/ui/button'
 import { DeleteConversationDialog } from '@/components/conversation/DeleteConversationDialog'
+import { useAuthStore } from '@/stores/auth-store'
 import { toast } from 'sonner'
 import { ApiError } from '@/services/api'
 
@@ -25,6 +26,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const isLoadingConversations = useChatStore((state) => state.isLoadingConversations)
   const renameConversationAction = useChatStore((state) => state.renameConversation)
   const pendingDeleteIdAction = useChatStore((state) => state.deleteConversation)
+  const signOut = useAuthStore((state) => state.signOut)
 
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editingValue, setEditingValue] = useState<string>('')
@@ -73,6 +75,17 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       )
     }
     setPendingDeleteId(null)
+  }
+
+  async function handleSignOut() {
+    const didSignOut = await signOut()
+
+    if (!didSignOut) {
+      toast.error('Não foi possível terminar a sessão. Tente novamente.')
+      return
+    }
+
+    onClose?.()
   }
 
   return (
@@ -146,6 +159,19 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
             )
           )}
         </ScrollArea>
+
+        {/* Botão de Logout */}
+        <div className="border-t border-border-subtle p-3">
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-11 w-full justify-start gap-2 rounded-[10px] text-text-muted hover:bg-surface-active hover:text-text-primary"
+            onClick={handleSignOut}
+          >
+            <LogOutIcon className="size-4" aria-hidden="true" />
+            Terminar sessão
+          </Button>
+        </div>
 
         <DeleteConversationDialog
           isOpen={pendingDeleteId !== null}

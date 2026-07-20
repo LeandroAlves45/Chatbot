@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.AspNetCore.Authentication;
 using Moq;
 
 using Application.Abstractions;
@@ -20,19 +21,32 @@ using Domain.Interfaces;
 namespace Tests.Integration.WebApi;
 
 /// <summary>
-/// Arranca a WebApi em memória com os use cases e validators reais, substituindo apenas
-/// as fronteiras de persistência, cache, ficheiros e Anthropic por doubles controlados.
+/// Arranca a WebApi em memória com use cases, validators e policies reais, substituindo
+/// apenas autenticação externa, persistência, cache, ficheiros e Anthropic por doubles.
 /// </summary>
 public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program>
 {
+    /// <summary>
+    /// UUID aceite pela configuração de autorização do host de testes.
+    /// </summary>
+    public const string AllowedSubject = "11111111-1111-1111-1111-111111111111";
+
+    private readonly string? _authenticatedSubject;
+
     public Mock<IConversationRepository> Repository { get; } = new();
     public Mock<IUnitOfWork> UnitOfWork { get; } = new();
     public Mock<ICacheService> CacheService { get; } = new();
     public Mock<IImageStorageService> ImageStorageService { get; } = new();
     public Mock<IAnthropicService> AnthropicService { get; } = new();
 
-    public ConversationEndpointsFactory()
+    /// <summary>
+    /// Cria um host autenticado como o utilizador permitido por omissão.
+    /// Passar <see langword="null"/> simula um pedido anónimo.
+    /// </summary>
+    public ConversationEndpointsFactory(string? authenticatedSubject = AllowedSubject)
     {
+        _authenticatedSubject = authenticatedSubject;
+
         UnitOfWork
             .Setup(unitOfWork => unitOfWork.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync(1);
@@ -48,6 +62,9 @@ public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program
             .Returns(Task.CompletedTask);
     }
 
+    /// <summary>
+    /// Configura um host determinístico e sem dependências externas.
+    /// </summary>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.ConfigureAppConfiguration((_, configuration) =>
@@ -57,7 +74,9 @@ public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program
                 ["ConnectionStrings:DefaultConnection"] =
                     "Host=127.0.0.1;Port=5432;Database=unused_test;Username=test;Password=test",
                 ["ConnectionStrings:Redis"] = string.Empty,
-                ["ANTHROPIC_API_KEY"] = "sk-ant-fake-key"
+                ["ANTHROPIC_API_KEY"] = "sk-ant-fake-key",
+                ["Authentication:SupabaseUrl"] = "https://test-project.supabase.co",
+                ["Authentication:AllowedUserId"] = AllowedSubject
             });
         });
         builder.ConfigureServices(services =>
@@ -67,6 +86,16 @@ public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program
             services.RemoveAll<ICacheService>();
             services.RemoveAll<IImageStorageService>();
             services.RemoveAll<IAnthropicService>();
+
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = TestAuthenticationHandler.SchemeName;
+                options.DefaultChallengeScheme = TestAuthenticationHandler.SchemeName;
+                options.DefaultForbidScheme = TestAuthenticationHandler.SchemeName;
+            })
+            .AddScheme<TestAuthenticationOptions, TestAuthenticationHandler>(
+                TestAuthenticationHandler.SchemeName,
+                options => options.Subject = _authenticatedSubject);
 
             services.AddSingleton(Repository.Object);
             services.AddSingleton(UnitOfWork.Object);
@@ -543,11 +572,16 @@ public class ConversationEndpointsTests
     private static readonly DateTime FixedDate =
         new(2026, 7, 19, 14, 0, 0, DateTimeKind.Utc);
 
+    /// <summary>
+    /// Usa HTTPS no servidor em memória para que o middleware de redirecionamento não altere
+    /// o status HTTP que cada teste pretende observar.
+    /// </summary>
     private static WebApplicationFactoryClientOptions CreateClientOptions()
     {
         return new WebApplicationFactoryClientOptions
         {
-            AllowAutoRedirect = false
+            AllowAutoRedirect = false,
+            BaseAddress = new Uri("https://localhost"),
         };
     }
 
