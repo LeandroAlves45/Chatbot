@@ -12,6 +12,8 @@ history, and image attachments, built on .NET 10 + React 19 with Clean Architect
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](frontend)
 [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)](LICENSE.md)
 
+[**Live Demo**](https://chatbot-tau-jade-35.vercel.app)
+
 </div>
 
 ---
@@ -27,6 +29,7 @@ end-to-end (backend, frontend, caching, tests, CI).
 
 - Real-time streaming responses via **Server-Sent Events** (SSE)
 - Conversation history with rename/delete, and image attachments per message
+- Supabase authentication restricted to the configured portfolio owner
 - **Redis** cache-aside layer with graceful fallback (Redis outage never breaks the app)
 - Clean Architecture backend (Domain → Application → Infrastructure → WebApi)
 - Automated test suite on both backend (xUnit) and frontend (Vitest + RTL)
@@ -48,20 +51,21 @@ end-to-end (backend, frontend, caching, tests, CI).
 </table>
 
 <img src="frontend/public/screenshot3.png" alt="Swagger UI for the Chatbot API" width="70%" />
-<br><sub>Swagger UI — API explorer (Development environment)</sub>
+<br><sub>Login Page UI</sub>
 </div>
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Backend | C# 14, .NET 10, ASP.NET Core (Minimal APIs), Entity Framework Core |
-| Database | PostgreSQL 15 |
-| Cache | Redis 7 (cache-aside, optional — app degrades gracefully without it) |
-| AI Provider | Anthropic Claude API (official .NET SDK, streaming) |
-| Frontend | React 19, TypeScript, Vite, shadcn/ui, Zustand, Tailwind CSS |
-| Testing | xUnit + Moq + Testcontainers (backend), Vitest + React Testing Library (frontend) |
-| CI | GitHub Actions |
+| Layer          | Technology                                                                        |
+| -------------- | --------------------------------------------------------------------------------- |
+| Backend        | C# 14, .NET 10, ASP.NET Core (Minimal APIs), Entity Framework Core                |
+| Database       | PostgreSQL 15                                                                     |
+| Cache          | Redis 7 (cache-aside, optional — app degrades gracefully without it)              |
+| AI Provider    | Anthropic Claude API (official .NET SDK, streaming)                               |
+| Authentication | Supabase Auth with backend JWT validation and a single-user allowlist             |
+| Frontend       | React 19, TypeScript, Vite, shadcn/ui, Zustand, Tailwind CSS                      |
+| Testing        | xUnit + Moq + Testcontainers (backend), Vitest + React Testing Library (frontend) |
+| CI             | GitHub Actions                                                                    |
 
 ## Architecture
 
@@ -90,6 +94,7 @@ Domain  <──  Application  <──  Infrastructure
 - [Node.js 22+](https://nodejs.org)
 - [Docker](https://www.docker.com/) (for PostgreSQL + Redis)
 - An [Anthropic API key](https://console.anthropic.com/)
+- A [Supabase](https://supabase.com/) project with one configured user
 
 ### 1. Start infrastructure
 
@@ -109,6 +114,8 @@ cd backend
 dotnet user-secrets set "ANTHROPIC_API_KEY" "sk-ant-..." --project WebApi
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5436;Database=chatbot;Username=postgres;Password=postgres" --project WebApi
 dotnet user-secrets set "ConnectionStrings:Redis" "localhost:6379" --project WebApi
+dotnet user-secrets set "Authentication:SupabaseUrl" "https://your-project.supabase.co" --project WebApi
+dotnet user-secrets set "Authentication:AllowedUserId" "your-supabase-user-uuid" --project WebApi
 
 dotnet ef database update --project Infrastructure --startup-project WebApi
 dotnet run --project WebApi
@@ -121,28 +128,31 @@ API available at `https://localhost:xxxx/swagger` in Development.
 ```bash
 cd frontend
 npm install
+cp .env.example .env.local
 npm run dev
 ```
+
+Set `VITE_API_URL`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY`
+in `frontend/.env.local` before starting Vite.
 
 App available at `http://localhost:5173`.
 
 ## Testing
 
 ```bash
-# Backend — 70+ tests (unit + integration with Testcontainers)
+# Backend — 139 tests (unit + integration with Testcontainers)
 cd backend && dotnet test --collect:"XPlat Code Coverage"
 
-# Frontend — 118+ tests
+# Frontend — 138 tests
 cd frontend && npm run test:coverage
 ```
 
-Coverage target: **80%+** on both backend and frontend (see
-[`docs/sprint4/`](docs/sprint4) for the coverage methodology and accepted exclusions —
-generated code, EF migrations, and the external Anthropic SDK boundary).
+Coverage target: **80%+** on both backend and frontend. Generated code, EF migrations,
+and the external Anthropic SDK boundary are excluded from the target.
 
 ## Project Status
 
-Built sprint by sprint, documented under [`docs/sprint_concluidos/`](docs/sprint_concluidos):
+Built sprint by sprint and completed through the following milestones:
 
 - ✅ Sprint 0-1 — Backend/frontend scaffold, MVP chat flow
 - ✅ Sprint 2 — SSE streaming, conversation CRUD, image upload, toasts, animations

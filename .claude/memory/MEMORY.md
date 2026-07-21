@@ -38,6 +38,8 @@
 
 Sprint 3 concluída (Redis/cache). Avançar para Sprint 4 (coverage alvo 80%+, conforme golden rules do CLAUDE.md).
 
+**Plano de hardening do Codex disponível, ainda não implementado** (21 jul 2026). Ver [resumo e veredito](project_codex_hardening_plan.md) — 11 documentos em `docs/ultimos_ajustes/`, branch `fix/final-hardening`, ordem obrigatória 01→10. Decisão já tomada: migrar anexos para Supabase Storage privado (resolve [gotcha do Render](gotcha_render_ephemeral_upload_storage.md)). Candidato natural a preceder ou fundir com o Sprint 4.
+
 ## Gotchas / Notas Importantes
 
 - [OpenApi vulnerability sem correção possível](gotcha_openapi_vulnerability.md) — Microsoft.OpenApi 2.0.0 (NU1903) preso por breaking change no source generator do AspNetCore.OpenApi

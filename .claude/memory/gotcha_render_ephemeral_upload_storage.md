@@ -22,6 +22,8 @@ testes do MVP; não constitui armazenamento persistente de produção.
   serviço compatível com o modelo de deployment escolhido.
 - Um persistent disk do Render só deve ser escolhido se as limitações de
   mounting, escalabilidade e disponibilidade forem aceitáveis para a aplicação.
+- Decisão tomada em 21 jul 2026: substituir por Supabase Storage privado, conforme plano
+  documentado em [[project_codex_hardening_plan]] (doc 02 do Codex).
 
 ## Critério de produção
 
