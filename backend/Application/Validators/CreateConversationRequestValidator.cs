@@ -1,19 +1,20 @@
-using FluentValidation;
 using Application.DTOs;
+using Domain.Constants;
+using FluentValidation;
 
 namespace Application.Validators;
 
 /// <summary>
-/// Valida CreateConversationRequest antes de chegar ao UseCase.
+/// Valida a criação de uma conversa antes do use case.
 /// </summary>
 public class CreateConversationRequestValidator : AbstractValidator<CreateConversationRequest>
 {
     public CreateConversationRequestValidator()
     {
-        RuleFor(x => x.Title)
+        RuleFor(request => request.Title)
             .NotEmpty()
             .WithMessage("Title is required")
-            .MaximumLength(255)
-            .WithMessage("Title must be less than 255 characters");
+            .MaximumLength(ConversationRules.MaxTitleLength)
+            .WithMessage($"Title cannot exceed {ConversationRules.MaxTitleLength} characters");
     }
 }

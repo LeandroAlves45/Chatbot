@@ -5,6 +5,7 @@ using Domain.Entities;
 using Domain.Interfaces;
 using System.Runtime.CompilerServices;
 using System.Text;
+using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases;
 
@@ -18,6 +19,8 @@ public class SendMessageUseCase
     private readonly IAnthropicService _anthropicService;
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICacheService _cacheService;
+    private readonly IAttachmentRepository _attachmentRepository;
+    private readonly ILogger<SendMessageUseCase> _logger;
 
     /// <summary>
     /// Injeta os repositórios e serviços via DI
@@ -26,13 +29,17 @@ public class SendMessageUseCase
         IConversationRepository conversationRepository,
         IAnthropicService anthropicService,
         IUnitOfWork unitOfWork,
-        ICacheService cacheService
+        ICacheService cacheService,
+        IAttachmentRepository attachmentRepository,
+        ILogger<SendMessageUseCase> logger
     )
     {
         _conversationRepository = conversationRepository;
         _anthropicService = anthropicService;
         _unitOfWork = unitOfWork;
         _cacheService = cacheService;
+        _attachmentRepository = attachmentRepository;
+        _logger = logger;
     }
 
     /// <summary>
@@ -51,11 +58,28 @@ public class SendMessageUseCase
 
         if (conversation is null)
         {
-            return Result<StreamPreparation>.Failure("Conversation not found");
+            return Result<StreamPreparation>.Failure(ApplicationErrors.ConversationNotFound);
+        }
+
+        Attachment? attachment = null;
+
+        if (request.AttachmentId.HasValue)
+        {
+            attachment = await _attachmentRepository.GetAvailableAsync(
+                request.AttachmentId.Value,
+                conversationId,
+                cancellationToken);
+
+            if (attachment is null)
+                //Uma resposta uniforme não revela se o ID pertence a outra conversa
+                return Result<StreamPreparation>.Failure(ApplicationErrors.AttachmentNotFound);
         }
 
         // Regra de negócio: Adiciona a mensagem do utilizador e retém a referência da entidade criada
-        var userMessageEntity = conversation.AddMessage("user", request.Content, request.ImageUrl);
+        var userMessage = conversation.AddMessage("user", request.Content, attachment?.Id);
+
+        // A navegação é necessária para o pedido multimodal desta mesma operação.
+        userMessage.Attachment = attachment;
 
         // Persiste JÁ a mensagem do utilizador —> garante que a mensagem não se perde se o streaming falhar depois
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -64,9 +88,13 @@ public class SendMessageUseCase
         // apenas porque o cliente deixou de aguardar pela resposta.
         await InvalidateConversationReadsAsync(conversationId, cancellationToken);
 
-        var preparation = new StreamPreparation(conversation, userMessageEntity);
-
-        return Result<StreamPreparation>.Success(preparation);
+        return Result<StreamPreparation>.Success(
+            new StreamPreparation(
+                conversation,
+                userMessage,
+                MessageResponseMapper.ToResponse(userMessage)
+            )
+        );
     }
 
     /// <summary>
@@ -91,22 +119,36 @@ public class SendMessageUseCase
         // envolvemos cada chunk num pequeno wrapper que apanha a exceção e
         // transforma-a num "sinal de falha" dentro da própria sequência,
         // em vez de deixar a exceção atravessar este método onde há yield.
-        await foreach (var item in SafelyStream(orderedHistory, cancellationToken))
+        await foreach (var item in SafelyStream(preparation.Conversation.Id, orderedHistory, cancellationToken))
         {
-            if (item.IsError)
+            if (item.Error is not null)
             {
-                var failureMessage = item.ErrorMessage ?? "Failure to communicate with Claude";
-                yield return StreamEvent<SendMessageResponse>.Error(failureMessage);
+                yield return StreamEvent<SendMessageResponse>.Failure(item.Error);
                 yield break;
             }
             accumulatedContent.Append(item.Text);
             yield return StreamEvent<SendMessageResponse>.Chunk(item.Text!);
         }
 
+        var assistantContent = accumulatedContent.ToString();
+
+        if (string.IsNullOrWhiteSpace(assistantContent))
+        {
+            _logger.LogWarning(
+                "Anthropic completed without text for conversation {ConversationId}.",
+                preparation.Conversation.Id
+            );
+
+            yield return StreamEvent<SendMessageResponse>.Failure(
+                ApplicationErrors.EmptyAssistantResponse
+            );
+            yield break;
+        }
+
         // Chegou aqui só se o streaming terminou sem erro (não passou pelo "yield break" acima)
-        var assistantMessageEntity = preparation.Conversation.AddMessage(
+        var assistantMessage = preparation.Conversation.AddMessage(
             "assistant",
-            accumulatedContent.ToString(),
+            assistantContent,
             null
         );
 
@@ -119,11 +161,12 @@ public class SendMessageUseCase
             cancellationToken
         );
 
-        var response = new SendMessageResponse(
-            UserMessage: ToMessageResponse(preparation.UserMessageEntity),
-            AssistantMessage: ToMessageResponse(assistantMessageEntity)
+        yield return StreamEvent<SendMessageResponse>.Done(
+            new SendMessageResponse(
+                UserMessage: MessageResponseMapper.ToResponse(preparation.UserMessageEntity),
+                AssistantMessage: MessageResponseMapper.ToResponse(assistantMessage)
+            )
         );
-        yield return StreamEvent<SendMessageResponse>.Done(response);
     }
 
     // ─────────────────────────────────────────────
@@ -135,6 +178,7 @@ public class SendMessageUseCase
     /// preservando o cancelamento cooperativo como cancelamento real.
     /// </summary>
     private async IAsyncEnumerable<ChunkOrError> SafelyStream(
+        Guid conversationId,
         IReadOnlyList<Message> messages,
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
@@ -148,7 +192,7 @@ public class SendMessageUseCase
         while (true)
         {
             bool hasNext;
-            string? errorMessage = null;
+            Error? error = null;
 
             try
             {
@@ -161,16 +205,22 @@ public class SendMessageUseCase
                 // como conclusão bem-sucedida do streaming.
                 throw;
             }
-            catch (Exception)
+            catch (Exception exception)
             {
+                _logger.LogError(
+                    exception,
+                    "Anthropic streaming failed for conversation {ConversationId}.",
+                    conversationId
+                );
+
                 // Detalhes internos do SDK não podem atravessar a boundary.
-                errorMessage = "Failure to communicate with Claude";
+                error = ApplicationErrors.UpstreamFailure;
                 hasNext = false;
             }
 
-            if (errorMessage is not null)
+            if (error is not null)
             {
-                yield return ChunkOrError.Error(errorMessage);
+                yield return ChunkOrError.Failure(error);
                 yield break;
             }
 
@@ -180,18 +230,6 @@ public class SendMessageUseCase
             yield return ChunkOrError.Success(enumerator.Current);
         }
     }
-
-    /// <summary>
-    /// Converte uma entidade persistida no contrato público de mensagem.
-    /// </summary>
-    private static MessageResponse ToMessageResponse(Message message
-    ) => new(
-        Id: message.Id,
-        Role: message.Role,
-        Content: message.Content,
-        ImageUrl: message.ImageUrl,
-        CreatedAt: message.CreatedAt
-    );
 
     /// <summary>
     /// Invalida as projeções de leitura alteradas pela persistência de mensagens.
@@ -209,7 +247,8 @@ public class SendMessageUseCase
     /// </summary>
     public sealed record StreamPreparation(
         Conversation Conversation,
-        Message UserMessageEntity
+        Message UserMessageEntity,
+        MessageResponse PersistedUserMessage
     );
 
     /// <summary>
@@ -218,18 +257,19 @@ public class SendMessageUseCase
     /// </summary>
     private sealed record ChunkOrError(
         string? Text,
-        bool IsError,
-        string? ErrorMessage
+        Error? Error
     )
     {
         /// <summary>
         /// Cria um chunk de texto bem-sucedido.
         /// </summary>
-        public static ChunkOrError Success(string text) => new(Text: text, IsError: false, ErrorMessage: null);
+        public static ChunkOrError Success(string text) =>
+            new(text, null);
 
         /// <summary>
         /// Cria um sinal de erro.
         /// </summary>
-        public static ChunkOrError Error(string message) => new(Text: null, IsError: true, ErrorMessage: message);
+        public static ChunkOrError Failure(Error error) =>
+            new(null, error);
     }
 }

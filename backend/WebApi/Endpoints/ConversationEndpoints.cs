@@ -31,7 +31,7 @@ public static class ConversationEndpoints
             var result = await useCase.ExecuteAsync(request, cancellationToken);
             return result.IsSuccess
                 ? Results.Created($"/api/conversations/{result.Value.Id}", result.Value)
-                : Results.BadRequest(new { error = result.ErrorMessage });
+                : result.Error.ToHttpProblem();
         })
         .AddEndpointFilter<ValidationFilter<CreateConversationRequest>>();
 
@@ -43,7 +43,32 @@ public static class ConversationEndpoints
             var result = await useCase.ExecuteAsync(cancellationToken);
             return result.IsSuccess
                 ? Results.Ok(result.Value)
-                : Results.Problem(result.ErrorMessage);
+                : result.Error.ToHttpProblem();
+        });
+
+        // GET /api/conversations/{id}/attachments/{attachmentId}
+        group.MapGet("/{id:guid}/attachments/{attachmentId:guid}", async (
+            Guid id,
+            Guid attachmentId,
+            GetAttachmentContentUseCase useCase,
+            HttpContext httpContext,
+            CancellationToken cancellationToken) =>
+        {
+            var result = await useCase.ExecuteAsync(
+                id,
+                attachmentId,
+                cancellationToken);
+
+            if (!result.IsSuccess)
+                return result.Error.ToHttpProblem();
+
+            // O contéudo é privado e não pode ser reutilizado por caches partilhados.
+            httpContext.Response.Headers.CacheControl = "private, no-store";
+
+            return Results.File(
+                result.Value.Content,
+                result.Value.ContentType,
+                enableRangeProcessing: false);
         });
 
         // GET /api/conversations/{id}/messages
@@ -55,7 +80,7 @@ public static class ConversationEndpoints
             var result = await useCase.ExecuteAsync(id, cancellationToken);
             return result.IsSuccess
                 ? Results.Ok(result.Value)
-                : Results.NotFound(new { error = result.ErrorMessage });
+                : result.Error.ToHttpProblem();
         });
 
         // POST /api/conversations/{id}/messages
@@ -72,17 +97,13 @@ public static class ConversationEndpoints
 
             if (!preparationResult.IsSuccess)
             {
-                return Results.NotFound(new { error = preparationResult.ErrorMessage });
+                return preparationResult.Error.ToHttpProblem();
             }
 
             var preparation = preparationResult.Value;
 
-            var persistedUserMessage = new MessageResponse(
-                Id: preparation.UserMessageEntity.Id,
-                Role: preparation.UserMessageEntity.Role,
-                Content: preparation.UserMessageEntity.Content,
-                ImageUrl: preparation.UserMessageEntity.ImageUrl,
-                CreatedAt: preparation.UserMessageEntity.CreatedAt
+            var persistedUserMessage = MessageResponseMapper.ToResponse(
+                preparation.UserMessageEntity
             );
 
             // Fase 2: a partir daqui, sabemos que vamos streamar.
@@ -113,13 +134,7 @@ public static class ConversationEndpoints
             var result = await useCase.ExecuteAsync(id, request, cancellationToken);
 
             if (!result.IsSuccess)
-            {
-                if (result.ErrorMessage == "Conversation not found")
-                {
-                    return Results.NotFound(new { error = result.ErrorMessage });
-                }
-                return Results.BadRequest(new { error = result.ErrorMessage });
-            }
+                return result.Error.ToHttpProblem();
 
             return Results.Ok(result.Value);
         })
@@ -129,45 +144,40 @@ public static class ConversationEndpoints
         group.MapPost("/{id:guid}/attachments", async (
             Guid id,
             HttpRequest request,
-            IConversationRepository conversationRepository,
-            IImageStorageService imageStorageService,
+            UploadAttachmentUseCase useCase,
             CancellationToken cancellationToken) =>
         {
-            // Confirma que a conversa existe antes de gravar qualquer ficheiro em disco
-            var conversation = await conversationRepository.GetByIdAsync(id, cancellationToken);
-            if (conversation == null)
-                return Results.NotFound(new { error = "Conversation not found" });
-
-            // Minimal APIs suportam IFormFile via [FromForm], mas para um único campo
-            // de ficheiro é mais direto ler Request.Form.Files diretamente —> evita
-            // criar um DTO extra só para isto.
             if (!request.HasFormContentType)
-                return Results.BadRequest(new { error = "Request must be multipart/form-data" });
+            {
+                return Results.BadRequest(new
+                {
+                    error = "Request must be multipart/form-data"
+                });
+            }
 
             var form = await request.ReadFormAsync(cancellationToken);
             var file = form.Files.GetFile("image");
 
-            if (file == null || file.Length == 0)
-                return Results.BadRequest(new { error = "No image file provided" });
-
-            try
+            if (file is null || file.Length == 0)
             {
-                using (var stream = file.OpenReadStream())
+                return Results.BadRequest(new
                 {
-                    var relativeUrl = await imageStorageService.SaveAsync(
-                        id,
-                        stream,
-                        file.ContentType,
-                        file.Length,
-                        cancellationToken
-                    );
-                    return Results.Ok(new { imageUrl = relativeUrl });
-                }
+                    error = "No image file provided"
+                });
             }
-            catch (ArgumentException ex)
-            {
-                return Results.BadRequest(new { error = ex.Message });
-            }
+
+            await using var source = file.OpenReadStream();
+
+            var result = await useCase.ExecuteAsync(
+                id,
+                source,
+                file.ContentType,
+                file.Length,
+                cancellationToken);
+
+            return result.IsSuccess
+                ? Results.Ok(result.Value)
+                : result.Error.ToHttpProblem();
         });
 
 
@@ -180,7 +190,7 @@ public static class ConversationEndpoints
             var result = await useCase.ExecuteAsync(id, cancellationToken);
 
             if (!result.IsSuccess)
-                return Results.NotFound(new { error = result.ErrorMessage });
+                return result.Error.ToHttpProblem();
 
             return Results.NoContent();
         });
@@ -222,8 +232,8 @@ public static class ConversationEndpoints
             {
                 error = new
                 {
-                    code = "STREAM_FAILED",
-                    message = streamEvent.ErrorMessage ?? "Failure to communicate with Claude"
+                    code = streamEvent.Error?.Code ?? "stream_failed",
+                    message = streamEvent.Error?.Message ?? "Failure to communicate with Claude"
                 },
                 userMessage = persistedUserMessage
             }),

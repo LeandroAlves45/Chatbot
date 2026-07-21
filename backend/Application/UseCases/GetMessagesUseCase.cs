@@ -39,24 +39,20 @@ public class GetMessagesUseCase
             return Result<IReadOnlyList<MessageResponse>>.Success(cached);
 
         // Obtém a conversa
-        var conversation = await _conversationRepository.GetByIdWithMessagesAsync(conversationId, cancellationToken);
+        var conversation = await _conversationRepository
+            .GetByIdWithMessagesAsync(conversationId, cancellationToken);
 
         // Verifica se a conversa existe
         if (conversation is null)
         {
-            return Result<IReadOnlyList<MessageResponse>>.Failure("Conversation not found");
+            return Result<IReadOnlyList<MessageResponse>>.Failure(
+                ApplicationErrors.ConversationNotFound);
         }
 
         var response = conversation.Messages
             .OrderBy(message => message.CreatedAt)
             .ThenBy(message => message.Id) // Ordena por CreatedAt e depois por Id para garantir ordem consistente
-            .Select(message => new MessageResponse(
-                Id: message.Id,
-                Role: message.Role,
-                Content: message.Content,
-                ImageUrl: message.ImageUrl,
-                CreatedAt: message.CreatedAt
-            ))
+            .Select(MessageResponseMapper.ToResponse)
             .ToList();
 
         // Armazena o resultado no cache

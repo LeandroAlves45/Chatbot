@@ -1,23 +1,40 @@
 namespace Application.DTOs;
 
 /// <summary>
-/// Dados de entrada para criar uma nova conversa
+/// Pedido para criar uma conversa com um título validado.
 /// </summary>
+/// <param name="Title">Título apresentado na lista de conversas.</param>
 public record CreateConversationRequest(string Title);
 
 /// <summary>
-/// Dados de saída para uma conversa
+/// Representação pública de uma conversa.
 /// </summary>
-public record ConversationResponse(Guid Id, string Title, DateTime CreatedAt, DateTime UpdatedAt);
+/// <param name="Id">Identificador da conversa.</param>
+/// <param name="Title">Título atual.</param>
+/// <param name="CreatedAt">Instante UTC de criação.</param>
+/// <param name="UpdatedAt">Instante UTC da última alteração.</param>
+public record ConversationResponse(
+    Guid Id,
+    string Title,
+    DateTime CreatedAt,
+    DateTime UpdatedAt
+);
 
 /// <summary>
-/// Dados de entrada para enviar uma mensagem para a conversa
+/// Conteúdo textual e identificador de um anexo previamente carregado.
 /// </summary>
-public record SendMessageRequest(string Content, string? ImageUrl);
+/// <param name="Content">Prompt textual, que pode ser vazio quando existe anexo.</param>
+/// <param name="AttachmentId">Identificador opaco de um anexo disponível na conversa.</param>
+public record SendMessageRequest(string Content, Guid? AttachmentId);
 
 /// <summary>
-/// Uma mensagem individual, para listagem de histórico
+/// Mensagem persistida devolvida ao cliente.
 /// </summary>
+/// <param name="Id">Identificador da mensagem.</param>
+/// <param name="Role">Autor lógico: user ou assistant.</param>
+/// <param name="Content">Conteúdo textual, que pode ser vazio numa mensagem com imagem.</param>
+/// <param name="ImageUrl">Endpoint autenticado da imagem, quando existe.</param>
+/// <param name="CreatedAt">Instante UTC de criação.</param>
 public record MessageResponse(
     Guid Id,
     string Role,
@@ -27,11 +44,21 @@ public record MessageResponse(
 );
 
 /// <summary>
-/// Resultado do envio de uma mensagem: a mensagem do utilizador e a resposta do Claude
+/// Resultado terminal de uma troca concluída com o modelo.
 /// </summary>
+/// <param name="UserMessage">Mensagem do utilizador já persistida.</param>
+/// <param name="AssistantMessage">Resposta do assistente já persistida.</param>
 public record SendMessageResponse(MessageResponse UserMessage, MessageResponse AssistantMessage);
 
 /// <summary>
-/// Dados de entrada para renomear uma conversa existente
+/// Pedido para alterar o título de uma conversa.
 /// </summary>
+/// <param name="Title">Novo título sujeito às regras de Domain.</param>
 public record RenameConversationRequest(string Title);
+
+/// <summary>
+/// Referência opaca devolvida após um upload validado.
+/// </summary>
+/// <param name="AttachmentId">Identificador usado no envio da mensagem.</param>
+/// <param name="ImageUrl">Endpoint autenticado usado apenas para apresentação.</param>
+public record UploadAttachmentResponse(Guid AttachmentId, string ImageUrl);

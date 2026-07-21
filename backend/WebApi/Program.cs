@@ -2,6 +2,7 @@ using Application.UseCases;
 using Application.Validators;
 using Application.Abstractions;
 using Application.Common;
+using Domain.Constants;
 using Domain.Interfaces;
 using Infrastructure.Caching;
 using Infrastructure.Database;
@@ -18,6 +19,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.Features;
 using Serilog;
 using StackExchange.Redis;
 using System.IdentityModel.Tokens.Jwt;
@@ -88,16 +90,42 @@ try
         });
     });
 
+    // Limita o body multipart antes de o ficheiro chegar à validação da Application.
+    // A margem adicional permite os headers e boundaries próprios do formato multipart.
+    builder.Services.Configure<FormOptions>(options =>
+    {
+        const long MultipartOverheadAllowance = 1 * 1024 * 1024; // 1 MB
+
+        options.MultipartBodyLengthLimit =
+            ImageAttachmentRules.MaxSizeInBytes + MultipartOverheadAllowance;
+    });
+
     // --- DI Services ---
 
     // Repositórios: uma instância por pedido HTTP (Scoped)
     builder.Services.AddScoped<IConversationRepository, ConversationRepository>();
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-    builder.Services.AddScoped<IImageStorageService, LocalImageStorageService>();
     builder.Services.AddScoped<IHealthStatusService, HealthStatusService>();
+    builder.Services.AddScoped<IAttachmentRepository, AttachmentRepository>();
+
+    // Validação de conteúdo
+    builder.Services.AddScoped<IImageContentValidator, ImageContentValidator>();
 
     // Serviço Externo: sem estado, entre pedidos, pode ser Scoped também
     builder.Services.AddScoped<IAnthropicService, AnthropicService>();
+    builder.Services
+        .AddHttpClient<IImageStorageService, SupabaseImageStorageService>(
+            (serviceProvider, client) =>
+            {
+                var options = serviceProvider
+                    .GetRequiredService<IOptions<SupabaseStorageOptions>>()
+                    .Value;
+                client.BaseAddress = new Uri(
+                    $"{options.SupabaseUrl.TrimEnd('/')}/"
+                );
+                client.Timeout = TimeSpan.FromSeconds(30);
+            }
+        );
 
     // UseCases: Scoped, dependem dos repositórios acima
     builder.Services.AddScoped<CreateConversationUseCase>();
@@ -106,6 +134,8 @@ try
     builder.Services.AddScoped<GetMessagesUseCase>();
     builder.Services.AddScoped<RenameConversationUseCase>();
     builder.Services.AddScoped<DeleteConversationUseCase>();
+    builder.Services.AddScoped<UploadAttachmentUseCase>();
+    builder.Services.AddScoped<GetAttachmentContentUseCase>();
 
     // FluentValidation: valida os requests antes de chegar ao UseCase
     builder.Services.AddValidatorsFromAssemblyContaining<CreateConversationRequestValidator>();
@@ -203,6 +233,25 @@ try
                 });
             });
 
+    builder.Services
+        .AddOptions<SupabaseStorageOptions>()
+        .BindConfiguration(SupabaseStorageOptions.SectionName)
+        .Validate(
+            options =>
+                Uri.TryCreate(options.SupabaseUrl, UriKind.Absolute, out var uri) &&
+                uri.Scheme == Uri.UriSchemeHttps,
+            "Storage:SupabaseUrl must be a valid HTTPS URL"
+        )
+        .Validate(
+            options => !string.IsNullOrWhiteSpace(options.SecretKey),
+            "Storage:SecretKey is required"
+        )
+        .Validate(
+            options => !string.IsNullOrWhiteSpace(options.Bucket),
+            "Storage:Bucket is required"
+        )
+        .ValidateOnStart();
+
     var app = builder.Build();
 
     // --- Migrations: em produção aplica migrations pendentes no arranque ---
@@ -233,9 +282,6 @@ try
 
     app.UseHttpsRedirection();
     app.UseCors("AllowFrontend");
-
-    // --- Static Files: serviço de ficheiros estáticos para imagens anexadas ---
-    app.UseStaticFiles();
 
     // --- Autenticação e Autorização ---
     app.UseAuthentication();

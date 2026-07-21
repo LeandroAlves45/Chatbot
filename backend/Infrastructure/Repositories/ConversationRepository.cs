@@ -36,8 +36,11 @@ public class ConversationRepository : IConversationRepository
         Guid id,
         CancellationToken cancellationToken = default
     ) => _context.Conversations
-            .Include(c => c.Messages)
-            .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
+            .Include(conversation => conversation.Messages)
+                .ThenInclude(message => message.Attachment)
+            .FirstOrDefaultAsync(
+                conversation => conversation.Id == id,
+                cancellationToken);
 
     /// <summary>
     /// Obtêm todas as conversas com utilizador, sem mensagens (lista leve para sidebar).

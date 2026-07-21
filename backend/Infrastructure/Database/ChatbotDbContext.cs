@@ -19,6 +19,7 @@ public class ChatbotDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<Conversation> Conversations => Set<Conversation>();
     public DbSet<Message> Messages => Set<Message>();
+    public DbSet<Attachment> Attachments => Set<Attachment>();
 
     /// <summary>
     /// Configuração de entidades, índices, constraints e seed data.
@@ -49,7 +50,7 @@ public class ChatbotDbContext : DbContext
             .ValueGeneratedNever();
         modelBuilder.Entity<Conversation>()
             .Property(c => c.Title)
-            .HasMaxLength(255)
+            .HasMaxLength(ConversationRules.MaxTitleLength)
             .HasDefaultValue("New Conversation")
             .IsRequired();
         modelBuilder.Entity<Conversation>()
@@ -92,12 +93,47 @@ public class ChatbotDbContext : DbContext
             .WithMany(c => c.Messages)
             .HasForeignKey(m => m.ConversationId)
             .OnDelete(DeleteBehavior.Cascade);
+        // Relação com Attachment
+        modelBuilder.Entity<Message>()
+            .Property(m => m.AttachmentId);
+        modelBuilder.Entity<Message>()
+            .HasIndex(m => m.AttachmentId)
+            .IsUnique();
+        modelBuilder.Entity<Message>()
+            .HasOne(m => m.Attachment)
+            .WithOne(a => a.Message)
+            .HasForeignKey<Message>(m => m.AttachmentId)
+            .OnDelete(DeleteBehavior.NoAction); // Não queremos que a deleção de uma mensagem delete o anexo, nem vice-versa.
 
         // CHECK constraints para role
         modelBuilder.Entity<Message>()
             .ToTable(t => t.HasCheckConstraint(
                 "CK_messages_role",
                 "\"Role\" IN ('user', 'assistant')"));
+
+        // --- Attachment ---
+        modelBuilder.Entity<Attachment>(attachment =>
+        {
+            attachment.HasKey(item => item.Id);
+            attachment.Property(item => item.Id)
+                .ValueGeneratedNever();
+            attachment.Property(item => item.StoragePath)
+                .HasMaxLength(500)
+                .IsRequired();
+            attachment.Property(item => item.ContentType)
+                .HasMaxLength(50)
+                .IsRequired();
+            attachment.Property(item => item.SizeInBytes)
+                .IsRequired();
+            attachment.Property(item => item.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP");
+            attachment.HasIndex(item => item.ConversationId);
+            attachment.HasIndex(item => item.CreatedAt);
+            attachment.HasOne(item => item.Conversation)
+                .WithMany(conversation => conversation.Attachments)
+                .HasForeignKey(item => item.ConversationId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
         // --- Seed: utilizador único do MVP ---
         SeedDefaultUser(modelBuilder);
