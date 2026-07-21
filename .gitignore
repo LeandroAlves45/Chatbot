@@ -46,3 +46,6 @@ Thumbs.db
 # Documentation
 docs/
 tasks/
+
+# Uploads files
+backend/WebApi/wwwroot/uploads/
