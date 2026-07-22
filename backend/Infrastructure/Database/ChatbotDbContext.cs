@@ -93,7 +93,6 @@ public class ChatbotDbContext : DbContext
             .WithMany(c => c.Messages)
             .HasForeignKey(m => m.ConversationId)
             .OnDelete(DeleteBehavior.Cascade);
-        // Relação com Attachment
         modelBuilder.Entity<Message>()
             .Property(m => m.AttachmentId);
         modelBuilder.Entity<Message>()
@@ -103,8 +102,14 @@ public class ChatbotDbContext : DbContext
             .HasOne(m => m.Attachment)
             .WithOne(a => a.Message)
             .HasForeignKey<Message>(m => m.AttachmentId)
-            .OnDelete(DeleteBehavior.NoAction); // Não queremos que a deleção de uma mensagem delete o anexo, nem vice-versa.
-
+            .OnDelete(DeleteBehavior.NoAction);
+        modelBuilder.Entity<Message>()
+            .HasIndex(m => new
+            {
+                m.ConversationId,
+                m.CreatedAt,
+                m.Id
+            });
         // CHECK constraints para role
         modelBuilder.Entity<Message>()
             .ToTable(t => t.HasCheckConstraint(

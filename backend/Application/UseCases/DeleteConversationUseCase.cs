@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 namespace Application.UseCases;
 
 /// <summary>
-/// Apaga uma conversa e todas as suas mensagens (cascading delete)
+/// Elimina uma conversa e coordena a limpeza best effort dos objetos externos.
 /// </summary>
 public class DeleteConversationUseCase
 {
@@ -17,9 +17,6 @@ public class DeleteConversationUseCase
     private readonly IAttachmentRepository _attachmentRepository;
     private readonly ILogger<DeleteConversationUseCase> _logger;
 
-    /// <summary>
-    /// Injeta o repositório de conversas e o unit of work
-    /// </summary>
     public DeleteConversationUseCase(
         IConversationRepository conversationRepository,
         IUnitOfWork unitOfWork,
@@ -37,8 +34,7 @@ public class DeleteConversationUseCase
     }
 
     /// <summary>
-    /// Executa o useCase. Devolve Result<bool>  para reaproveitar o padrão
-    /// Result<T> do projeto.
+    /// Confirma a eliminação relacional antes de remover os objetos do Storage.
     /// </summary>
     public async Task<Result<bool>> ExecuteAsync(
         Guid conversationId,
@@ -51,18 +47,13 @@ public class DeleteConversationUseCase
         if (conversation is null)
             return Result<bool>.Failure(ApplicationErrors.ConversationNotFound);
 
-        // Os paths têm de ser lidos antes do commit, porque a cascade elimina a metadata.
+        // Os caminhos são preservados porque a cascade elimina a metadata necessária à limpeza externa.
         var attachments = await _attachmentRepository.GetByConversationIdAsync(
             conversationId,
             cancellationToken);
 
         await _conversationRepository.DeleteAsync(conversation, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-        // A base de dados já foi alterada, portanto a invalidação não depende do pedido HTTP.
-        await _cacheService.RemoveAsync(
-            CacheKeys.ConversationsMessages(conversationId),
-            CancellationToken.None);
 
         await _cacheService.RemoveAsync(
             CacheKeys.ConversationsList,
@@ -72,7 +63,6 @@ public class DeleteConversationUseCase
         {
             try
             {
-                // O commit já aconteceu. A limpeza externa não depende do pedido continuar ligado.
                 await _imageStorageService.DeleteAsync(
                     attachment.StoragePath,
                     CancellationToken.None);
@@ -85,6 +75,7 @@ public class DeleteConversationUseCase
                     attachment.Id);
             }
         }
+
         return Result<bool>.Success(true);
     }
 }

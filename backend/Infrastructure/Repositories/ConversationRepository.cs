@@ -6,25 +6,18 @@ using Microsoft.EntityFrameworkCore;
 namespace Infrastructure.Repositories;
 
 /// <summary>
-/// Implementação IConversationRepository usando EF Core / PostgreSQL
+/// Implementa a persistência de conversas e mensagens com EF Core.
 /// </summary>
 public class ConversationRepository : IConversationRepository
 {
     private readonly ChatbotDbContext _context;
 
-    /// <summary>
-    /// Injeta o DbContext via DI
-    /// </summary>
     public ConversationRepository(ChatbotDbContext context)
     {
         _context = context;
     }
 
-    /// <summary>
-    /// Obtêm uma conversa por ID, incluindo as suas mensagens. Null se não encontrada.
-    /// Include traz as mensagens associadas -> precisamos delas para
-    /// montar o histórico a enviar ao Claude em SendMessageUseCase.
-    /// </summary>
+    /// <inheritdoc />
     public Task<Conversation?> GetByIdAsync(
         Guid id,
         CancellationToken cancellationToken = default
@@ -42,11 +35,7 @@ public class ConversationRepository : IConversationRepository
                 conversation => conversation.Id == id,
                 cancellationToken);
 
-    /// <summary>
-    /// Obtêm todas as conversas com utilizador, sem mensagens (lista leve para sidebar).
-    /// AsNoTracking: não precisa de tracking das entidades, porque não vamos modificá-las.
-    /// Sem Include(Messages) —> a sidebar só precisa de título e datas. Sem over-fetching.
-    /// </summary>
+    /// <inheritdoc />
     public async Task<IReadOnlyList<Conversation>> GetAllByUserIdAsync(
         Guid userId,
         CancellationToken cancellationToken = default
@@ -62,13 +51,58 @@ public class ConversationRepository : IConversationRepository
         _context.Conversations.Add(conversation);
     }
 
-    /// <summary>
-    /// Remove uma conversa e, por cascade (configurado no ChatbotDbContext),
-    /// todas as suas mensagens associadas.
-    /// </summary>
+    /// <inheritdoc />
     public Task DeleteAsync(Conversation conversation, CancellationToken cancellationToken = default)
     {
         _context.Conversations.Remove(conversation);
         return Task.CompletedTask;
+    }
+
+    /// <inheritdoc />
+    public Task<bool> ExistsAsync(
+        Guid conversationId,
+        CancellationToken cancellationToken = default
+    ) => _context.Conversations.AnyAsync(
+        conversation => conversation.Id == conversationId,
+        cancellationToken
+    );
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<Message>> GetMessagePageAsync(
+        Guid conversationId,
+        DateTime? beforeCreatedAt,
+        Guid? beforeId,
+        int take,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var query = _context.Messages
+            .AsNoTracking()
+            .Where(message => message.ConversationId == conversationId);
+
+        if (beforeCreatedAt.HasValue && beforeId.HasValue)
+        {
+            query = query.Where(message =>
+                EF.Functions.LessThan(
+                    ValueTuple.Create(
+                        message.CreatedAt,
+                        message.Id
+                    ),
+                    ValueTuple.Create(
+                        beforeCreatedAt.Value,
+                        beforeId.Value
+                    )
+                )
+            );
+        }
+
+        var newestFirst = await query
+            .OrderByDescending(message => message.CreatedAt)
+            .ThenByDescending(message => message.Id)
+            .Take(take + 1)
+            .ToListAsync(cancellationToken);
+
+        newestFirst.Reverse();
+        return newestFirst;
     }
 }

@@ -12,6 +12,7 @@ using WebApi.Middleware;
 using WebApi.Endpoints;
 using WebApi.Health;
 using WebApi.Authentication;
+using WebApi.RateLimiting;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -20,9 +21,11 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.RateLimiting;
 using Serilog;
 using StackExchange.Redis;
 using System.IdentityModel.Tokens.Jwt;
+using System.Threading.RateLimiting;
 
 // --- Serilog: Configurar antes de construir a app ---
 // (bootstrap logger: garante que há logs mesmo se o arranque falhar antes do host completo)
@@ -43,17 +46,24 @@ try
             .WriteTo.Console();
     });
 
-    // --- Connection String: Configura o PostgreSQL ---
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    if (string.IsNullOrEmpty(connectionString))
+    if (string.IsNullOrWhiteSpace(connectionString))
     {
-        Log.Fatal("Connection string 'DefaultConnection' not found");
-        return;
+        throw new InvalidOperationException(
+            "Connection string 'DefaultConnection' not found."
+        );
     }
 
-    // --- EF Core + PostgreSQL ---
+    var anthropicApiKey = builder.Configuration["ANTHROPIC_API_KEY"];
+    if (string.IsNullOrWhiteSpace(anthropicApiKey))
+    {
+        throw new InvalidOperationException(
+            "ANTHROPIC_API_KEY not configured."
+        );
+    }
+
     builder.Services.AddDbContext<ChatbotDbContext>(options =>
-        options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+        options.UseNpgsql(connectionString));
 
     // --- Redis Cache: Configura a ligação ao Redis ---
     var redisConnectionString = builder.Configuration.GetConnectionString("Redis");
@@ -94,10 +104,12 @@ try
     // A margem adicional permite os headers e boundaries próprios do formato multipart.
     builder.Services.Configure<FormOptions>(options =>
     {
-        const long MultipartOverheadAllowance = 1 * 1024 * 1024; // 1 MB
+        const long MultipartOverheadAllowance = 1 * 1024 * 1024;
 
         options.MultipartBodyLengthLimit =
             ImageAttachmentRules.MaxSizeInBytes + MultipartOverheadAllowance;
+        options.ValueLengthLimit = 16 * 1024;
+        options.MultipartHeadersLengthLimit = 16 * 1024;
     });
 
     // --- DI Services ---
@@ -111,7 +123,7 @@ try
     // Validação de conteúdo
     builder.Services.AddScoped<IImageContentValidator, ImageContentValidator>();
 
-    // Serviço Externo: sem estado, entre pedidos, pode ser Scoped também
+    builder.Services.AddSingleton<IStreamingConcurrencyGate, StreamingConcurrencyGate>();
     builder.Services.AddScoped<IAnthropicService, AnthropicService>();
     builder.Services
         .AddHttpClient<IImageStorageService, SupabaseImageStorageService>(
@@ -218,6 +230,7 @@ try
 
     builder.Services.AddAuthorization();
 
+    // --- Supabase Authentication: valida a configuração e expõe a policy de autorização ---
     builder.Services
         .AddOptions<AuthorizationOptions>()
         .Configure<IOptions<SupabaseAuthenticationOptions>>(
@@ -233,6 +246,7 @@ try
                 });
             });
 
+    // --- Supabase Storage: valida a configuração e expõe o serviço de armazenamento de anexos ---
     builder.Services
         .AddOptions<SupabaseStorageOptions>()
         .BindConfiguration(SupabaseStorageOptions.SectionName)
@@ -251,6 +265,67 @@ try
             "Storage:Bucket is required"
         )
         .ValidateOnStart();
+
+    // --- Rate Limiting: configura políticas de limitação de taxa para os endpoints ---
+    builder.Services.AddRateLimiter(options =>
+    {
+        options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+        options.OnRejected = async (context, cancellationToken) =>
+        {
+            if (context.Lease.TryGetMetadata(
+                MetadataName.RetryAfter,
+                out var retryAfter
+            ))
+            {
+                context.HttpContext.Response.Headers["Retry-After"] =
+                    Math.Ceiling(retryAfter.TotalSeconds).ToString(
+                        System.Globalization.CultureInfo.InvariantCulture
+                    );
+            }
+
+            await context.HttpContext.Response.WriteAsJsonAsync(
+                new
+                {
+                    error = new
+                    {
+                        code = "rate_limited",
+                        message = "Too many requests. Please try again later."
+                    }
+                },
+                cancellationToken
+            );
+        };
+
+        options.AddPolicy(RateLimitPolicies.Anthropic, httpContext =>
+            RateLimitPartition.GetSlidingWindowLimiter(
+                GetRateLimitKey(httpContext),
+                _ => new SlidingWindowRateLimiterOptions
+                {
+                    PermitLimit = 10,
+                    Window = TimeSpan.FromMinutes(1),
+                    SegmentsPerWindow = 6,
+                    QueueLimit = 0,
+                    QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+                    AutoReplenishment = true
+                }
+            )
+        );
+
+        options.AddPolicy(RateLimitPolicies.Attachments, httpContext =>
+            RateLimitPartition.GetFixedWindowLimiter(
+                GetRateLimitKey(httpContext),
+                _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 20,
+                    Window = TimeSpan.FromMinutes(5),
+                    QueueLimit = 0,
+                    QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+                    AutoReplenishment = true
+                }
+            )
+        );
+    });
 
     var app = builder.Build();
 
@@ -286,6 +361,7 @@ try
     // --- Autenticação e Autorização ---
     app.UseAuthentication();
     app.UseAuthorization();
+    app.UseRateLimiter();
 
     // --- API Routes ---
     app.MapConversationEndpoints();
@@ -326,6 +402,15 @@ try
 
     // Logger de que a app está a correr
     Log.Information("Starting web application...");
+
+    static string GetRateLimitKey(HttpContext httpContext)
+    {
+        var subject = httpContext.User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        if (!string.IsNullOrWhiteSpace(subject))
+            return $"user:{subject}";
+
+        return $"ip:{httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
+    }
 
     app.Run();
 }

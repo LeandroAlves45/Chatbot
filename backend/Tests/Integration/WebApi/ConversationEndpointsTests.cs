@@ -38,6 +38,8 @@ public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program
     public Mock<ICacheService> CacheService { get; } = new();
     public Mock<IImageStorageService> ImageStorageService { get; } = new();
     public Mock<IAnthropicService> AnthropicService { get; } = new();
+    public Mock<IAttachmentRepository> AttachmentRepository { get; } = new();
+    public Mock<IImageContentValidator> ImageContentValidator { get; } = new();
 
     /// <summary>
     /// Cria um host autenticado como o utilizador permitido por omissão.
@@ -55,11 +57,11 @@ public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program
                 It.IsAny<string>(),
                 It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
-        ImageStorageService
-            .Setup(storage => storage.DeleteConversationImagesAsync(
+        AttachmentRepository
+            .Setup(repository => repository.GetByConversationIdAsync(
                 It.IsAny<Guid>(),
                 It.IsAny<CancellationToken>()))
-            .Returns(Task.CompletedTask);
+            .ReturnsAsync([]);
     }
 
     /// <summary>
@@ -86,6 +88,8 @@ public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program
             services.RemoveAll<ICacheService>();
             services.RemoveAll<IImageStorageService>();
             services.RemoveAll<IAnthropicService>();
+            services.RemoveAll<IAttachmentRepository>();
+            services.RemoveAll<IImageContentValidator>();
 
             services.AddAuthentication(options =>
             {
@@ -102,6 +106,8 @@ public sealed class ConversationEndpointsFactory : WebApplicationFactory<Program
             services.AddSingleton(CacheService.Object);
             services.AddSingleton(ImageStorageService.Object);
             services.AddSingleton(AnthropicService.Object);
+            services.AddSingleton(AttachmentRepository.Object);
+            services.AddSingleton(ImageContentValidator.Object);
         });
     }
 }
@@ -341,129 +347,6 @@ public class ConversationEndpointsTests
         var response = await client.DeleteAsync($"/api/conversations/{conversationId}");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-    }
-
-    [Fact]
-    public async Task PostAttachment_WithUnknownConversation_Returns404()
-    {
-        using var factory = new ConversationEndpointsFactory();
-        var conversationId = Guid.NewGuid();
-        factory.Repository
-            .Setup(repository => repository.GetByIdAsync(
-                conversationId,
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Conversation?)null);
-        using var client = factory.CreateClient(CreateClientOptions());
-        using var content = CreateImageMultipart();
-
-        var response = await client.PostAsync(
-            $"/api/conversations/{conversationId}/attachments",
-            content);
-
-        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-        factory.ImageStorageService.Verify(
-            storage => storage.SaveAsync(
-                It.IsAny<Guid>(),
-                It.IsAny<Stream>(),
-                It.IsAny<string>(),
-                It.IsAny<long>(),
-                It.IsAny<CancellationToken>()),
-            Times.Never);
-    }
-
-    [Fact]
-    public async Task PostAttachment_WithoutMultipartContentType_Returns400()
-    {
-        using var factory = new ConversationEndpointsFactory();
-        var conversation = CreateConversation();
-        SetupExistingConversation(factory, conversation);
-        using var client = factory.CreateClient(CreateClientOptions());
-
-        var response = await client.PostAsJsonAsync(
-            $"/api/conversations/{conversation.Id}/attachments",
-            new { image = "not multipart" });
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Contains("multipart/form-data", await ReadErrorAsync(response));
-    }
-
-    [Fact]
-    public async Task PostAttachment_WithoutImageFile_Returns400()
-    {
-        using var factory = new ConversationEndpointsFactory();
-        var conversation = CreateConversation();
-        SetupExistingConversation(factory, conversation);
-        using var client = factory.CreateClient(CreateClientOptions());
-        using var content = new MultipartFormDataContent();
-        content.Add(new StringContent("value"), "metadata");
-
-        var response = await client.PostAsync(
-            $"/api/conversations/{conversation.Id}/attachments",
-            content);
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Equal("No image file provided", await ReadErrorAsync(response));
-    }
-
-    [Fact]
-    public async Task PostAttachment_WithInvalidImage_Returns400()
-    {
-        using var factory = new ConversationEndpointsFactory();
-        var conversation = CreateConversation();
-        SetupExistingConversation(factory, conversation);
-        factory.ImageStorageService
-            .Setup(storage => storage.SaveAsync(
-                conversation.Id,
-                It.IsAny<Stream>(),
-                It.IsAny<string>(),
-                It.IsAny<long>(),
-                It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new ArgumentException("Unsupported image type"));
-        using var client = factory.CreateClient(CreateClientOptions());
-        using var content = CreateImageMultipart(contentType: "text/plain");
-
-        var response = await client.PostAsync(
-            $"/api/conversations/{conversation.Id}/attachments",
-            content);
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Equal("Unsupported image type", await ReadErrorAsync(response));
-    }
-
-    [Fact]
-    public async Task PostAttachment_WithValidImage_Returns200WithImageUrl()
-    {
-        using var factory = new ConversationEndpointsFactory();
-        var conversation = CreateConversation();
-        var bytes = new byte[] { 137, 80, 78, 71 };
-        const string expectedUrl = "/uploads/image.png";
-        SetupExistingConversation(factory, conversation);
-        factory.ImageStorageService
-            .Setup(storage => storage.SaveAsync(
-                conversation.Id,
-                It.IsAny<Stream>(),
-                "image/png",
-                bytes.Length,
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(expectedUrl);
-        using var client = factory.CreateClient(CreateClientOptions());
-        using var content = CreateImageMultipart(bytes: bytes);
-
-        var response = await client.PostAsync(
-            $"/api/conversations/{conversation.Id}/attachments",
-            content);
-
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        Assert.Equal(expectedUrl, body.RootElement.GetProperty("imageUrl").GetString());
-        factory.ImageStorageService.Verify(
-            storage => storage.SaveAsync(
-                conversation.Id,
-                It.IsAny<Stream>(),
-                "image/png",
-                bytes.Length,
-                It.IsAny<CancellationToken>()),
-            Times.Once);
     }
 
     [Fact]

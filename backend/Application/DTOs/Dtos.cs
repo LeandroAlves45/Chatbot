@@ -62,3 +62,23 @@ public record RenameConversationRequest(string Title);
 /// <param name="AttachmentId">Identificador usado no envio da mensagem.</param>
 /// <param name="ImageUrl">Endpoint autenticado usado apenas para apresentação.</param>
 public record UploadAttachmentResponse(Guid AttachmentId, string ImageUrl);
+
+/// <summary>
+/// Página cronológica de mensagens com cursor para carregar registos anteriores.
+/// </summary>
+/// <param name="Items">Mensagens da página em ordem cronológica.</param>
+/// <param name="NextBefore">Cursor da página anterior, ou null quando não existem mais mensagens.</param>
+public sealed record MessagePageResponse(
+    IReadOnlyList<MessageResponse> Items,
+    MessagePageCursor? NextBefore
+);
+
+/// <summary>
+/// Cursor estável composto pelos mesmos campos usados na ordenação da query.
+/// </summary>
+/// <param name="CreatedAt">Instante UTC da primeira mensagem visível na página atual.</param>
+/// <param name="Id">Identificador usado para desempatar mensagens com o mesmo instante.</param>
+public sealed record MessagePageCursor(
+    DateTime CreatedAt,
+    Guid Id
+);

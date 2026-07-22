@@ -4,215 +4,233 @@ using Application.UseCases;
 using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Xunit;
 
 namespace Tests.Unit.UseCases;
 
 /// <summary>
-/// Verifica a orquestração do caso de uso de apagar uma conversa.
+/// Verifica commit relacional, invalidação e limpeza externa na ordem segura.
 /// </summary>
-public class DeleteConversationUseCaseTests
+public sealed class DeleteConversationUseCaseTests
 {
-    private readonly Mock<IConversationRepository> mockRepo = new();
-    private readonly Mock<IUnitOfWork> mockUnitOfWork = new();
-    private readonly Mock<IImageStorageService> mockImageStorage = new();
-    private readonly Mock<ICacheService> mockCache = new();
+    private readonly Mock<IConversationRepository> _conversations = new();
+    private readonly Mock<IUnitOfWork> _unitOfWork = new();
+    private readonly Mock<IImageStorageService> _storage = new();
+    private readonly Mock<ICacheService> _cache = new();
+    private readonly Mock<IAttachmentRepository> _attachments = new();
 
-    /// <summary>
-    /// Cria o use case real com as fronteiras externas substituídas por mocks.
-    /// </summary>
-    private DeleteConversationUseCase CreateUseCase()
-    {
-        return new DeleteConversationUseCase(
-            mockRepo.Object,
-            mockUnitOfWork.Object,
-            mockImageStorage.Object,
-            mockCache.Object
-        );
-    }
-
-    /// <summary>
-    /// Cria uma conversa válida para os cenários de delete.
-    /// </summary>
-    private static Conversation CreateConversation()
-    {
-        return new Conversation
-        {
-            Id = Guid.NewGuid(),
-            UserId = Guid.NewGuid(),
-            Title = "Conversation to Delete",
-            Messages = [],
-            CreatedAt = DateTime.UtcNow.AddDays(-2),
-            UpdatedAt = DateTime.UtcNow.AddDays(-1)
-        };
-    }
+    private DeleteConversationUseCase CreateSubject() => new(
+        _conversations.Object,
+        _unitOfWork.Object,
+        _storage.Object,
+        _cache.Object,
+        _attachments.Object,
+        NullLogger<DeleteConversationUseCase>.Instance
+    );
 
     [Fact]
-    public async Task ExecuteAsync_WithExistingConversation_DeletesAndReturnsSuccess()
-    {
-        // Arrange
-        var conversation = CreateConversation();
-        var cancellationToken = new CancellationToken();
-        var deletedConversation = (Conversation?)null;
-
-        mockRepo
-            .Setup(repo => repo.GetByIdAsync(conversation.Id, cancellationToken))
-            .ReturnsAsync(conversation);
-
-        mockRepo
-            .Setup(repo => repo.DeleteAsync(conversation, cancellationToken))
-            .Callback<Conversation, CancellationToken>(
-                (value, _) => deletedConversation = value
-            )
-            .Returns(Task.CompletedTask);
-
-        mockUnitOfWork
-            .Setup(unitOfWork => unitOfWork.SaveChangesAsync(cancellationToken))
-            .ReturnsAsync(1);
-
-        // Sem isto, o mock devolve Task incompleta (default) e o teste bloqueia/lança
-        mockImageStorage
-            .Setup(storage => storage.DeleteConversationImagesAsync(
-                conversation.Id,
-                It.IsAny<CancellationToken>())
-            )
-            .Returns(Task.CompletedTask);
-
-        var useCase = CreateUseCase();
-
-        // Act
-        var result = await useCase.ExecuteAsync(
-            conversation.Id,
-            cancellationToken
-        );
-
-        // Assert
-        Assert.Equal(
-            (true, conversation),
-            (result.IsSuccess, deletedConversation)
-        );
-
-        // Limpeza de imagens e invalidação de cache, nesta ordem lógica
-        mockImageStorage.Verify(
-            storage => storage.DeleteConversationImagesAsync(
-                conversation.Id,
-                It.IsAny<CancellationToken>()),
-            Times.Once
-        );
-
-        mockCache.Verify(
-            cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
-            Times.Once
-        );
-
-        mockCache.Verify(
-            cache => cache.RemoveAsync(CacheKeys.ConversationsMessages(conversation.Id), It.IsAny<CancellationToken>()),
-            Times.Once
-        );
-    }
-
-    [Fact]
-    public async Task ExecuteAsync_WithNonExistingConversation_ReturnsFailure()
+    public async Task ExecuteAsync_WhenConversationDoesNotExist_ReturnsNotFound()
     {
         // Arrange
         var conversationId = Guid.NewGuid();
-        var cancellationToken = new CancellationToken();
-
-        mockRepo
-            .Setup(repo => repo.GetByIdAsync(conversationId, cancellationToken))
+        _conversations
+            .Setup(repo => repo.GetByIdAsync(conversationId, default))
             .ReturnsAsync((Conversation?)null);
 
-        var useCase = CreateUseCase();
-
         // Act
-        var result = await useCase.ExecuteAsync(conversationId, cancellationToken);
+        var result = await CreateSubject().ExecuteAsync(conversationId);
 
         // Assert
-        Assert.Equal(
-            (false, "Conversation not found"),
-            (result.IsSuccess, result.ErrorMessage)
-        );
-
-        // Conversa inexistente não deve tocar no file system nem no cache
-        mockImageStorage.Verify(
-            storage => storage.DeleteConversationImagesAsync(
-                It.IsAny<Guid>(),
-                It.IsAny<CancellationToken>()),
-            Times.Never
-        );
-        mockCache.Verify(
-            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
-            Times.Never
-        );
+        Assert.Equal("conversation_not_found", result.Error?.Code);
     }
 
     [Fact]
-    public async Task ExecuteAsync_WithExistingConversation_CallsUnitOfWorkSaveChangesAsync()
+    public async Task ExecuteAsync_WhenConversationDoesNotExist_DoesNotReadAttachments()
+    {
+        // Arrange
+        var conversationId = Guid.NewGuid();
+        _conversations
+            .Setup(repo => repo.GetByIdAsync(conversationId, default))
+            .ReturnsAsync((Conversation?)null);
+
+        // Act
+        await CreateSubject().ExecuteAsync(conversationId);
+
+        // Assert
+        _attachments.Verify(
+            repo => repo.GetByConversationIdAsync(
+                It.IsAny<Guid>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WhenConversationExists_DeletesTrackedEntity()
     {
         // Arrange
         var conversation = CreateConversation();
-        var cancellationToken = new CancellationToken();
-
-        mockRepo
-            .Setup(repo => repo.GetByIdAsync(conversation.Id, cancellationToken))
-            .ReturnsAsync(conversation);
-
-        mockRepo
-            .Setup(repo => repo.DeleteAsync(conversation, cancellationToken))
-            .Returns(Task.CompletedTask);
-
-        mockImageStorage
-            .Setup(storage => storage.DeleteConversationImagesAsync(
-                conversation.Id,
-                It.IsAny<CancellationToken>())
-            )
-            .Returns(Task.CompletedTask);
-
-        var useCase = CreateUseCase();
+        SetupSuccessfulConversation(conversation, []);
 
         // Act
-        await useCase.ExecuteAsync(conversation.Id, cancellationToken);
+        await CreateSubject().ExecuteAsync(conversation.Id);
 
         // Assert
-        mockUnitOfWork.Verify(
-            unitOfWork => unitOfWork.SaveChangesAsync(cancellationToken),
-            Times.Once()
-        );
+        _conversations.Verify(
+            repo => repo.DeleteAsync(conversation, default),
+            Times.Once);
     }
 
     [Fact]
-    public async Task ExecuteAsync_WhenSaveFails_ShouldNotDeleteImagesOrInvalidateCache()
+    public async Task ExecuteAsync_WhenCommitFails_DoesNotDeleteStorageObjects()
     {
+        // Arrange
         var conversation = CreateConversation();
-        mockRepo
-            .Setup(repo => repo.GetByIdAsync(conversation.Id, It.IsAny<CancellationToken>()))
+        var attachment = CreateAttachment(conversation.Id);
+        _conversations
+            .Setup(repo => repo.GetByIdAsync(conversation.Id, default))
             .ReturnsAsync(conversation);
-
-        mockRepo
-            .Setup(repo => repo.DeleteAsync(conversation, It.IsAny<CancellationToken>()))
+        _attachments
+            .Setup(repo => repo.GetByConversationIdAsync(conversation.Id, default))
+            .ReturnsAsync([attachment]);
+        _conversations
+            .Setup(repo => repo.DeleteAsync(conversation, default))
             .Returns(Task.CompletedTask);
+        _unitOfWork
+            .Setup(uow => uow.SaveChangesAsync(default))
+            .ThrowsAsync(new DbUpdateException("Commit failed"));
 
-        mockUnitOfWork
-            .Setup(uow => uow.SaveChangesAsync(It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new DbUpdateException("Persistence failed"));
+        // Act
+        await Assert.ThrowsAsync<DbUpdateException>(() =>
+            CreateSubject().ExecuteAsync(conversation.Id));
 
-        var useCase = CreateUseCase();
-
-        await Assert.ThrowsAsync<DbUpdateException>(
-            () => useCase.ExecuteAsync(conversation.Id)
-        );
-
-        mockImageStorage.Verify(
-            storage => storage.DeleteConversationImagesAsync(
-                It.IsAny<Guid>(),
+        // Assert
+        _storage.Verify(
+            service => service.DeleteAsync(
+                It.IsAny<string>(),
                 It.IsAny<CancellationToken>()),
-            Times.Never
-        );
-        mockCache.Verify(
-            cache => cache.RemoveAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
-            Times.Never
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_AfterCommit_DeletesEachStoragePathWithIndependentToken()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var first = CreateAttachment(conversation.Id);
+        var second = CreateAttachment(conversation.Id);
+        SetupSuccessfulConversation(conversation, [first, second]);
+
+        // Act
+        await CreateSubject().ExecuteAsync(conversation.Id);
+
+        // Assert
+        _storage.Verify(
+            service => service.DeleteAsync(
+                It.Is<string>(path => path == first.StoragePath
+                || path == second.StoragePath),
+                CancellationToken.None),
+            Times.Exactly(2));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WhenStorageCleanupFails_ReturnsCommittedSuccess()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var attachment = CreateAttachment(conversation.Id);
+        SetupSuccessfulConversation(conversation, [attachment]);
+        _storage
+            .Setup(service => service.DeleteAsync(
+                attachment.StoragePath,
+                CancellationToken.None))
+            .ThrowsAsync(new HttpRequestException("Storage unavailable"));
+
+        // Act
+        var result = await CreateSubject().ExecuteAsync(conversation.Id);
+
+        // Assert
+        Assert.True(result.IsSuccess);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_AfterCommit_InvalidatesBothCacheKeysWithIndependentToken()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        SetupSuccessfulConversation(conversation, []);
+
+        // Act
+        await CreateSubject().ExecuteAsync(conversation.Id);
+
+        // Assert
+        Assert.Collection(
+            _cache.Invocations,
+            invocation => Assert.Equal(
+                new object?[]
+                {
+                    CacheKeys.ConversationsMessages(conversation.Id),
+                    CancellationToken.None
+                },
+                invocation.Arguments
+            ),
+            invocation => Assert.Equal(
+                new object?[]
+                {
+                    CacheKeys.ConversationsList(conversation.Id),
+                    CancellationToken.None
+                },
+                invocation.Arguments
+            )
         );
     }
+
+    private void SetupSuccessfulConversation(
+        Conversation conversation,
+        IReadOnlyList<Attachment> attachments)
+    {
+        _conversations
+            .Setup(repo => repo.GetByIdAsync(conversation.Id, default))
+            .ReturnsAsync(conversation);
+        _attachments
+            .Setup(repo => repo.GetByConversationIdAsync(conversation.Id, default))
+            .ReturnsAsync(attachments);
+        _conversations
+            .Setup(repo => repo.DeleteAsync(conversation, default))
+            .Returns(Task.CompletedTask);
+        _unitOfWork
+            .Setup(uow => uow.SaveChangesAsync(default))
+            .Returns(1);
+        _cache
+            .Setup(service => service.RemoveAsync(
+                It.IsAny<string>(),
+                CancellationToken.None
+            ))
+            .Returns(Task.CompletedTask);
+        _storage
+            .Setup(service => service.DeleteAsync(
+                It.IsAny<string>(),
+                CancellationToken.None
+            ))
+            .Returns(Task.CompletedTask);
+    }
+
+    private static Conversation CreateConversation() => new()
+    {
+        Id = Guid.NewGuid(),
+        UserId = Guid.NewGuid(),
+        Title = "Test Conversation",
+        CreatedAt = DateTime.UtcNow.AddDays(-1),
+        UpdatedAt = DateTime.UtcNow
+    };
+
+    private static Attachment CreateAttachment(Guid conversationId) => new()
+    {
+        Id = Guid.NewGuid(),
+        ConversationId = conversationId,
+        StoragePath = $"{conversationId:N}/{Guid.NewGuid():N}.png",
+        ContentType = "image/png",
+        SizeInBytes = 4,
+        CreatedAt = DateTime.UtcNow
+    };
 }

@@ -168,4 +168,63 @@ public class ConversationTests
         // Assert
         Assert.Equal("Trimmed Title", conversation.Title);
     }
+
+    [Fact]
+    public void AddMessage_WithAssistantAttachment_ThrowsArgumentException()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+
+        // Act
+        var exception = Assert.Throws<ArgumentException>(() =>
+            conversation.AddMessage("assistant", "Response", Guid.NewGuid())
+        );
+
+        // Assert
+        Assert.Equal("Assistant messages cannot contain attachments.", exception.Message);
+    }
+
+    [Fact]
+    public void AddMessage_WithEmptyAttachmentId_ThrowsArgumentException()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+
+        // Act
+        var exception = Assert.Throws<ArgumentException>(() =>
+            conversation.AddMessage("user", "Question", Guid.Empty)
+        );
+
+        // Assert
+        Assert.Equal("Attachment identifier cannot be empty.", exception.Message);
+    }
+
+    [Fact]
+    public void AddMessage_WithNullContent_ThrowsArgumentNullException()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+
+        // Act & Assert
+        Assert.Throws<ArgumentNullException>(() =>
+            conversation.AddMessage("user", null!, Guid.NewGuid())
+        );
+    }
+
+    [Fact]
+    public void AddMessage_WithAttachmentAndEmptyContent_AddsUserMessage()
+    {
+        // Arrange
+        var conversation = CreateConversation();
+        var attachmentId = Guid.NewGuid();
+
+        // Act
+        var message = conversation.AddMessage("user", string.Empty, attachmentId);
+
+        // Assert
+        Assert.Equal(
+            (string.Empty, attachmentId, "user"),
+            (message.Content, message.AttachmentId, message.Role)
+        );
+    }
 }

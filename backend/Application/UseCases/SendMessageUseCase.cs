@@ -1,10 +1,10 @@
+using System.Runtime.CompilerServices;
+using System.Text;
 using Application.Abstractions;
 using Application.Common;
 using Application.DTOs;
 using Domain.Entities;
 using Domain.Interfaces;
-using System.Runtime.CompilerServices;
-using System.Text;
 using Microsoft.Extensions.Logging;
 
 namespace Application.UseCases;
@@ -22,9 +22,6 @@ public class SendMessageUseCase
     private readonly IAttachmentRepository _attachmentRepository;
     private readonly ILogger<SendMessageUseCase> _logger;
 
-    /// <summary>
-    /// Injeta os repositórios e serviços via DI
-    /// </summary>
     public SendMessageUseCase(
         IConversationRepository conversationRepository,
         IAnthropicService anthropicService,
@@ -53,8 +50,10 @@ public class SendMessageUseCase
     )
     {
 
-        // Verifica se a conversa existe
-        var conversation = await _conversationRepository.GetByIdWithMessagesAsync(conversationId, cancellationToken);
+        var conversation = await _conversationRepository.GetByIdWithMessagesAsync(
+            conversationId,
+            cancellationToken
+        );
 
         if (conversation is null)
         {
@@ -71,22 +70,16 @@ public class SendMessageUseCase
                 cancellationToken);
 
             if (attachment is null)
-                //Uma resposta uniforme não revela se o ID pertence a outra conversa
                 return Result<StreamPreparation>.Failure(ApplicationErrors.AttachmentNotFound);
         }
 
-        // Regra de negócio: Adiciona a mensagem do utilizador e retém a referência da entidade criada
         var userMessage = conversation.AddMessage("user", request.Content, attachment?.Id);
 
         // A navegação é necessária para o pedido multimodal desta mesma operação.
         userMessage.Attachment = attachment;
 
-        // Persiste JÁ a mensagem do utilizador —> garante que a mensagem não se perde se o streaming falhar depois
         await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-        // A escrita já foi confirmada. A invalidação não deve ser abandonada
-        // apenas porque o cliente deixou de aguardar pela resposta.
-        await InvalidateConversationReadsAsync(conversationId, cancellationToken);
+        await InvalidateConversationListAsync();
 
         return Result<StreamPreparation>.Success(
             new StreamPreparation(
@@ -106,20 +99,16 @@ public class SendMessageUseCase
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
-        var orderedHistory = preparation.Conversation.Messages
-            .OrderBy(message => message.CreatedAt)
-            .ThenBy(message => message.Id)
-            .ToList();
+        var orderedHistory = ConversationContextPolicy.SelectRecent(
+            preparation.Conversation.Messages
+        );
 
         var accumulatedContent = new StringBuilder();
 
-        // SafelyStream: o C# não permite "yield return"
-        // dentro de um try/catch que tenha catch — só dentro de try/finally.
-        // Como StreamClaudeAsync pode lançar exceção a meio da iteração,
-        // envolvemos cada chunk num pequeno wrapper que apanha a exceção e
-        // transforma-a num "sinal de falha" dentro da própria sequência,
-        // em vez de deixar a exceção atravessar este método onde há yield.
-        await foreach (var item in SafelyStream(preparation.Conversation.Id, orderedHistory, cancellationToken))
+        await foreach (var item in SafelyStream(
+            preparation.Conversation.Id,
+            orderedHistory,
+            cancellationToken))
         {
             if (item.Error is not null)
             {
@@ -145,7 +134,6 @@ public class SendMessageUseCase
             yield break;
         }
 
-        // Chegou aqui só se o streaming terminou sem erro (não passou pelo "yield break" acima)
         var assistantMessage = preparation.Conversation.AddMessage(
             "assistant",
             assistantContent,
@@ -154,12 +142,7 @@ public class SendMessageUseCase
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        // A segunda escrita volta a alterar as mensagens e o UpdatedAt.
-        // A invalidação tem de acontecer antes de emitir o evento terminal.
-        await InvalidateConversationReadsAsync(
-            preparation.Conversation.Id,
-            cancellationToken
-        );
+        await InvalidateConversationListAsync();
 
         yield return StreamEvent<SendMessageResponse>.Done(
             new SendMessageResponse(
@@ -169,12 +152,8 @@ public class SendMessageUseCase
         );
     }
 
-    // ─────────────────────────────────────────────
-    // Helpers privados do módulo
-    // ─────────────────────────────────────────────
-
     /// <summary>
-    ///  Converte falhas inesperadas do fornecedor num resultado seguro do stream,
+    /// Converte falhas inesperadas do fornecedor num resultado seguro do stream,
     /// preservando o cancelamento cooperativo como cancelamento real.
     /// </summary>
     private async IAsyncEnumerable<ChunkOrError> SafelyStream(
@@ -183,8 +162,6 @@ public class SendMessageUseCase
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
-        // O enumerator do SDK detém a resposta HTTP/stream subjacente e tem de ser
-        // libertado mesmo em erro, cancelamento ou yield break.
         await using var enumerator = _anthropicService
             .StreamClaudeAsync(messages, cancellationToken)
             .GetAsyncEnumerator(cancellationToken);
@@ -201,8 +178,6 @@ public class SendMessageUseCase
             catch (OperationCanceledException)
                 when (cancellationToken.IsCancellationRequested)
             {
-                // O método exterior não pode interpretar cancelamento
-                // como conclusão bem-sucedida do streaming.
                 throw;
             }
             catch (Exception exception)
@@ -213,7 +188,6 @@ public class SendMessageUseCase
                     conversationId
                 );
 
-                // Detalhes internos do SDK não podem atravessar a boundary.
                 error = ApplicationErrors.UpstreamFailure;
                 hasNext = false;
             }
@@ -231,44 +205,32 @@ public class SendMessageUseCase
         }
     }
 
-    /// <summary>
-    /// Invalida as projeções de leitura alteradas pela persistência de mensagens.
-    /// </summary>
-    private async Task InvalidateConversationReadsAsync(Guid conversationId, CancellationToken cancellationToken = default)
-    {
-        await _cacheService.RemoveAsync(CacheKeys.ConversationsMessages(conversationId), CancellationToken.None);
-        await _cacheService.RemoveAsync(CacheKeys.ConversationsList, CancellationToken.None);
-    }
+    private Task InvalidateConversationListAsync() =>
+        _cacheService.RemoveAsync(
+            CacheKeys.ConversationsList,
+            CancellationToken.None
+        );
 
     /// <summary>
-    /// Resultado da fase de preparação: a conversa (já com a mensagem do utilizador
-    /// adicionada e persistida) e a entidade da mensagem do utilizador, para
-    /// construir o DTO final depois do streaming terminar.
+    /// Estado persistido necessário para iniciar o streaming sem repetir a preparação.
     /// </summary>
+    /// <param name="Conversation">Conversa tracked com o histórico carregado.</param>
+    /// <param name="UserMessageEntity">Mensagem do utilizador já persistida.</param>
+    /// <param name="PersistedUserMessage">Representação pública usada em eventos de erro.</param>
     public sealed record StreamPreparation(
         Conversation Conversation,
         Message UserMessageEntity,
         MessageResponse PersistedUserMessage
     );
 
-    /// <summary>
-    /// Tipo interno privado do use case: representa um chunk de texto bem-sucedido
-    /// ou um sinal de erro, nunca ambos. Existe só para permitir o padrão SafelyStream
-    /// </summary>
     private sealed record ChunkOrError(
         string? Text,
         Error? Error
     )
     {
-        /// <summary>
-        /// Cria um chunk de texto bem-sucedido.
-        /// </summary>
         public static ChunkOrError Success(string text) =>
             new(text, null);
 
-        /// <summary>
-        /// Cria um sinal de erro.
-        /// </summary>
         public static ChunkOrError Failure(Error error) =>
             new(null, error);
     }

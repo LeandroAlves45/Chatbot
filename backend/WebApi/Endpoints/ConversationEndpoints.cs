@@ -1,10 +1,13 @@
+using System.Net.ServerSentEvents;
+using System.Runtime.CompilerServices;
+using Application.Abstractions;
 using Application.Common;
 using Application.DTOs;
 using Application.UseCases;
+using Domain.Constants;
 using Domain.Interfaces;
 using WebApi.Filters;
-using System.Net.ServerSentEvents;
-using System.Runtime.CompilerServices;
+using WebApi.RateLimiting;
 
 namespace WebApi.Endpoints;
 
@@ -20,9 +23,8 @@ public static class ConversationEndpoints
     {
         var group = app
             .MapGroup("/api/conversations")
-            .RequireAuthorization("AllowedUser"); // Os endpoints de conversas requerem autenticação
+            .RequireAuthorization("AllowedUser");
 
-        // POST /api/conversations
         group.MapPost("/", async (
             CreateConversationRequest request,
             CreateConversationUseCase useCase,
@@ -35,7 +37,6 @@ public static class ConversationEndpoints
         })
         .AddEndpointFilter<ValidationFilter<CreateConversationRequest>>();
 
-        // GET /api/conversations
         group.MapGet("/", async (
             GetConversationsUseCase useCase,
             CancellationToken cancellationToken) =>
@@ -46,7 +47,6 @@ public static class ConversationEndpoints
                 : result.Error.ToHttpProblem();
         });
 
-        // GET /api/conversations/{id}/attachments/{attachmentId}
         group.MapGet("/{id:guid}/attachments/{attachmentId:guid}", async (
             Guid id,
             Guid attachmentId,
@@ -62,7 +62,7 @@ public static class ConversationEndpoints
             if (!result.IsSuccess)
                 return result.Error.ToHttpProblem();
 
-            // O contéudo é privado e não pode ser reutilizado por caches partilhados.
+            // O conteúdo privado não pode ser reutilizado por caches partilhados.
             httpContext.Response.Headers.CacheControl = "private, no-store";
 
             return Results.File(
@@ -71,44 +71,83 @@ public static class ConversationEndpoints
                 enableRangeProcessing: false);
         });
 
-        // GET /api/conversations/{id}/messages
         group.MapGet("/{id:guid}/messages", async (
             Guid id,
+            DateTimeOffset? beforeCreatedAt,
+            Guid? beforeId,
+            int? take,
             GetMessagesUseCase useCase,
             CancellationToken cancellationToken) =>
         {
-            var result = await useCase.ExecuteAsync(id, cancellationToken);
+            if (beforeCreatedAt.HasValue != beforeId.HasValue)
+            {
+                return Results.Problem(
+                    statusCode: StatusCodes.Status400BadRequest,
+                    title: "invalid_pagination_cursor",
+                    detail: "beforeCreatedAt and beforeId must be provided together"
+                );
+            }
+
+            var before = beforeCreatedAt.HasValue
+                ? new MessagePageCursor(
+                    beforeCreatedAt.Value.UtcDateTime,
+                    beforeId!.Value
+                )
+                : null;
+
+            var result = await useCase.ExecuteAsync(
+                id,
+                before,
+                take ?? GetMessagesUseCase.DefaultPageSize,
+                cancellationToken);
+
             return result.IsSuccess
                 ? Results.Ok(result.Value)
                 : result.Error.ToHttpProblem();
         });
 
-        // POST /api/conversations/{id}/messages
         group.MapPost("/{id:guid}/messages", async (
             Guid id,
             SendMessageRequest request,
             SendMessageUseCase useCase,
+            IStreamingConcurrencyGate concurrencyGate,
             HttpContext httpContext,
             CancellationToken cancellationToken) =>
         {
-            // Fase 1: preparação. Ainda é JSON normal — se falhar, devolvemos
-            // 404 como sempre, SEM termos escrito nenhum header de streaming ainda.
-            var preparationResult = await useCase.PrepareAsync(id, request, cancellationToken);
-
-            if (!preparationResult.IsSuccess)
+            var lease = concurrencyGate.TryAcquire();
+            if (lease is null)
             {
-                return preparationResult.Error.ToHttpProblem();
+                return Results.Problem(
+                    statusCode: StatusCodes.Status429TooManyRequests,
+                    title: "stream_concurrency_exceeded",
+                    detail: "Another response is already being generated"
+                );
             }
 
-            var preparation = preparationResult.Value;
+            SendMessageUseCase.StreamPreparation preparation;
 
-            var persistedUserMessage = MessageResponseMapper.ToResponse(
-                preparation.UserMessageEntity
-            );
+            try
+            {
+                var preparationResult = await useCase.PrepareAsync(
+                    id,
+                    request,
+                    cancellationToken
+                );
 
-            // Fase 2: a partir daqui, sabemos que vamos streamar.
-            // O result nativo define Content-Type, cache headers, buffering e flush.
-            // "no" significa que evita buffering em proxies que o reconheçam.
+                if (!preparationResult.IsSuccess)
+                {
+                    await lease.DisposeAsync();
+                    return preparationResult.Error.ToHttpProblem();
+                }
+
+                preparation = preparationResult.Value;
+            }
+            catch
+            {
+                await lease.DisposeAsync();
+                throw;
+            }
+
             httpContext.Response.Headers["X-Accel-Buffering"] = "no";
 
             var sseEvents = ToSseStreamAsync(
@@ -116,15 +155,16 @@ public static class ConversationEndpoints
                     preparation,
                     cancellationToken
                 ),
-                persistedUserMessage,
+                preparation.PersistedUserMessage,
+                lease,
                 cancellationToken
             );
 
             return TypedResults.ServerSentEvents(sseEvents);
         })
-        .AddEndpointFilter<ValidationFilter<SendMessageRequest>>();
+        .AddEndpointFilter<ValidationFilter<SendMessageRequest>>()
+        .RequireRateLimiting(RateLimitPolicies.Anthropic);
 
-        // PATCH /api/conversations/{id}
         group.MapPatch("/{id:guid}", async (
             Guid id,
             RenameConversationRequest request,
@@ -140,7 +180,6 @@ public static class ConversationEndpoints
         })
         .AddEndpointFilter<ValidationFilter<RenameConversationRequest>>();
 
-        // POST /api/conversations/{id}/attachments
         group.MapPost("/{id:guid}/attachments", async (
             Guid id,
             HttpRequest request,
@@ -155,15 +194,39 @@ public static class ConversationEndpoints
                 });
             }
 
+            const long MultipartOverheadAllowance = 1 * 1024 * 1024;
+
+            var maximumMultipartLength =
+                ImageAttachmentRules.MaxSizeInBytes + MultipartOverheadAllowance;
+
+            if (request.ContentLength > maximumMultipartLength)
+            {
+                return Results.Problem(
+                    statusCode: StatusCodes.Status413PayloadTooLarge,
+                    title: "attachment_too_large",
+                    detail: "Image file is too large."
+                );
+            }
+
             var form = await request.ReadFormAsync(cancellationToken);
-            var file = form.Files.GetFile("image");
+            var file = form.Files.GetFile("file");
 
             if (file is null || file.Length == 0)
             {
-                return Results.BadRequest(new
-                {
-                    error = "No image file provided"
-                });
+                return Results.Problem(
+                    statusCode: StatusCodes.Status400BadRequest,
+                    title: "attachment_file_required",
+                    detail: "A non-empty image file is required."
+                );
+            }
+
+            if (file.Length > ImageAttachmentRules.MaxSizeInBytes)
+            {
+                return Results.Problem(
+                    statusCode: StatusCodes.Status413PayloadTooLarge,
+                    title: "attachment_too_large",
+                    detail: "Image file is too large."
+                );
             }
 
             await using var source = file.OpenReadStream();
@@ -178,10 +241,9 @@ public static class ConversationEndpoints
             return result.IsSuccess
                 ? Results.Ok(result.Value)
                 : result.Error.ToHttpProblem();
-        });
+        })
+        .RequireRateLimiting(RateLimitPolicies.Attachments);
 
-
-        // DELETE /api/conversations/{id}
         group.MapDelete("/{id:guid}", async (
             Guid id,
             DeleteConversationUseCase useCase,
@@ -197,27 +259,27 @@ public static class ConversationEndpoints
     }
 
     /// <summary>
-    /// Converte a sequência da Application numa sequência de itens SSE nativos.
-    /// O tipo object permite que chunk, done e error tenham payloads JSON diferentes,
-    /// mantendo uma única sequência IAsyncEnumerable<SseItem<object>>.
+    /// Mantém o lease durante a enumeração SSE e liberta-o em qualquer terminação.
     /// </summary>
     private static async IAsyncEnumerable<SseItem<object>> ToSseStreamAsync(
         IAsyncEnumerable<StreamEvent<SendMessageResponse>> events,
         MessageResponse persistedUserMessage,
+        IAsyncDisposable lease,
         [EnumeratorCancellation] CancellationToken cancellationToken
     )
     {
-        await foreach (var streamEvent in events.WithCancellation(cancellationToken))
+        await using (lease)
         {
-            var (eventName, payload) = ToSseItem(streamEvent, persistedUserMessage);
-            yield return new SseItem<object>(payload, eventName);
+            await foreach (var streamEvent in events.WithCancellation(cancellationToken))
+            {
+                var (eventName, payload) = ToSseItem(streamEvent, persistedUserMessage);
+                yield return new SseItem<object>(payload, eventName);
+            }
         }
     }
 
     /// <summary>
-    /// Traduz um StreamEvent da Application layer no par (nome do evento SSE, payload a serializar).
-    /// Fronteira explícita entre "conceito de domínio" (StreamEvent) e "conceito de transporte" (SSE) —
-    /// é só aqui, na WebApi, que sabemos que "Chunk" se chama "chunk" no protocolo SSE.
+    /// Traduz eventos da Application para o contrato de transporte SSE da WebApi.
     /// </summary>
     private static (string EventName, object Payload) ToSseItem(
         StreamEvent<SendMessageResponse> streamEvent,
