@@ -6,7 +6,7 @@
 
 import { create } from 'zustand'
 import { api, ApiError, StreamInterruptedError } from '@/services/api'
-import type { ConversationResponse, MessageResponse } from '@/types/api'
+import type { ConversationResponse, MessageResponse, MessagePageCursor } from '@/types/api'
 
 /**
  * Variável privada do store para guardar o controller de streaming ativo.
@@ -22,6 +22,8 @@ function createInitialState() {
     activeConversationId: null,
     messages: [],
     pendingImage: null,
+    nextMessagesBefore: null,
+    isLoadingPreviousMessages: false,
     isUploadingImage: false,
     isLoadingConversations: false,
     isLoadingMessages: false,
@@ -39,6 +41,8 @@ export interface ChatState {
   activeConversationId: string | null
   messages: MessageResponse[]
   pendingImage: File | null
+  nextMessagesBefore: MessagePageCursor | null
+  isLoadingPreviousMessages: boolean
   isUploadingImage: boolean
   isLoadingConversations: boolean
   isLoadingMessages: boolean
@@ -54,6 +58,7 @@ export interface ChatState {
   renameConversation: (id: string, title: string) => Promise<void>
   deleteConversation: (id: string) => Promise<void>
   setPendingImage: (file: File | null) => void
+  loadPreviousMessages: () => Promise<void>
   clearError: () => void
   reset: () => void
 }
@@ -77,6 +82,37 @@ export const useChatStore = create<ChatState>((set, get) => ({
   },
 
   /**
+   * Prepend de uma página anterior sem alterar a conversa ativa.
+   */
+  loadPreviousMessages: async () => {
+    const conversationId = get().activeConversationId
+    const before = get().nextMessagesBefore
+
+    if (!conversationId || !before || get().isLoadingPreviousMessages) return
+
+    set({ isLoadingPreviousMessages: true })
+
+    try {
+      const page = await api.getMessages(conversationId, before)
+
+      if (get().activeConversationId === conversationId) {
+        set((state) => ({
+          messages: [...page.items, ...state.messages],
+          nextMessagesBefore: page.nextBefore,
+          isLoadingPreviousMessages: false,
+        }))
+      }
+    } catch (error) {
+      if (get().activeConversationId === conversationId) {
+        set({
+          error: toErrorMessage(error),
+          isLoadingPreviousMessages: false,
+        })
+      }
+    }
+  },
+
+  /**
    * Ativa uma conversa e carrega as suas mensagens
    */
   selectConversation: async (id: string) => {
@@ -88,16 +124,27 @@ export const useChatStore = create<ChatState>((set, get) => ({
     activeStreamController = null
 
     // Limpa as mensagens senão o utilizador vê as mensagens da conversa anterior durante o fetch
-    set({ activeConversationId: id, messages: [], isLoadingMessages: true, error: null })
+    set({
+      activeConversationId: id,
+      messages: [],
+      nextMessagesBefore: null,
+      isLoadingPreviousMessages: false,
+      isLoadingMessages: true,
+      error: null,
+    })
     try {
-      const messages = await api.getMessages(id)
+      const page = await api.getMessages(id)
       // guarda: se o utilizador clicou em outra conversa entretanto esta conversa fica obsoleta
       if (get().activeConversationId === id) {
-        set({ messages, isLoadingMessages: false })
+        set({
+          messages: page.items,
+          nextMessagesBefore: page.nextBefore,
+          isLoadingMessages: false,
+        })
       }
-    } catch (err) {
+    } catch (error) {
       if (get().activeConversationId === id) {
-        set({ error: toErrorMessage(err), isLoadingMessages: false })
+        set({ error: toErrorMessage(error), isLoadingMessages: false })
       }
     }
   },
@@ -149,18 +196,16 @@ export const useChatStore = create<ChatState>((set, get) => ({
     if (!conversationId || get().isSending) return
 
     const imageToSend = get().pendingImage
+    let attachmentId: string | null = null
     let imageUrl: string | null = null
 
     if (imageToSend !== null) {
       set({ isUploadingImage: true })
+
       try {
-        const result = await api.uploadImage(conversationId, imageToSend)
-        imageUrl = result.imageUrl
-      } catch (err) {
-        set({ isUploadingImage: false, error: toErrorMessage(err) })
-        // Sem imagem enviada, não faz sentido continuar para o sendMessageStream ->
-        // falha cedo e visivelmente
-        throw err
+        const uploaded = await api.uploadImage(conversationId, imageToSend)
+        attachmentId = uploaded.attachmentId
+        imageUrl = uploaded.imageUrl
       } finally {
         set({ isUploadingImage: false, pendingImage: null })
       }
@@ -194,22 +239,54 @@ export const useChatStore = create<ChatState>((set, get) => ({
     const controller = new AbortController()
     activeStreamController = controller
 
+    let pendingText = ''
+    let animationFrameId: number | null = null
+
+    /**
+     * Aplica os chunks acumulados no máximo uma vez por frame
+     */
+    function flushPendingText(): void {
+      animationFrameId = null
+
+      if (pendingText.length === 0) return
+
+      const text = pendingText
+      pendingText = ''
+
+      set((state) => ({
+        messages: state.messages.map((message) =>
+          message.id === assistantDraftId
+            ? { ...message, content: message.content + text }
+            : message
+        ),
+      }))
+    }
+
+    function cancelPendingFrame(): void {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId)
+        animationFrameId = null
+      }
+      pendingText = ''
+    }
+
     try {
       await api.sendMessageStream(
         conversationId,
-        { content, imageUrl },
+        { content, attachmentId: null },
         {
           onChunk: (text) => {
             // Guard: se entretanto o utilizador mudou de conversa, ignora chunks tardios
             if (get().activeConversationId !== conversationId) return
-            set((state) => ({
-              messages: state.messages.map((m) =>
-                m.id === assistantDraftId ? { ...m, content: m.content + text } : m
-              ),
-            }))
+
+            pendingText += text
+            if (animationFrameId === null) {
+              animationFrameId = requestAnimationFrame(flushPendingText)
+            }
           },
 
           onDone: (response) => {
+            cancelPendingFrame()
             if (get().activeConversationId !== conversationId) {
               // Mudou de conversa a meio -> só reordena a sidebar, não mexe em 'messages'
               set((state) => ({
@@ -233,6 +310,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
           },
 
           onError: (message, persistedUserMessage) => {
+            cancelPendingFrame()
             // 'message' já chega em português da camada services/api.
             // Não lança: api.sendMessageStream resolve normalmente depois de
             // chamar onError, por isso o rollback é feito aqui, não no catch.
@@ -263,6 +341,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
         controller.signal
       )
     } catch (err) {
+      cancelPendingFrame()
       // Mudar de conversa cancela o stream de forma esperada; não mostra erro
       // nem repõe no input o texto de uma conversa que deixou de estar ativa.
       if (err instanceof DOMException && err.name === 'AbortError') {
@@ -284,7 +363,8 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
           if (get().activeConversationId === conversationId) {
             set((state) => ({
-              messages: persistedMessages,
+              messages: persistedMessages.items,
+              nextMessagesBefore: persistedMessages.nextBefore,
               conversations: moveToTop(state.conversations, conversationId),
               isSending: false,
               error: err.message,
@@ -293,8 +373,8 @@ export const useChatStore = create<ChatState>((set, get) => ({
         } catch {
           if (get().activeConversationId === conversationId) {
             set((state) => ({
-              // O HTTP 200 confirma a persistência. Preservar a mensagem otimista
-              // evita restaurar o input e duplicar o envio se a reconciliação falhar.
+              // A mensagem do utilizador pode já estar persistida.
+              // Remove apenas o draft da resposta que ficou incompleto.
               messages: state.messages.filter((message) => message.id !== assistantDraftId),
               conversations: moveToTop(state.conversations, conversationId),
               isSending: false,
@@ -302,8 +382,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
             }))
           }
         }
-
-        set({ isSending: false })
         return
       }
 

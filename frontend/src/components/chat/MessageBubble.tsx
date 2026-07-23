@@ -1,6 +1,7 @@
 /**
  * Uma mensagem: bolha (user) ou avatar + texto (assistant)
  */
+import { memo } from 'react'
 import type { MessageResponse } from '@/types/api'
 import { formatMessageTime } from '@/lib/format-date'
 import { formatAssistantContent } from '@/lib/format-message-content'
@@ -9,7 +10,7 @@ export interface MessageBubbleProps {
   message: MessageResponse
 }
 
-export function MessageBubble({ message }: MessageBubbleProps) {
+export const MessageBubble = memo(function MessageBubble({ message }: MessageBubbleProps) {
   if (message.role === 'user') {
     return (
       <div className="flex flex-col items-end gap-1.5 animate-in fade-in slide-in-from-bottom-2 duration-300">
@@ -39,4 +40,4 @@ export function MessageBubble({ message }: MessageBubbleProps) {
       </div>
     )
   }
-}
+})

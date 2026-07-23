@@ -11,8 +11,11 @@ import type {
   SendMessageResponse,
   MessageResponse,
   RenameConversationRequest,
-  UploadImageResponse,
+  MessagePageCursor,
+  MessagesPageResponse,
+  UploadAttachmentResponse,
 } from '@/types/api'
+import { extractSseEvents } from '@/lib/sse-parser'
 import { supabase } from '@/lib/supabase'
 
 /**
@@ -27,7 +30,8 @@ const HTTP_ERROR_MESSAGES: Readonly<Partial<Record<number, string>>> = {
 }
 
 const STREAM_ERROR_MESSAGES: Readonly<Partial<Record<string, string>>> = {
-  STREAM_FAILED: 'Falha ao comunicar com o Claude. Tenta novamente.',
+  upstream_failure: 'Falha ao comunicar com o Claude. Tenta novamente.',
+  empty_assistant_response: 'O Claude não devolveu resposta. Tenta novamente.',
 }
 
 /**
@@ -167,10 +171,23 @@ export async function createConversation(
 
 /**
  * GET /api/conversations/{id}/messages
- * Lista todas as mensagens da conversa por ordem cronológica
+ * Obtém uma página do histórico. O cursor representa a primeira mensagem da
+ * página atual e permite pedir mensagens anteriores sem offsets instáveis.
  */
-export async function getMessages(conversationId: string): Promise<MessageResponse[]> {
-  return request<MessageResponse[]>(`/api/conversations/${conversationId}/messages`)
+export async function getMessages(
+  conversationId: string,
+  before?: MessagePageCursor | null
+): Promise<MessagesPageResponse> {
+  const query = new URLSearchParams({ take: '50' })
+
+  if (before) {
+    query.set('beforeCreatedAt', before.createdAt)
+    query.set('beforeId', before.id)
+  }
+
+  return request<MessagesPageResponse>(
+    `/api/conversations/${conversationId}/messages?${query.toString()}`
+  )
 }
 
 /**
@@ -232,13 +249,10 @@ export async function sendMessageStream(
     // O decoder mantém caracteres multibyte que chegam divididos entre chunks de rede.
     buffer += decoder.decode(value, { stream: true })
 
-    // Um chunk de rede pode conter zero, um ou vários blocos SSE completos.
-    while (buffer.includes('\n\n')) {
-      const endIndex = buffer.indexOf('\n\n')
-      const bruteBlock = buffer.slice(0, endIndex)
-      buffer = buffer.slice(endIndex + 2)
+    const extracted = extractSseEvents(buffer)
+    buffer = extracted.remainder
 
-      const { event, data } = parseSseBlock(bruteBlock)
+    for (const { event, data } of extracted.events) {
       let payload: unknown
 
       try {
@@ -255,9 +269,8 @@ export async function sendMessageStream(
         callbacks.onDone(payload as SendMessageResponse)
         return
       } else if (event === 'error') {
-        const errorPayload = payload as StreamErrorPayload
-
-        callbacks.onError(toStreamErrorMessage(errorPayload.error.code), errorPayload.userMessage)
+        const streamError = payload as StreamErrorPayload
+        callbacks.onError(toStreamErrorMessage(streamError.error.code), streamError.userMessage)
         return
       }
     }
@@ -266,26 +279,6 @@ export async function sendMessageStream(
   throw new StreamInterruptedError(
     'O streaming foi interrompido antes de terminar. Tenta novamente.'
   )
-}
-
-/**
- * Faz o parsing de um bloco SSE bruto ("event: X\ndata: Y") nas suas duas
- * partes. Função privada do módulo, testável isoladamente.
- */
-function parseSseBlock(bruteBlock: string): { event: string; data: string } {
-  const lines = bruteBlock.split('\n')
-  let event = ''
-  let data = ''
-
-  for (const line of lines) {
-    if (line.startsWith('event:')) {
-      event = line.slice(7)
-    } else if (line.startsWith('data:')) {
-      data = line.slice(6)
-    }
-  }
-
-  return { event, data }
 }
 
 /**
@@ -304,15 +297,15 @@ export async function renameConversation(
 
 /**
  * POST /api/conversations/{id}/attachments
- * Envia uma imagem num pedido multipart autenticado.
- * O Content-Type não é definido manualmente porque o browser acrescenta o boundary.
+ * Carrega uma imagem para storage privado e devolve a identidade opaca.
+ * O Content-Type fica a cargo do browser para preservar o boundary multipart.
  */
 export async function uploadImage(
   conversationId: string,
   file: File
-): Promise<UploadImageResponse> {
+): Promise<UploadAttachmentResponse> {
   const formData = new FormData()
-  formData.append('image', file)
+  formData.append('file', file)
 
   const headers = await createAuthenticatedHeaders()
 
@@ -323,7 +316,7 @@ export async function uploadImage(
   })
 
   await ensureSuccessfulResponse(response)
-  return response.json() as Promise<UploadImageResponse>
+  return response.json() as Promise<UploadAttachmentResponse>
 }
 
 /**

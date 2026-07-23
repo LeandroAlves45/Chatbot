@@ -1,7 +1,7 @@
 /**
  * Barra lateral: logo, botão nova conversa, lista de conversas
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useChatStore } from '@/stores/chat-store'
 import { PlusIcon, LogOutIcon } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -12,13 +12,14 @@ import { useAuthStore } from '@/stores/auth-store'
 import { toast } from 'sonner'
 import { ApiError } from '@/services/api'
 
-export interface SidebarProps {
-  /** Controla o drawer em mobile; em desktop (md+) a sidebar é sempre visível */
-  isOpen?: boolean
+export interface SidebarContentProps {
   onClose?: () => void
 }
 
-export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
+/**
+ * Contém as ações e o conteúdo partilhados pelas superfícies desktop e mobile.
+ */
+function SidebarContent({ onClose }: SidebarContentProps) {
   const conversations = useChatStore((state) => state.conversations)
   const activeConversationId = useChatStore((state) => state.activeConversationId)
   const selectConversation = useChatStore((state) => state.selectConversation)
@@ -89,16 +90,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   }
 
   return (
-    <>
-      {/* Backdrop mobile: fecha o drawer ao tocar fora */}
-      {isOpen ? (
-        <div
-          className="fixed inset-0 z-30 bg-black/50 md:hidden"
-          aria-hidden="true"
-          onClick={onClose}
-        />
-      ) : null}
-
+    <div className="flex h-full flex-col">
       <aside
         className={`fixed inset-y-0 left-0 z-40 flex w-70 shrink-0 flex-col border-r border-border-subtle bg-surface/85 shadow-[4px_0_32px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-transform duration-200 motion-reduce:transition-none md:static md:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
@@ -182,6 +174,71 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
           onCancel={() => setPendingDeleteId(null)}
         />
       </aside>
+    </div>
+  )
+}
+
+
+/**
+ * Sidebar desktop e dialog mobile partilham o mesmo conteúdo sem duplicar estado.
+ */
+export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    if (isOpen && !dialog.open) {
+      dialog.showModal()
+    } else if (!isOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    const desktopMedia = window.matchMedia('(min-width: 768px)')
+
+    function closeMobileDialogOnDesktop(event: MediaQueryListEvent): void {
+      if (event.matches) {
+        onClose?.()
+      }
+    }
+
+    desktopMedia.addEventListener('change', closeMobileDialogOnDesktop)
+
+    return () => {
+      desktopMedia.removeEventListener('change', closeMobileDialogOnDesktop)
+    }
+  }, [onClose])
+
+  return (
+    <>
+      <aside
+        aria-label="Conversas"
+        className="hidden w-70 shrink-0 flex-col border-r border-border-subtle bg-surface/85 md:flex"
+      >
+        <SidebarContent onClose={onClose} />
+      </aside>
+
+      <dialog
+        ref={dialogRef}
+        aria-label="Conversas"
+        className="m-0 h-dvh w-70 max-w-none border-0 bg-surface p-0 text-text-primary backdrop:bg-black/50 md:hidden"
+        onCancel={(event) => {
+          event.preventDefault()
+          onClose?.()
+        }}
+        onClose={() => {
+          // Evita voltar a atualizar o estado quando o efeito fechou o dialog
+          // porque isOpen já passou para false.
+          if (isOpen) {
+            onClose?.()
+          }
+        }}
+      >
+        <SidebarContent onClose={onClose} />
+      </dialog>
     </>
   )
 }
