@@ -106,8 +106,8 @@ public class RenameConversationUseCaseTest
 
         // Assert
         Assert.Equal(
-            (false, "Conversation not found"),
-            (result.IsSuccess, result.ErrorMessage)
+            (false, "Conversation not found."),
+            (result.IsSuccess, result.Error?.Message)
         );
 
         // Conversa inexistente não deve tocar no cache
@@ -139,8 +139,8 @@ public class RenameConversationUseCaseTest
 
         // Assert
         Assert.Equal(
-            (false, "Title cannot be empty"),
-            (result.IsSuccess, result.ErrorMessage)
+            (false, "The conversation title is invalid"),
+            (result.IsSuccess, result.Error?.Message)
         );
 
         // Título inválido não deve tocar no cache

@@ -283,6 +283,12 @@ try
                         System.Globalization.CultureInfo.InvariantCulture
                     );
             }
+            else
+            {
+                // Alguns limiters não expõem RetryAfter na lease rejeitada.
+                // O cliente continua a precisar de uma indicação estável de backoff.
+                context.HttpContext.Response.Headers["Retry-After"] = "60";
+            }
 
             await context.HttpContext.Response.WriteAsJsonAsync(
                 new

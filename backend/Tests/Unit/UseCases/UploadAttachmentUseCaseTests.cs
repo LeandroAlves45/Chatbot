@@ -163,7 +163,7 @@ public sealed class UploadAttachmentUseCaseTests
 
         _storage.Verify(
             service => service.DeleteAsync(
-                It.IsAny<string>(path => path.StartsWith($"{conversationId:N}/")),
+                It.Is<string>(path => path.StartsWith($"{conversationId:N}/")),
                 It.IsAny<CancellationToken>()
             ),
             Times.Once

@@ -203,7 +203,7 @@ public sealed class SendMessageAttachmentTests
     private void SetupConversation(Conversation conversation)
     {
         _conversations
-            .Setup(repo => repo.GetByIDWithMessagesAsync(
+            .Setup(repo => repo.GetByIdWithMessagesAsync(
                 conversation.Id,
                 It.IsAny<CancellationToken>()
             ))

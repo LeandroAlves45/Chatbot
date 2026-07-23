@@ -83,7 +83,7 @@ public sealed class AttachmentEndpointsTest
                 attachment.Id,
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(attachment);
-        _factory.ImageStorageService
+        factory.ImageStorageService
             .Setup(service => service.DownloadAsync(
                 attachment.StoragePath,
                 It.IsAny<CancellationToken>()))
@@ -97,10 +97,11 @@ public sealed class AttachmentEndpointsTest
 
         // Assert
         Assert.Equal(
-            (HttpStatusCode.OK, "private, no-store", "image/png"),
+            (HttpStatusCode.OK, true, true, "image/png"),
             (
                 response.StatusCode,
-                response.Headers.CacheControl?.ToString(),
+                response.Headers.CacheControl?.Private ?? false,
+                response.Headers.CacheControl?.NoStore ?? false,
                 response.Content.Headers.ContentType?.MediaType
             )
         );
@@ -159,7 +160,7 @@ public sealed class AttachmentEndpointsTest
                 It.IsAny<ReadOnlyMemory<byte>>(),
                 "image/png",
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(Task.CompletedTask);
+            .Returns(Task.CompletedTask);
         factory.AttachmentRepository
             .Setup(repository => repository.Add(It.IsAny<Attachment>()))
             .Callback<Attachment>(attachment => addedAttachment = attachment);
@@ -228,7 +229,7 @@ public sealed class AttachmentEndpointsTest
             .Setup(service => service.StreamClaudeAsync(
                 It.IsAny<IReadOnlyList<Message>>(),
                 It.IsAny<CancellationToken>()))
-            .Return(StreamSingleChunk());
+            .Returns(StreamSingleChunk());
         using var client = factory.CreateClient(CreateClientOptions());
 
         // Act
@@ -270,7 +271,7 @@ public sealed class AttachmentEndpointsTest
                 It.IsAny<ReadOnlyMemory<byte>>(),
                 "image/png",
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(Task.CompletedTask);
+            .Returns(Task.CompletedTask);
         using var client = factory.CreateClient(CreateClientOptions());
         using var multipart = CreateMultipart(bytes);
 
@@ -332,7 +333,7 @@ public sealed class AttachmentEndpointsTest
         var multipart = new MultipartFormDataContent();
         var file = new ByteArrayContent(bytes);
         file.Headers.ContentType = new MediaTypeHeaderValue("image/png");
-        multipart.Add(file, "image", "image.png");
+        multipart.Add(file, "file", "image.png");
         return multipart;
     }
 

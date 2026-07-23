@@ -38,7 +38,10 @@ public sealed class HealthWebApplicationFactory : WebApplicationFactory<Program>
                     "Host=localhost;Port=1;Database=health-tests;Username=x;Password=x;Timeout=1",
                 ["ConnectionStrings:Redis"] = string.Empty,
                 ["Authentication:SupabaseUrl"] = "https://test-project.supabase.co",
-                ["Authentication:AllowedUserId"] = ConversationEndpointsFactory.AllowedSubject
+                ["Authentication:AllowedUserId"] = ConversationEndpointsFactory.AllowedSubject,
+                ["Storage:SupabaseUrl"] = "https://test-project.supabase.co",
+                ["Storage:SecretKey"] = "test-storage-secret",
+                ["Storage:Bucket"] = "test-private-bucket"
             });
         });
 

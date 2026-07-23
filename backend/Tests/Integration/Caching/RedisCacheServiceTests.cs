@@ -10,6 +10,7 @@ namespace Tests.Integration.Caching;
 /// Testes de round-trip, TTL, remoção e JSON corrompido contra um Redis real.
 /// Usa IClassFixture -> um único container para toda a classe.
 /// </summary>
+[Trait("Category", "Docker")]
 public class RedisCacheServiceTests : IClassFixture<RedisContainerFixture>
 {
     private readonly RedisCacheService _cacheService;

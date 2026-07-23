@@ -9,6 +9,7 @@ namespace Tests.Integration.Persistence;
 /// <summary>
 /// Prova no PostgreSQL as constraints que protegem a associação de attachments.
 /// </summary>
+[Trait("Category", "Docker")]
 public sealed class AttachmentPersistencePostgresTests : IAsyncLifetime
 {
     private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:15")
@@ -114,7 +115,7 @@ public sealed class AttachmentPersistencePostgresTests : IAsyncLifetime
     private static Conversation CreateConversation() => new()
     {
         Id = Guid.NewGuid(),
-        UserId = Guid.NewGuid(),
+        UserId = DefaultUser.Id,
         Title = "Persistence Test",
         CreatedAt = DateTime.UtcNow.AddMinutes(-1),
         UpdatedAt = DateTime.UtcNow,

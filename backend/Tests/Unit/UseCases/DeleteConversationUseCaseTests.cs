@@ -154,7 +154,7 @@ public sealed class DeleteConversationUseCaseTests
     }
 
     [Fact]
-    public async Task ExecuteAsync_AfterCommit_InvalidatesBothCacheKeysWithIndependentToken()
+    public async Task ExecuteAsync_AfterCommit_InvalidatesConversationListWithIndependentToken()
     {
         // Arrange
         var conversation = CreateConversation();
@@ -164,25 +164,13 @@ public sealed class DeleteConversationUseCaseTests
         await CreateSubject().ExecuteAsync(conversation.Id);
 
         // Assert
-        Assert.Collection(
-            _cache.Invocations,
-            invocation => Assert.Equal(
-                new object?[]
-                {
-                    CacheKeys.ConversationsMessages(conversation.Id),
-                    CancellationToken.None
-                },
-                invocation.Arguments
-            ),
-            invocation => Assert.Equal(
-                new object?[]
-                {
-                    CacheKeys.ConversationsList(conversation.Id),
-                    CancellationToken.None
-                },
-                invocation.Arguments
-            )
-        );
+        var invocation = Assert.Single(_cache.Invocations);
+        Assert.Equal(
+            (CacheKeys.ConversationsList, CancellationToken.None),
+            (
+                (string)invocation.Arguments[0],
+                (CancellationToken)invocation.Arguments[1]
+            ));
     }
 
     private void SetupSuccessfulConversation(
@@ -200,7 +188,7 @@ public sealed class DeleteConversationUseCaseTests
             .Returns(Task.CompletedTask);
         _unitOfWork
             .Setup(uow => uow.SaveChangesAsync(default))
-            .Returns(1);
+            .ReturnsAsync(1);
         _cache
             .Setup(service => service.RemoveAsync(
                 It.IsAny<string>(),

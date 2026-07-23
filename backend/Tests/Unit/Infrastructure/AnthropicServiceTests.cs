@@ -71,7 +71,9 @@ public class AnthropicServiceTests
         var configuration = CreateConfiguration(apiKey);
 
         var exception = Assert.Throws<InvalidOperationException>(
-            () => new AnthropicService(configuration));
+            () => new AnthropicService(
+                configuration,
+                Mock.Of<IImageStorageService>()));
 
         Assert.Contains("ANTHROPIC_API_KEY", exception.Message);
     }
@@ -189,7 +191,7 @@ public class AnthropicServiceTests
 
         await CollectAsync(subject.StreamClaudeAsync([message]));
 
-        using var payload = JsonDocument.Parse(handler.CapturedRequestBody);
+        using var payload = JsonDocument.Parse(handler.CapturedRequestBody!);
         var content = payload.RootElement
             .GetProperty("messages")[0]
             .GetProperty("content");

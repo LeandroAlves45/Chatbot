@@ -125,10 +125,10 @@ public sealed class ImageContentValidatorTests
         var bytes = CreatePng();
         await using var source = new MemoryStream(bytes);
         using var cts = new CancellationTokenSource();
-        cts.CancelAsync();
+        await cts.CancelAsync();
 
         // Act & Assert
-        await Assert.ThrowsAsync<OperationCanceledException>(() =>
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
             _subject.ReadAndValidateAsync(
                 source,
                 "image/png",

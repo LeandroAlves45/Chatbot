@@ -48,4 +48,4 @@ docs/
 tasks/
 
 # Uploads files
-backend/WebApi/wwwroot/uploads/
+backend/WebApi/wwwroot/

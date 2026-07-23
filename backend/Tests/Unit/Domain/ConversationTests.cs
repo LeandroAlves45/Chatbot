@@ -181,7 +181,7 @@ public class ConversationTests
         );
 
         // Assert
-        Assert.Equal("Assistant messages cannot contain attachments.", exception.Message);
+        Assert.Equal("Assistant messages cannot contain attachments", exception.Message);
     }
 
     [Fact]
@@ -196,7 +196,7 @@ public class ConversationTests
         );
 
         // Assert
-        Assert.Equal("Attachment identifier cannot be empty.", exception.Message);
+        Assert.Equal("Attachment identifier cannot be empty", exception.Message);
     }
 
     [Fact]

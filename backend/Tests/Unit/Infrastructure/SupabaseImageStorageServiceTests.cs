@@ -137,7 +137,8 @@ public sealed class SupabaseImageStorageServiceTests
         await CreateSubject(client).DeleteAsync("conversation/image.png");
 
         // Assert
-        using var body = JsonDocument.Parse(handler.Request!.Body);
+        using var body = JsonDocument.Parse(
+            Convert.FromHexString(handler.Request!.Body));
         Assert.Equal(
             "conversation/image.png",
             body.RootElement.GetProperty("prefixes")[0].GetString()
@@ -190,7 +191,7 @@ public sealed class SupabaseImageStorageServiceTests
         using var client = CreateClient(handler);
         var subject = CreateSubject(client);
         using var cts = new CancellationTokenSource();
-        cts.CancelAsync();
+        await cts.CancelAsync();
 
         Task action = operation switch
         {
@@ -206,7 +207,7 @@ public sealed class SupabaseImageStorageServiceTests
         };
 
         // Act & Assert
-        await Assert.ThrowsAsync<OperationCanceledException>(() => action);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => action);
     }
 
     private static HttpClient CreateClient(HttpMessageHandler handler) => new(handler)
@@ -216,7 +217,7 @@ public sealed class SupabaseImageStorageServiceTests
 
     private static SupabaseImageStorageService CreateSubject(HttpClient client) => new(
         client,
-        Options.Create(new SupabaseImageStorageOptions
+        Options.Create(new SupabaseStorageOptions
         {
             SupabaseUrl = "https://project.supabase.co",
             SecretKey = SecretKey,
@@ -230,8 +231,9 @@ public sealed class SupabaseImageStorageServiceTests
         string Url,
         string? Authorization,
         string? ApiKey,
+        string? Upsert,
         string? ContentType,
-        string BodyHex
+        string Body
     );
 
     private sealed class RecordingHandler : HttpMessageHandler
@@ -239,6 +241,16 @@ public sealed class SupabaseImageStorageServiceTests
         private readonly HttpStatusCode _statusCode;
         private readonly byte[] _responseBody;
         private readonly string _responseContentType;
+
+        public RecordingHandler(
+            HttpStatusCode statusCode,
+            byte[]? responseBody = null,
+            string responseContentType = "application/json")
+        {
+            _statusCode = statusCode;
+            _responseBody = responseBody ?? [];
+            _responseContentType = responseContentType;
+        }
 
         public RequestSnapshot? Request { get; private set; }
 
