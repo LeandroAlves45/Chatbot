@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 20
     env:
       DOTNET_ENVIRONMENT: Testing
+      ANTHROPIC_API_KEY: ci-placeholder-not-a-real-secret
       ConnectionStrings__DefaultConnection: >-
         Host=127.0.0.1;Port=5432;Database=ci_bootstrap;Username=test;Password=test;Timeout=1
       Authentication__SupabaseUrl: https://test-project.supabase.co
