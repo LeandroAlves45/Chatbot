@@ -3,7 +3,9 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
-
+using Domain.Entities;
+using Domain.Interfaces;
+using Moq;
 using Infrastructure.ExternalServices;
 using DomainMessage = Domain.Entities.Message;
 
@@ -69,7 +71,9 @@ public class AnthropicServiceTests
         var configuration = CreateConfiguration(apiKey);
 
         var exception = Assert.Throws<InvalidOperationException>(
-            () => new AnthropicService(configuration));
+            () => new AnthropicService(
+                configuration,
+                Mock.Of<IImageStorageService>()));
 
         Assert.Contains("ANTHROPIC_API_KEY", exception.Message);
     }
@@ -165,12 +169,163 @@ public class AnthropicServiceTests
             request.RootElement.GetProperty("model").GetString());
     }
 
+    [Fact]
+    public async Task StreamClaudeAsync_WithAttachment_SendsImageBeforeText()
+    {
+        var handler = new FakeAnthropicHttpMessageHandler(
+            MESSAGE_START_EVENT + MESSAGE_STOP_EVENT);
+        using var httpClient = new HttpClient(handler);
+
+        var storage = new Mock<IImageStorageService>();
+        var attachment = CreateAttachment();
+        var bytes = new byte[] { 1, 2, 3 };
+        storage
+            .Setup(service => service.DownloadAsync(
+                attachment.StoragePath,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new StoredImageContent(bytes, "image/png"));
+        var subject = CreateService(httpClient, storage.Object);
+        var message = CreateMessage("user", "Analisa esta imagem");
+        message.AttachmentId = attachment.Id;
+        message.Attachment = attachment;
+
+        await CollectAsync(subject.StreamClaudeAsync([message]));
+
+        using var payload = JsonDocument.Parse(handler.CapturedRequestBody!);
+        var content = payload.RootElement
+            .GetProperty("messages")[0]
+            .GetProperty("content");
+
+        // Assert
+        Assert.Equal(
+            ("image", "image/png", "AQID", "text", "Analisa esta imagem"),
+            (
+                content[0].GetProperty("type").GetString(),
+                content[0].GetProperty("source").GetProperty("media_type").GetString(),
+                content[0].GetProperty("source").GetProperty("data").GetString(),
+                content[1].GetProperty("type").GetString(),
+                content[1].GetProperty("text").GetString()
+            )
+        );
+    }
+
+    [Fact]
+    public async Task StreamClaudeAsync_WhenStorageObjectIsMissing_ThrowsSafeInvalidOperationException()
+    {
+        // Arrange
+        var handler = new FakeAnthropicHttpMessageHandler(
+            MESSAGE_START_EVENT + MESSAGE_STOP_EVENT);
+        using var httpClient = new HttpClient(handler);
+        var storage = new Mock<IImageStorageService>();
+        var attachment = CreateAttachment();
+        storage
+            .Setup(service => service.DownloadAsync(
+                attachment.StoragePath,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync((StoredImageContent?)null);
+        var subject = CreateService(httpClient, storage.Object);
+        var message = CreateMessage("user", "Question");
+        message.AttachmentId = attachment.Id;
+        message.Attachment = attachment;
+
+        // Act & Assert
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            CollectAsync(subject.StreamClaudeAsync([message])));
+
+
+        Assert.Equal(
+            "Attachment metadata exists but the storage object is missing",
+            exception.Message);
+    }
+
+    [Fact]
+    public async Task StreamClaudeAsync_WhenStoredContentTypeDiffersFromMetadata_Throws()
+    {
+        var handler = new FakeAnthropicHttpMessageHandler(
+            MESSAGE_START_EVENT + MESSAGE_STOP_EVENT
+        );
+        using var httpClient = new HttpClient(handler);
+        var storage = new Mock<IImageStorageService>();
+        var attachment = CreateAttachment();
+        storage
+            .Setup(service => service.DownloadAsync(
+                attachment.StoragePath,
+                It.IsAny<CancellationToken>()
+            ))
+            .ReturnsAsync(new StoredImageContent(new byte[] { 1 }, "image/jpeg"));
+        var subject = CreateService(httpClient, storage.Object);
+        var message = CreateMessage("user", "Question");
+        message.AttachmentId = attachment.Id;
+        message.Attachment = attachment;
+
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            CollectAsync(subject.StreamClaudeAsync([message]))
+        );
+
+        Assert.Equal("Stored attachment content type does not match metadata", exception.Message);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.Unauthorized)]
+    [InlineData(HttpStatusCode.TooManyRequests)]
+    [InlineData(HttpStatusCode.InternalServerError)]
+    public async Task StreamClaudeAsync_WhenProviderReturnsError_ThrowsForApplicationBoundary(
+        HttpStatusCode statusCode)
+    {
+        var handler = new FakeAnthropicHttpMessageHandler(
+            "provider failure",
+            statusCode
+        );
+        using var httpClient = new HttpClient(handler);
+        var subject = CreateService(httpClient);
+
+        var exception = await Record.ExceptionAsync(() =>
+            CollectAsync(subject.StreamClaudeAsync([CreateMessage("user", "Question")]))
+        );
+
+        Assert.NotNull(exception);
+    }
+
+    [Fact]
+    public async Task StreamClaudeAsync_WhenCancelled_PropagatesCancellation()
+    {
+        var handler = new FakeAnthropicHttpMessageHandler(
+            MESSAGE_START_EVENT + MESSAGE_STOP_EVENT
+        );
+        using var httpClient = new HttpClient(handler);
+        var subject = CreateService(httpClient);
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            CollectAsync(subject.StreamClaudeAsync(
+                [CreateMessage("user", "Question")],
+                cancellation.Token
+            ))
+        );
+    }
+
+    private static Attachment CreateAttachment() => new()
+    {
+        Id = Guid.NewGuid(),
+        ConversationId = Guid.NewGuid(),
+        StoragePath = "conversation/image.png",
+        ContentType = "image/png",
+        SizeInBytes = 3,
+        CreatedAt = DateTime.UtcNow
+    };
+
     private static AnthropicService CreateService(
         HttpClient httpClient,
+        IImageStorageService? storage = null,
         string model = "claude-haiku-4-5")
     {
         var configuration = CreateConfiguration("sk-ant-fake-key", model);
-        return new AnthropicService(configuration, httpClient);
+        return new AnthropicService(
+            configuration,
+            storage ?? Mock.Of<IImageStorageService>(),
+            httpClient
+        );
     }
 
     private static IConfiguration CreateConfiguration(

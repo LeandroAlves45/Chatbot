@@ -1,19 +1,20 @@
-using FluentValidation;
 using Application.DTOs;
+using Domain.Constants;
+using FluentValidation;
 
 namespace Application.Validators;
 
 /// <summary>
-/// Valida RenameConversationRequest antes de chegar ao UseCase.
+/// Valida o rename com a mesma regra usada na criação e no domínio.
 /// </summary>
 public class RenameConversationRequestValidator : AbstractValidator<RenameConversationRequest>
 {
     public RenameConversationRequestValidator()
     {
-        RuleFor(x => x.Title)
+        RuleFor(request => request.Title)
             .NotEmpty()
             .WithMessage("Title is required")
-            .MaximumLength(200)
-            .WithMessage("Title must be less than 200 characters");
+            .MaximumLength(ConversationRules.MaxTitleLength)
+            .WithMessage($"Title cannot exceed {ConversationRules.MaxTitleLength} characters");
     }
 }

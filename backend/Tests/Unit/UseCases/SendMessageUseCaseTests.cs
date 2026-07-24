@@ -9,6 +9,7 @@ using Xunit;
 using Moq;
 using System.Runtime.CompilerServices;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Tests.Unit.UseCases;
 
@@ -19,6 +20,7 @@ public class SendMessageUseCaseTests
     private readonly Mock<IUnitOfWork> mockUnitOfWork = new();
     private readonly Mock<IAnthropicService> mockAnthropic = new();
     private readonly Mock<ICacheService> mockCache = new();
+    private readonly Mock<IAttachmentRepository> mockAttachments = new();
 
     // ─────────────────────────────────────────────
     // Helpers
@@ -38,7 +40,9 @@ public class SendMessageUseCaseTests
         mockRepo.Object,
         mockAnthropic.Object,
         mockUnitOfWork.Object,
-        mockCache.Object
+        mockCache.Object,
+        mockAttachments.Object,
+        NullLogger<SendMessageUseCase>.Instance
     );
 
     private async Task<SendMessageUseCase.StreamPreparation> PrepareValidAsync(
@@ -167,10 +171,6 @@ public class SendMessageUseCaseTests
 
         // Assert -> neste teste a invalidação do cache é o comportamento esperado
         mockCache.Verify(
-            cache => cache.RemoveAsync(CacheKeys.ConversationsMessages(conversation.Id), It.IsAny<CancellationToken>()),
-            Times.Once
-        );
-        mockCache.Verify(
             cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
             Times.Once
         );
@@ -272,10 +272,6 @@ public class SendMessageUseCaseTests
 
         // Assert -> neste teste a invalidação do cache é o comportamento esperado
         mockCache.Verify(
-            cache => cache.RemoveAsync(CacheKeys.ConversationsMessages(conversation.Id), It.IsAny<CancellationToken>()),
-            Times.Once
-        );
-        mockCache.Verify(
             cache => cache.RemoveAsync(CacheKeys.ConversationsList, It.IsAny<CancellationToken>()),
             Times.Once
         );
@@ -312,7 +308,7 @@ public class SendMessageUseCaseTests
                 Assert.Equal(StreamEventKind.Error, streamEvent.Kind);
                 Assert.Equal(
                     "Failure to communicate with Claude",
-                    streamEvent.ErrorMessage);
+                    streamEvent.Error?.Message);
             });
     }
 

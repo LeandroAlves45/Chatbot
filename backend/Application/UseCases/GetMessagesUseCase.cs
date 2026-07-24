@@ -1,4 +1,3 @@
-using Application.Abstractions;
 using Application.Common;
 using Application.DTOs;
 using Domain.Interfaces;
@@ -6,68 +5,58 @@ using Domain.Interfaces;
 namespace Application.UseCases;
 
 /// <summary>
-/// Obtêm o histórico de mensagens de uma conversa específica, por ordem cronológica.
+/// Devolve páginas cronológicas do histórico sem usar cache por conversa.
 /// </summary>
 public class GetMessagesUseCase
 {
-    private readonly IConversationRepository _conversationRepository;
-    private readonly ICacheService _cacheService;
+    public const int DefaultPageSize = 50;
+    public const int MaxPageSize = 100;
 
-    public GetMessagesUseCase(
-        IConversationRepository conversationRepository,
-        ICacheService cacheService
-    )
+    private readonly IConversationRepository _conversationRepository;
+
+    public GetMessagesUseCase(IConversationRepository conversationRepository)
     {
         _conversationRepository = conversationRepository;
-        _cacheService = cacheService;
     }
 
     /// <summary>
-    /// Usa MessageResponse como tipo de retorno
+    /// Obtém uma página limitada e o cursor necessário para continuar para trás.
     /// </summary>
-    public async Task<Result<IReadOnlyList<MessageResponse>>> ExecuteAsync(
+    public async Task<Result<MessagePageResponse>> ExecuteAsync(
         Guid conversationId,
+        MessagePageCursor? before,
+        int take = DefaultPageSize,
         CancellationToken cancellationToken = default
     )
     {
-        // Tenta obter as mensagens do cache
-        var key = CacheKeys.ConversationsMessages(conversationId);
-        var cached = await _cacheService
-            .GetAsync<IReadOnlyList<MessageResponse>>(key, cancellationToken);
-
-        if (cached is not null)
-            return Result<IReadOnlyList<MessageResponse>>.Success(cached);
-
-        // Obtém a conversa
-        var conversation = await _conversationRepository.GetByIdWithMessagesAsync(conversationId, cancellationToken);
-
-        // Verifica se a conversa existe
-        if (conversation is null)
+        if (!await _conversationRepository.ExistsAsync(conversationId, cancellationToken))
         {
-            return Result<IReadOnlyList<MessageResponse>>.Failure("Conversation not found");
+            return Result<MessagePageResponse>.Failure(
+                ApplicationErrors.ConversationNotFound
+            );
         }
 
-        var response = conversation.Messages
-            .OrderBy(message => message.CreatedAt)
-            .ThenBy(message => message.Id) // Ordena por CreatedAt e depois por Id para garantir ordem consistente
-            .Select(message => new MessageResponse(
-                Id: message.Id,
-                Role: message.Role,
-                Content: message.Content,
-                ImageUrl: message.ImageUrl,
-                CreatedAt: message.CreatedAt
-            ))
-            .ToList();
-
-        // Armazena o resultado no cache
-        await _cacheService.SetAsync(
-            key,
-            response,
-            CacheKeys.ConversationsMessagesTTL,
+        var pageSize = Math.Clamp(take, 1, MaxPageSize);
+        var messages = await _conversationRepository.GetMessagePageAsync(
+            conversationId,
+            before?.CreatedAt,
+            before?.Id,
+            pageSize,
             cancellationToken
         );
 
-        // Retorna o resultado
-        return Result<IReadOnlyList<MessageResponse>>.Success(response);
+        var hasMore = messages.Count > pageSize;
+        var visible = hasMore ? messages.Skip(1).ToList() : messages.ToList();
+        var nextBefore = hasMore
+            ? new MessagePageCursor(visible[0].CreatedAt, visible[0].Id)
+            : null;
+
+        var response = visible
+            .Select(MessageResponseMapper.ToResponse)
+            .ToList();
+
+        return Result<MessagePageResponse>.Success(
+            new MessagePageResponse(response, nextBefore)
+        );
     }
 }

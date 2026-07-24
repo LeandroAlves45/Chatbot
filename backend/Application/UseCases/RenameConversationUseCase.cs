@@ -43,7 +43,7 @@ public class RenameConversationUseCase
 
         // Validações de negócio
         if (conversation is null)
-            return Result<ConversationResponse>.Failure("Conversation not found");
+            return Result<ConversationResponse>.Failure(ApplicationErrors.ConversationNotFound);
 
         try
         {
@@ -53,9 +53,11 @@ public class RenameConversationUseCase
             // daqui para cima.
             conversation.Rename(request.Title);
         }
-        catch (ArgumentException ex)
+        catch (ArgumentException)
         {
-            return Result<ConversationResponse>.Failure(ex.Message);
+            return Result<ConversationResponse>.Failure(
+                ApplicationErrors.InvalidConversationTitle
+            );
         }
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);

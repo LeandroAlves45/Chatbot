@@ -11,6 +11,7 @@ namespace Tests.Integration.Persistence;
 /// Verifica no provider PostgreSQL real as garantias relacionais que não podem ser
 /// demonstradas pelo provider InMemory, nomeadamente o cascade delete de mensagens.
 /// </summary>
+[Trait("Category", "Docker")]
 public class ConversationPersistencePostgresTests : IAsyncLifetime
 {
     private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:15")

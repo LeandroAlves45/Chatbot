@@ -1,285 +1,194 @@
-using FluentValidation.TestHelper;
 using Application.DTOs;
 using Application.Validators;
-using Xunit;
+using Domain.Constants;
+using FluentValidation.TestHelper;
 
 namespace Tests.Unit.Validators;
 
-
 /// <summary>
-/// Verifica as regras de validação dos requests de criação, renomeação e envio de mensagens.
-/// Os validators são agrupados porque não têm dependências e representam a mesma fronteira
-/// de validação de input da Application layer.
+/// Confirma que a criação de conversas respeita a mesma regra de título do Domain.
 /// </summary>
-public class RequestValidatorsTests
+public sealed class CreateConversationRequestValidatorTests
 {
-    public class CreateConversationRequestValidatorSection
+    private readonly CreateConversationRequestValidator _validator = new();
+
+    [Fact]
+    public void Validate_WithEmptyTitle_HasRequiredError()
     {
-        private readonly CreateConversationRequestValidator _validator;
+        var request = new CreateConversationRequest(string.Empty);
 
-        public CreateConversationRequestValidatorSection()
-        {
-            _validator = new CreateConversationRequestValidator();
-        }
+        var result = _validator.TestValidate(request);
 
-        [Fact]
-        public void Validate_WithEmptyTitle_HasRequiredError()
-        {
-            // Arrange
-            var title = "";
-            var request = new CreateConversationRequest(title);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.Title)
-                .WithErrorMessage("Title is required");
-        }
-
-        [Fact]
-        public void Validate_WithTitleLongerThan255Characters_HasMaximumLengthError()
-        {
-            // Arrange
-            var title = new string('a', 256);
-            var request = new CreateConversationRequest(title);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.Title)
-                .WithErrorMessage("Title must be less than 255 characters");
-        }
-
-        [Fact]
-        public void Validate_WithTitleAt255Characters_HasNoValidationErrors()
-        {
-            // Arrange
-            var request = new CreateConversationRequest(new string('a', 255));
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.Title);
-        }
-
-        [Fact]
-        public void Validate_WithValidTitle_HasNoValidationErrors()
-        {
-            // Arrange
-            var request = new CreateConversationRequest("Valid Title");
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.Title);
-        }
+        result.ShouldHaveValidationErrorFor(request => request.Title)
+            .WithErrorMessage("Title is required");
     }
 
-    public class RenameConversationRequestValidatorSection
+    [Fact]
+    public void Validate_WithTitleLongerThanLimit_HasMaximumLengthError()
     {
-        private readonly RenameConversationRequestValidator _validator;
+        var request = new CreateConversationRequest(
+            new string('a', ConversationRules.MaxTitleLength + 1)
+        );
 
-        public RenameConversationRequestValidatorSection()
-        {
-            _validator = new RenameConversationRequestValidator();
-        }
+        var result = _validator.TestValidate(request);
 
-        [Fact]
-        public void Validate_WithEmptyTitle_HasRequiredError()
-        {
-            // Arrange
-            var title = "";
-            var request = new RenameConversationRequest(title);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.Title)
-                .WithErrorMessage("Title is required");
-        }
-
-        [Fact]
-        public void Validate_WithTitleLongerThan200Characters_HasMaximumLengthError()
-        {
-            // Arrange
-            var request = new RenameConversationRequest(new string('a', 201));
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.Title)
-                .WithErrorMessage("Title must be less than 200 characters");
-        }
-
-        [Fact]
-        public void Validate_WithTitleAt200Characters_HasNoValidationErrors()
-        {
-            // Arrange
-
-            var request = new RenameConversationRequest(new string('a', 200));
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.Title);
-        }
-
-        [Fact]
-        public void Validate_WithValidTitle_HasNoValidationErrors()
-        {
-            // Arrange
-            var request = new RenameConversationRequest("Valid Title");
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.Title);
-        }
+        result.ShouldHaveValidationErrorFor(request => request.Title)
+            .WithErrorMessage(
+                $"Title cannot exceed {ConversationRules.MaxTitleLength} characters"
+            );
     }
 
-    public class SendMessageRequestValidatorContentSection
+    [Fact]
+    public void Validate_WithTitleAtLimit_HasNoValidationErrors()
     {
-        private readonly SendMessageRequestValidator _validator;
+        var request = new CreateConversationRequest(
+            new string('a', ConversationRules.MaxTitleLength)
+        );
 
-        public SendMessageRequestValidatorContentSection()
-        {
-            _validator = new SendMessageRequestValidator();
-        }
+        var result = _validator.TestValidate(request);
 
-        [Theory]
-        [InlineData("")]
-        [InlineData(" ")]
-        public void Validate_WithEmptyOrWhitespaceContent_HasRequiredError(string content)
-        {
-            // Arrange
-            var request = new SendMessageRequest(content, null);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.Content)
-                .WithErrorMessage("Content must not be empty");
-        }
-
-        [Fact]
-        public void Validate_WithContentLongerThan1000Characters_HasMaximumLengthError()
-        {
-            // Arrange
-            var request = new SendMessageRequest(new string('a', 10001), null);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.Content)
-                .WithErrorMessage("Content must be less than 10000 characters");
-        }
-
-        [Fact]
-        public void Validate_WithContentAt1000Characters_HasNoValidationErrors()
-        {
-            // Arrange
-            var request = new SendMessageRequest(new string('a', 1000), null);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.Content);
-        }
-
-        [Theory]
-        [InlineData("<script")]
-        [InlineData("{{injection}}")]
-        [InlineData("Text\0WithNullChar")]
-        public void Validate_WithInvalidCharactersInContent_HasInvalidCharactersError(string content)
-        {
-            // Arrange
-            var request = new SendMessageRequest(content, null);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.Content)
-                .WithErrorMessage("The content contains invalid characters");
-        }
-
-        [Fact]
-        public void Validate_WithUnicodeLettersAndAllowedPunctuation_HasNoValidationErrors()
-        {
-            // Arrange
-            var request = new SendMessageRequest("Hello, world! Ça va?", null);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.Content);
-        }
-    }
-
-    public class SendMessageRequestValidatorImageUrlSection
-    {
-        private readonly SendMessageRequestValidator _validator;
-
-        public SendMessageRequestValidatorImageUrlSection()
-        {
-            _validator = new SendMessageRequestValidator();
-        }
-
-        [Fact]
-        public void Validate_WithNullImageUrl_DoesNotValidateImageUrl()
-        {
-            // Arrange
-            string validString = "Valid content";
-            var request = new SendMessageRequest(validString, null);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.ImageUrl);
-        }
-
-        [Theory]
-        [InlineData("https://evil.com/tracker.png")]
-        [InlineData("/uploads/../../etc/passwd")]
-        [InlineData("uploads/photo.png")]
-        public void Validate_WithInvalidUploadImagePath_HasImageUrlError(string imageUrl)
-        {
-            // Arrange
-            var request = new SendMessageRequest("Valid content", imageUrl);
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldHaveValidationErrorFor(x => x.ImageUrl)
-                .WithErrorMessage("ImageUrl must reference a previously uploaded image");
-        }
-
-        [Fact]
-        public void Validate_WithValidUploadImagePath_HasNoImageUrlError()
-        {
-            // Arrange
-            var request = new SendMessageRequest("Valid content", "/uploads/{conversationId}/photo.png");
-
-            // Act
-            var result = _validator.TestValidate(request);
-
-            // Assert
-            result.ShouldNotHaveValidationErrorFor(x => x.ImageUrl);
-        }
+        result.ShouldNotHaveAnyValidationErrors();
     }
 }
 
+/// <summary>
+/// Confirma que o rename usa a mesma fronteira de título da criação e do Domain.
+/// </summary>
+public sealed class RenameConversationRequestValidatorTests
+{
+    private readonly RenameConversationRequestValidator _validator = new();
+
+    [Fact]
+    public void Validate_WithEmptyTitle_HasRequiredError()
+    {
+        var request = new RenameConversationRequest(string.Empty);
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldHaveValidationErrorFor(request => request.Title)
+            .WithErrorMessage("Title is required");
+    }
+
+    [Fact]
+    public void Validate_WithTitleLongerThanLimit_HasMaximumLengthError()
+    {
+        var request = new RenameConversationRequest(
+            new string('a', ConversationRules.MaxTitleLength + 1)
+        );
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldHaveValidationErrorFor(request => request.Title)
+            .WithErrorMessage(
+                $"Title cannot exceed {ConversationRules.MaxTitleLength} characters"
+            );
+    }
+
+    [Fact]
+    public void Validate_WithTitleAtLimit_HasNoValidationErrors()
+    {
+        var request = new RenameConversationRequest(
+            new string('a', ConversationRules.MaxTitleLength)
+        );
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldNotHaveAnyValidationErrors();
+    }
+}
+
+/// <summary>
+/// Confirma o contrato de entrada sem bloquear código, URLs ou Unicode válido.
+/// </summary>
+public sealed class SendMessageRequestValidatorTests
+{
+    private readonly SendMessageRequestValidator _validator = new();
+
+    [Theory]
+    [InlineData("Consulta https://example.com?a=1&b=2")]
+    [InlineData("if (value != null) { return value; }")]
+    [InlineData("Olá, posso usar ç, ã e €?")]
+    public void Validate_WithNormalPrompt_IsValid(string content)
+    {
+        var request = new SendMessageRequest(content, null);
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void Validate_WithAttachmentAndEmptyContent_IsValid()
+    {
+        var request = new SendMessageRequest(string.Empty, Guid.NewGuid());
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void Validate_WithoutContentOrAttachment_IsInvalid()
+    {
+        var request = new SendMessageRequest("   ", null);
+
+        var result = _validator.TestValidate(request);
+
+        Assert.Contains(
+            result.Errors,
+            error => error.ErrorMessage == "Content or AttachmentId is required"
+        );
+    }
+
+    [Fact]
+    public void Validate_WithNullContent_IsInvalidWithoutThrowing()
+    {
+        // JSON pode conter null apesar do tipo não anulável; a boundary deve rejeitá-lo.
+        var request = new SendMessageRequest(null!, Guid.NewGuid());
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldHaveValidationErrorFor(request => request.Content)
+            .WithErrorMessage("Content is required");
+    }
+
+    [Fact]
+    public void Validate_WhenContentExceedsLimit_IsInvalid()
+    {
+        var request = new SendMessageRequest(
+            new string('a', SendMessageRequestValidator.MaxContentLength + 1),
+            null
+        );
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldHaveValidationErrorFor(request => request.Content)
+            .WithErrorMessage(
+                $"Content cannot exceed {SendMessageRequestValidator.MaxContentLength} characters"
+            );
+    }
+
+    [Fact]
+    public void Validate_WithContentAtLimit_IsValid()
+    {
+        var request = new SendMessageRequest(
+            new string('a', SendMessageRequestValidator.MaxContentLength),
+            null
+        );
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void Validate_WithEmptyAttachmentId_IsInvalid()
+    {
+        var request = new SendMessageRequest("Valid content", Guid.Empty);
+
+        var result = _validator.TestValidate(request);
+
+        result.ShouldHaveValidationErrorFor(request => request.AttachmentId)
+            .WithErrorMessage("AttachmentId must be a valid identifier");
+    }
+}

@@ -2,7 +2,7 @@
  * Caixa de envio: textarea auto-resize + botão de enviar
  * Usado no chat e EmptyState
  */
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { ArrowUpIcon, PaperclipIcon, XIcon } from 'lucide-react'
@@ -21,6 +21,8 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
   const pendingImage = useChatStore((state) => state.pendingImage)
   const setPendingImage = useChatStore((state) => state.setPendingImage)
   const isUploadingImage = useChatStore((state) => state.isUploadingImage)
+
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   function handleInput(e: React.ChangeEvent<HTMLTextAreaElement>) {
     setContent(e.target.value)
@@ -80,15 +82,25 @@ export function ChatInput({ onSend, isDisabled }: ChatInputProps) {
           className="flex items-end gap-2.5 rounded-[14px] border border-white/10 bg-surface/80 backdrop-blur-md
           py-2.5 pl-3 pr-2.5 transition-[border-color,box-shadow] focus-within:border-brand/40 focus-within:shadow-[0_0_20px_rgba(45,212,191,0.15)] hover:border-brand/40"
         >
-          <label className="cursor-pointer">
-            <PaperclipIcon className="size-4 text-text-muted" />
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif"
-              hidden
-              onChange={handleFileSelect}
-            />
-          </label>
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-11 w-11 shrink-0"
+            aria-label="Anexar imagem"
+            disabled={isDisabled || isUploadingImage}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <PaperclipIcon className="size-4" aria-hidden="true" />
+          </Button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            aria-label="Selecionar imagem"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            className="sr-only"
+            tabIndex={-1}
+            onChange={handleFileSelect}
+          />
 
           <Textarea
             rows={1}

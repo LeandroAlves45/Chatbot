@@ -9,6 +9,8 @@
 import {
   ApiError,
   getConversations,
+  getMessages,
+  fetchPrivateImage,
   StreamInterruptedError,
   deleteConversation,
   renameConversation,
@@ -16,7 +18,7 @@ import {
   uploadImage,
   type StreamCallbacks,
 } from '@/services/api'
-import type { ConversationResponse, UploadImageResponse, SendMessageResponse } from '@/types/api'
+import type { ConversationResponse, SendMessageResponse } from '@/types/api'
 
 /**
  * Helpers privados do módulo
@@ -130,7 +132,7 @@ describe('sendMessageStream', () => {
         ])
       )
 
-      await sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+      await sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, callbacks)
 
       expect(vi.mocked(callbacks.onChunk).mock.calls).toEqual([['Olá'], ['!']])
     })
@@ -145,14 +147,92 @@ describe('sendMessageStream', () => {
         buildSseResponse([`event: done\ndata: ${JSON.stringify(response)}\n\n`])
       )
 
-      await sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+      await sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, callbacks)
 
       expect(callbacks.onDone).toHaveBeenCalledWith(response)
     })
   })
 
+  describe('sendMessageStream line endings', () => {
+    it('should process events delimited by LF', async () => {
+      const callbacks = buildCallbacks()
+      const response = buildSendMessageResponse()
+      fetchMock.mockResolvedValueOnce(
+        buildSseResponse([
+          'event: chunk\ndata: {"text":"Olá"}\n\n',
+          `event: done\ndata: ${JSON.stringify(response)}\n\n`,
+        ])
+      )
+
+      await sendMessageStream(
+        'conversation-id',
+        { content: 'Teste', attachmentId: null },
+        callbacks
+      )
+
+      expect(callbacks.onDone).toHaveBeenCalledWith(response)
+    })
+
+    it('should process events delimited by CRLF', async () => {
+      const callbacks = buildCallbacks()
+      const response = buildSendMessageResponse()
+      fetchMock.mockResolvedValueOnce(
+        buildSseResponse([
+          'event: chunk\r\ndata: {"text":"Olá"}\r\n\r\n',
+          `event: done\r\ndata: ${JSON.stringify(response)}\r\n\r\n`,
+        ])
+      )
+
+      await sendMessageStream(
+        'conversation-id',
+        { content: 'Teste', attachmentId: null },
+        callbacks
+      )
+
+      expect(callbacks.onChunk).toHaveBeenCalledWith('Olá')
+    })
+
+    it('should preserve a CRLF delimiter split across network chunks', async () => {
+      const callbacks = buildCallbacks()
+      const response = buildSendMessageResponse()
+      fetchMock.mockResolvedValueOnce(
+        buildSseResponse([
+          'event: chunk\r\ndata: {"text":"A"}\r\n',
+          '\r\nevent: done\r\n',
+          `data: ${JSON.stringify(response)}\r\n\r\n`,
+        ])
+      )
+
+      await sendMessageStream(
+        'conversation-id',
+        { content: 'Teste', attachmentId: null },
+        callbacks
+      )
+
+      expect(callbacks.onDone).toHaveBeenCalledTimes(1)
+    })
+
+    it('should combine multiple data lines of the same event per the SSE protocol', async () => {
+      const callbacks = buildCallbacks()
+      fetchMock.mockResolvedValueOnce(
+        buildSseResponse([
+          'event: chunk\ndata: {"text":\ndata: "Olá"}\n\n',
+          `event: done\ndata: ${JSON.stringify(buildSendMessageResponse())}\n\n`,
+        ])
+      )
+
+      await sendMessageStream(
+        'conversation-id',
+        { content: 'Teste', attachmentId: null },
+        callbacks
+      )
+
+      expect(callbacks.onChunk).toHaveBeenCalledWith('Olá')
+    })
+  })
+
   describe('Translation of error events', () => {
-    it('should translate STREAM_FAILED and forward the persisted userMessage to onError', async () => {
+    it('should translate upstream_failure and forward the persisted userMessage to onError', async () => {
       const callbacks = buildCallbacks()
 
       const persistedUserMessage = {
@@ -166,16 +246,44 @@ describe('sendMessageStream', () => {
       fetchMock.mockResolvedValue(
         buildSseResponse([
           `event: error\ndata: ${JSON.stringify({
-            error: { code: 'STREAM_FAILED', message: 'Failure to communicate with Claude' },
+            error: { code: 'upstream_failure', message: 'Failure to communicate with Claude' },
             userMessage: persistedUserMessage,
           })}\n\n`,
         ])
       )
 
-      await sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+      await sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, callbacks)
 
       expect(callbacks.onError).toHaveBeenCalledWith(
         'Falha ao comunicar com o Claude. Tenta novamente.',
+        persistedUserMessage
+      )
+    })
+
+    it('should translate empty_assistant_response and forward the persisted userMessage to onError', async () => {
+      const callbacks = buildCallbacks()
+
+      const persistedUserMessage = {
+        id: 'real-user-id',
+        role: 'user' as const,
+        content: 'Olá',
+        imageUrl: null,
+        createdAt: new Date().toISOString(),
+      }
+
+      fetchMock.mockResolvedValue(
+        buildSseResponse([
+          `event: error\ndata: ${JSON.stringify({
+            error: { code: 'empty_assistant_response', message: 'Claude returned no content' },
+            userMessage: persistedUserMessage,
+          })}\n\n`,
+        ])
+      )
+
+      await sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, callbacks)
+
+      expect(callbacks.onError).toHaveBeenCalledWith(
+        'O Claude não devolveu resposta. Tenta novamente.',
         persistedUserMessage
       )
     })
@@ -193,7 +301,7 @@ describe('sendMessageStream', () => {
       )
 
       await expect(
-        sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+        sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, callbacks)
       ).rejects.toThrowError('A conversa não foi encontrada.')
 
       // O pedido não foi aceite; a store precisa da rejeição para restaurar o input.
@@ -208,7 +316,11 @@ describe('sendMessageStream', () => {
       )
 
       await expect(
-        sendMessageStream('conversation-id', { content: 'Olá' }, buildCallbacks())
+        sendMessageStream(
+          'conversation-id',
+          { content: 'Olá', attachmentId: null },
+          buildCallbacks()
+        )
       ).rejects.toBeInstanceOf(StreamInterruptedError)
     })
 
@@ -231,7 +343,7 @@ describe('sendMessageStream', () => {
         ])
       )
 
-      await sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+      await sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, callbacks)
 
       expect(callbacks.onError).toHaveBeenCalledWith(
         'O streaming foi interrompido. Tenta novamente.',
@@ -247,7 +359,7 @@ describe('sendMessageStream', () => {
     fetchMock.mockResolvedValue(buildSseResponse(['event: chunk\ndata: {"text": "Olá"}\n\n']))
 
     await expect(
-      sendMessageStream('conversation-id', { content: 'Olá' }, callbacks)
+      sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, callbacks)
     ).rejects.toBeInstanceOf(StreamInterruptedError)
 
     expect(callbacks.onChunk).toHaveBeenCalledWith('Olá')
@@ -258,7 +370,7 @@ describe('sendMessageStream', () => {
     fetchMock.mockResolvedValue(buildSseResponse(['event: chunk\ndata: {invalid-json}\n\n']))
 
     await expect(
-      sendMessageStream('conversation-id', { content: 'Olá' }, buildCallbacks())
+      sendMessageStream('conversation-id', { content: 'Olá', attachmentId: null }, buildCallbacks())
     ).rejects.toBeInstanceOf(StreamInterruptedError)
   })
 })
@@ -321,35 +433,151 @@ describe('deleteConversation', () => {
   })
 })
 
-describe('uploadImage', () => {
-  function buildImageFile(): File {
-    return new File(['conteudo-fake'], 'foto.png', { type: 'image/png' })
-  }
+describe('getMessages', () => {
+  it('should request the first page without cursor query params', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ items: [], nextBefore: null }), { status: 200 })
+    )
 
-  it('should return the imageUrl on success', async () => {
-    const response: UploadImageResponse = { imageUrl: '/uploads/c1/foto.png' }
+    await getMessages('conversation-id')
 
-    fetchMock.mockResolvedValue(new Response(JSON.stringify(response), { status: 200 }))
+    const [url] = fetchMock.mock.calls[0]
+    expect(String(url)).not.toContain('beforeCreatedAt')
+    expect(String(url)).not.toContain('beforeId')
+  })
 
-    const result = await uploadImage('c1', buildImageFile())
+  it('should send both cursor query params for a composite cursor', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ items: [], nextBefore: null }), { status: 200 })
+    )
+
+    await getMessages('conversation-id', {
+      createdAt: '2026-07-21T10:30:00.000Z',
+      id: '11111111-1111-1111-1111-111111111111',
+    })
+
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining(
+        'beforeCreatedAt=2026-07-21T10%3A30%3A00.000Z&beforeId=11111111-1111-1111-1111-111111111111'
+      ),
+      expect.anything()
+    )
+  })
+
+  it('should distinguish two messages with the same createdAt via the id cursor', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ items: [], nextBefore: null }), { status: 200 })
+    )
+
+    await getMessages('conversation-id', {
+      createdAt: '2026-07-21T10:30:00.000Z',
+      id: '22222222-2222-2222-2222-222222222222',
+    })
+
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining('beforeId=22222222-2222-2222-2222-222222222222'),
+      expect.anything()
+    )
+  })
+})
+
+describe('private attachments', () => {
+  it('should return attachmentId and an authenticated URL on upload', async () => {
+    const response = {
+      attachmentId: 'attachment-id',
+      imageUrl: '/api/conversations/conversation-id/attachments/attachment-id',
+    }
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify(response), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    )
+
+    const result = await uploadImage(
+      'conversation-id',
+      new File(['image'], 'image.png', { type: 'image/png' })
+    )
 
     expect(result).toEqual(response)
   })
 
-  it('should send a FormData body with an image file', async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ imageUrl: '/x' }), { status: 200 }))
+  it('should send the file under the file key in the FormData', async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ attachmentId: 'attachment-id', imageUrl: '/x' }), {
+        status: 200,
+      })
+    )
 
-    await uploadImage('c1', buildImageFile())
+    await uploadImage('conversation-id', new File(['image'], 'image.png', { type: 'image/png' }))
 
     const [, requestInit] = fetchMock.mock.calls.at(-1)!
     const body = requestInit!.body as FormData
-    expect(body.get('image')).toBeInstanceOf(File)
+    expect(body.get('file')).toBeInstanceOf(File)
   })
 
   it('should throw ApiError on 400 for invalid content type', async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 400 }))
 
-    await expect(uploadImage('c1', buildImageFile())).rejects.toBeInstanceOf(ApiError)
+    await expect(
+      uploadImage('c1', new File(['conteudo-fake'], 'foto.png', { type: 'image/png' }))
+    ).rejects.toBeInstanceOf(ApiError)
+  })
+
+  it('should send attachmentId and never send imageUrl to the messages endpoint', async () => {
+    const callbacks = buildCallbacks()
+    fetchMock.mockResolvedValueOnce(
+      buildSseResponse([`event: done\ndata: ${JSON.stringify(buildSendMessageResponse())}\n\n`])
+    )
+
+    await sendMessageStream(
+      'conversation-id',
+      { content: '', attachmentId: 'attachment-id' },
+      callbacks
+    )
+
+    const request = fetchMock.mock.calls[0]?.[1]
+    expect(JSON.parse(String(request?.body))).toEqual({
+      content: '',
+      attachmentId: 'attachment-id',
+    })
+  })
+})
+
+describe('fetchPrivateImage', () => {
+  it('should add the current bearer token to the request', async () => {
+    fetchMock.mockResolvedValue(new Response(new Blob(['image']), { status: 200 }))
+
+    await fetchPrivateImage('/api/conversations/c1/attachments/a1')
+
+    const headers = new Headers(fetchMock.mock.calls[0][1]?.headers)
+    expect(headers.get('Authorization')).toBe('Bearer fake-access-token')
+  })
+
+  it('should resolve with the response body as a Blob', async () => {
+    fetchMock.mockResolvedValue(new Response(new Blob(['image']), { status: 200 }))
+
+    const result = await fetchPrivateImage('/api/conversations/c1/attachments/a1')
+
+    expect(result).toBeInstanceOf(Blob)
+  })
+
+  it('should forward the AbortSignal to fetch', async () => {
+    fetchMock.mockResolvedValue(new Response(new Blob(['image']), { status: 200 }))
+    const controller = new AbortController()
+
+    await fetchPrivateImage('/api/conversations/c1/attachments/a1', controller.signal)
+
+    const [, requestInit] = fetchMock.mock.calls.at(-1)!
+    expect(requestInit?.signal).toBe(controller.signal)
+  })
+
+  it('should throw ApiError on an invalid HTTP response', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 404 }))
+
+    await expect(fetchPrivateImage('/api/conversations/c1/attachments/a1')).rejects.toBeInstanceOf(
+      ApiError
+    )
   })
 })
 
@@ -370,7 +598,7 @@ describe('authenticated requests', () => {
 
   it('should does not override the multipart content type', async () => {
     fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ imageUrl: '/uploads/image.png' }), {
+      new Response(JSON.stringify({ attachmentId: 'attachment-id', imageUrl: '/x' }), {
         status: 200,
       })
     )

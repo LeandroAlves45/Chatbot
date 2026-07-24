@@ -10,13 +10,22 @@ export function EmptyState() {
   const sendMessage = useChatStore((state) => state.sendMessage)
   const isSendingMessage = useChatStore((state) => state.isSending)
 
+  /**
+   * Cria a conversa com um título determinístico quando não existe texto.
+   */
   async function handleFirstMessage(content: string): Promise<void> {
+    const normalized = content.trim()
     // Título: primeiras palavras da mensagem ou primeiros 40 caracteres
-    const title = content.length > 40 ? content.slice(0, 40) + '...' : content
+    const title =
+      normalized.length === 0
+        ? 'Nova conversa com imagem'
+        : normalized.length > 40
+          ? `${normalized.slice(0, 40)}...`
+          : normalized
 
     // Criar conversa e enviar mensagem
     await createConversation(title)
-    await sendMessage(content)
+    await sendMessage(normalized)
   }
 
   return (

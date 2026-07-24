@@ -3,36 +3,51 @@ using Domain.Entities;
 namespace Domain.Interfaces;
 
 /// <summary>
-/// Contrato de acesso a dados para Conversation
-/// Implementado em Infrastructure usando EF Core
+/// Define as operações de persistência necessárias aos casos de uso de conversas.
 /// </summary>
 public interface IConversationRepository
 {
     /// <summary>
-    /// Obtêm uma conversa por ID. Usado em Rename, Delete e validações que não precisam
-    /// do histórico de mensagens completo
+    /// Obtém uma conversa sem carregar o histórico de mensagens.
     /// </summary>
     Task<Conversation?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Obtêm a conversa com mensagens para os fluxos de chat e histórico.
-    /// A Application continua responsável pela ordenação final observável.
+    /// Obtém uma conversa com mensagens e anexos para construir o contexto Anthropic.
     /// </summary>
     Task<Conversation?> GetByIdWithMessagesAsync(Guid id, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Obtêm todas as conversas com utilizador, sem mensagens (lista leve para sidebar).
+    /// Obtém as conversas de um utilizador sem carregar mensagens.
     /// </summary>
     Task<IReadOnlyList<Conversation>> GetAllByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Adiciona uma nova conversa ao contexto (ainda não grava na BD)
+    /// Adiciona uma conversa à unidade de trabalho atual.
     /// </summary>
     void Add(Conversation conversation);
 
     /// <summary>
-    /// Remove uma conversa e, por cascade (configurado no ChatbotDbContext),
-    /// todas as suas mensagens associadas.
+    /// Marca uma conversa para eliminação pela unidade de trabalho atual.
     /// </summary>
     Task DeleteAsync(Conversation conversation, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Verifica se uma conversa existe.
+    /// </summary>
+    Task<bool> ExistsAsync(
+        Guid conversationId,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Obtém uma página cronológica através de um cursor composto exclusivo.
+    /// </summary>
+    Task<IReadOnlyList<Message>> GetMessagePageAsync(
+        Guid conversationId,
+        DateTime? beforeCreatedAt,
+        Guid? beforeId,
+        int take,
+        CancellationToken cancellationToken = default
+    );
 }

@@ -24,6 +24,11 @@ public class Message
     public required string Content { get; set; }
 
     /// <summary>
+    /// URL de Attachment, se houver. Nullable no MVP.
+    /// </summary>
+    public Guid? AttachmentId { get; set; }
+
+    /// <summary>
     /// URL da imagem anexada. Nullable no MVP.
     /// </summary>
     public string? ImageUrl { get; set; }
@@ -37,4 +42,9 @@ public class Message
     /// Navegação para a conversa à qual a mensagem pertence.
     /// </summary>
     public Conversation? Conversation { get; set; }
+
+    /// <summary>
+    /// Navegação para o anexo associado à mensagem, se houver.
+    /// </summary>
+    public Attachment? Attachment { get; set; }
 }

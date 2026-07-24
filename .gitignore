@@ -4,6 +4,7 @@ obj/
 *.user
 *.suo
 .vs/
+backend/Tests/TestResults/
 
 # Node / React
 node_modules
@@ -11,6 +12,7 @@ dist
 dist-ssr
 *.local
 .vite/
+coverage/
 
 # Ambiente
 .env
@@ -46,3 +48,6 @@ Thumbs.db
 # Documentation
 docs/
 tasks/
+
+# Uploads files
+backend/WebApi/wwwroot/

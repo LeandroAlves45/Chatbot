@@ -1,3 +1,5 @@
+using Domain.Constants;
+
 namespace Domain.Entities;
 
 /// <summary>
@@ -39,31 +41,44 @@ public class Conversation
     public ICollection<Message> Messages { get; set; } = [];
 
     /// <summary>
-    /// Adiciona uma mensagem a esta conversa, validando as regras mínimas de negócio
+    /// Adiciona uma mensagem, permitindo texto vazio apenas numa mensagem de utilizador
+    /// que tenha um anexo válido.
     /// </summary>
-    /// <exception cref="ArgumentException">Lançada se role for inválido ou content vazio</exception>
-    public Message AddMessage(string role, string content, string? imageUrl)
+    /// <exception cref="ArgumentException">
+    /// Lançada quando role, conteúdo ou associação do anexo violam as invariantes.
+    /// </exception>
+    public Message AddMessage(string role, string content, Guid? attachmentId)
     {
         // Validação de invariante do domínio —> isto NUNCA deve acontecer
         // se o caller (use case) já validou com FluentValidation antes.
         // É uma segunda linha de defesa, não a primeira.
-        if (role is not "user" && role is not "assistant")
-        {
+        if (role is not "user" and not "assistant")
             throw new ArgumentException("Role must be either 'user' or 'assistant'");
-        }
 
-        if (string.IsNullOrWhiteSpace(content))
-        {
-            throw new ArgumentException("Content cannot be empty");
-        }
+        ArgumentNullException.ThrowIfNull(content);
+
+        if (attachmentId == Guid.Empty)
+            throw new ArgumentException("Attachment identifier cannot be empty");
+
+        var normalizedContent = content.Trim();
+        var hasAttachment = attachmentId.HasValue;
+
+        if (role == "assistant" && string.IsNullOrWhiteSpace(normalizedContent))
+            throw new ArgumentException("Assistant content cannot be empty");
+
+        if (role == "assistant" && hasAttachment)
+            throw new ArgumentException("Assistant messages cannot contain attachments");
+
+        if (role == "user" && string.IsNullOrWhiteSpace(normalizedContent) && !hasAttachment)
+            throw new ArgumentException("User content or attachment is required");
 
         var message = new Message
         {
             Id = Guid.NewGuid(),
             ConversationId = this.Id,
             Role = role,
-            Content = content,
-            ImageUrl = imageUrl,
+            Content = normalizedContent,
+            AttachmentId = attachmentId,
             CreatedAt = DateTime.UtcNow
         };
 
@@ -90,9 +105,8 @@ public class Conversation
         // Limite arbitrário mas explícito — evita títulos absurdos
         // a rebentar a UI da sidebar (truncate CSS já existe, mas o
         // limite deve viver no domínio, não só no CSS).
-        const int MAX_TITLE_LENGTH = 200;
-        if (newTitle.Length > MAX_TITLE_LENGTH)
-            throw new ArgumentException($"Title cannot exceed {MAX_TITLE_LENGTH} characters");
+        if (newTitle.Length > ConversationRules.MaxTitleLength)
+            throw new ArgumentException($"Title cannot exceed {ConversationRules.MaxTitleLength} characters");
 
         this.Title = newTitle.Trim();
 
@@ -100,4 +114,9 @@ public class Conversation
         // recência (moveToTop no frontend)
         this.UpdatedAt = DateTime.UtcNow;
     }
+
+    /// <summary>
+    /// Anexos carregados para esta conversa, incluindo os ainda não associados a mensagens.
+    /// </summary>
+    public ICollection<Attachment> Attachments { get; set; } = [];
 }

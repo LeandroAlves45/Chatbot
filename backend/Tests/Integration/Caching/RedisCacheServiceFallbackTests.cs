@@ -11,6 +11,7 @@ namespace Tests.Integration.Caching;
 /// isso não pode ser partilhado com RedisCacheServiceTests via IClassFixture
 /// (contaminaria os testes de caminho feliz com uma ligação morta).
 /// </summary>
+[Trait("Category", "Docker")]
 public class RedisCacheServiceFallbackTests : IAsyncLifetime
 {
     private readonly RedisContainer _container = new RedisBuilder("redis:7.4.9-alpine")
