@@ -129,10 +129,8 @@ public sealed class SupabaseImageStorageService : IImageStorageService
     private HttpRequestMessage CreateRequest(HttpMethod method, string relativeUrl)
     {
         var request = new HttpRequestMessage(method, relativeUrl);
-        request.Headers.Authorization = new AuthenticationHeaderValue(
-            "Bearer",
-            _options.SecretKey);
 
+        // As chaves opacas sb_secret_ autenticam pelo header apikey e não são JWT Bearer tokens.
         request.Headers.TryAddWithoutValidation("apikey", _options.SecretKey);
         return request;
     }

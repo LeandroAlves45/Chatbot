@@ -34,7 +34,7 @@ public sealed class SupabaseImageStorageServiceTests
             new RequestSnapshot(
                 HttpMethod.Post,
                 "https://project.supabase.co/storage/v1/object/private%20bucket/conversation%20id/photo%20%231.png",
-                $"Bearer {SecretKey}",
+                null,
                 SecretKey,
                 "false",
                 "image/png",

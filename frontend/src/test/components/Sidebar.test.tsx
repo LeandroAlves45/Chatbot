@@ -1,7 +1,7 @@
 /**
  * Testes para a Sidebar
  */
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { useChatStore } from '@/stores/chat-store'
@@ -26,11 +26,22 @@ function buildConversation(overrides?: Partial<ConversationResponse>): Conversat
   }
 }
 
+function getDesktopSidebar() {
+  return within(screen.getByRole('complementary', { name: 'Conversas' }))
+}
+
 const initialChatState = useChatStore.getState()
 
 beforeEach(() => {
   useChatStore.setState(initialChatState, true)
   vi.clearAllMocks()
+
+  HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
+    this.open = true
+  })
+  HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) {
+    this.open = false
+  })
 })
 
 describe('Sidebar -> rename feedback', () => {
@@ -42,10 +53,11 @@ describe('Sidebar -> rename feedback', () => {
     })
 
     render(<Sidebar />)
+    const desktop = getDesktopSidebar()
 
     // Abre o modo edição inline e confirma com Enter
-    await user.click(screen.getByLabelText('Renomear conversa'))
-    const input = screen.getByDisplayValue('Conversa de teste')
+    await user.click(desktop.getByLabelText('Renomear conversa'))
+    const input = desktop.getByDisplayValue('Conversa de teste')
     await user.clear(input)
     await user.type(input, 'Novo título{Enter}')
 
@@ -60,9 +72,10 @@ describe('Sidebar -> rename feedback', () => {
     })
 
     render(<Sidebar />)
+    const desktop = getDesktopSidebar()
 
-    await user.click(screen.getByLabelText('Renomear conversa'))
-    const input = screen.getByDisplayValue('Conversa de teste')
+    await user.click(desktop.getByLabelText('Renomear conversa'))
+    const input = desktop.getByDisplayValue('Conversa de teste')
     await user.clear(input)
     await user.type(input, 'Novo título{Enter}')
 
@@ -79,8 +92,9 @@ describe('Sidebar -> delete feedback', () => {
     })
 
     render(<Sidebar />)
+    const desktop = getDesktopSidebar()
 
-    await user.click(screen.getByLabelText('Apagar conversa'))
+    await user.click(desktop.getByLabelText('Apagar conversa'))
     await user.click(await screen.findByRole('button', { name: 'Apagar' }))
 
     expect(toast.success).toHaveBeenCalledWith('Conversa "Conversa a apagar" apagada com sucesso.')
@@ -94,10 +108,46 @@ describe('Sidebar -> delete feedback', () => {
     })
 
     render(<Sidebar />)
+    const desktop = getDesktopSidebar()
 
-    await user.click(screen.getByLabelText('Apagar conversa'))
+    await user.click(desktop.getByLabelText('Apagar conversa'))
     await user.click(await screen.findByRole('button', { name: 'Apagar' }))
 
     expect(toast.error).toHaveBeenCalledWith('Erro de teste')
+  })
+})
+
+describe('Sidebar -> mobile dialog', () => {
+  it('should call showModal when opened on mobile', () => {
+    const { rerender } = render(<Sidebar isOpen={false} />)
+
+    rerender(<Sidebar isOpen={true} />)
+
+    expect(HTMLDialogElement.prototype.showModal).toHaveBeenCalled()
+  })
+
+  it('should call onClose exactly once when Escape triggers the cancel event', () => {
+    const onClose = vi.fn()
+    render(<Sidebar isOpen={true} onClose={onClose} />)
+
+    const dialog = document.querySelector('dialog')!
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('should remain accessible in desktop without depending on mobile state', () => {
+    render(<Sidebar isOpen={false} />)
+
+    expect(screen.getByRole('complementary', { name: 'Conversas' })).toBeInTheDocument()
+  })
+})
+
+describe('Sidebar -> open button', () => {
+  it('should render the dialog content marked with aria-label Conversas', () => {
+    render(<Sidebar isOpen={true} />)
+
+    const dialogs = screen.getAllByLabelText('Conversas')
+    expect(dialogs.length).toBeGreaterThanOrEqual(2)
   })
 })

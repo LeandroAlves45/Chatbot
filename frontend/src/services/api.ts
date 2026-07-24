@@ -334,6 +334,20 @@ export async function deleteConversation(conversationId: string): Promise<void> 
 }
 
 /**
+ * Obtêm um objeto privado com o bearer token atual
+ */
+export async function fetchPrivateImage(relativeUrl: string, signal?: AbortSignal): Promise<Blob> {
+  const headers = await createAuthenticatedHeaders()
+  const response = await fetch(`${BASE_URL}${relativeUrl}`, {
+    headers,
+    signal,
+  })
+
+  await ensureSuccessfulResponse(response)
+  return response.blob()
+}
+
+/**
  * Export agregado da camada API.
  */
 export const api = {
@@ -344,4 +358,5 @@ export const api = {
   renameConversation,
   uploadImage,
   deleteConversation,
+  fetchPrivateImage,
 }

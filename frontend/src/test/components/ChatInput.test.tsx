@@ -246,4 +246,26 @@ describe('ChatInput -> image attachment', () => {
 
     expect(screen.getByRole('button', { name: 'Enviar mensagem' })).toBeEnabled()
   })
+
+  it('should open the file picker through a keyboard-focusable button', async () => {
+    const user = userEvent.setup()
+    renderChatInput()
+
+    await user.tab()
+
+    expect(screen.getByRole('button', { name: 'Anexar imagem' })).toHaveFocus()
+  })
+
+  it('should send only an image with empty content', async () => {
+    const user = userEvent.setup()
+    const onSend = vi.fn().mockResolvedValue(undefined)
+    useChatStore.setState({
+      pendingImage: new File(['x'], 'foto.png', { type: 'image/png' }),
+    })
+    renderChatInput({ onSend })
+
+    await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }))
+
+    expect(onSend).toHaveBeenCalledWith('')
+  })
 })

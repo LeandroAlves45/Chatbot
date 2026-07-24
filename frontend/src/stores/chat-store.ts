@@ -273,7 +273,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     try {
       await api.sendMessageStream(
         conversationId,
-        { content, attachmentId: null },
+        { content, attachmentId },
         {
           onChunk: (text) => {
             // Guard: se entretanto o utilizador mudou de conversa, ignora chunks tardios

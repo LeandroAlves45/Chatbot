@@ -7,7 +7,13 @@ import { waitFor } from '@testing-library/react'
 import { api, ApiError, StreamInterruptedError } from '@/services/api'
 import { useChatStore } from '@/stores/chat-store'
 import type { StreamCallbacks } from '@/services/api'
-import type { ConversationResponse, MessageResponse, SendMessageResponse } from '@/types/api'
+import type {
+  ConversationResponse,
+  MessagePageCursor,
+  MessageResponse,
+  MessagesPageResponse,
+  SendMessageResponse,
+} from '@/types/api'
 
 /**
  * Setup do mock e reset do store de chat-store
@@ -95,6 +101,13 @@ function buildMessage(overrides?: Partial<MessageResponse>): MessageResponse {
     createdAt: '2026-07-11T10:00:00.000Z',
     ...overrides,
   }
+}
+
+function buildMessagesPage(
+  items: MessageResponse[] = [],
+  nextBefore: MessagePageCursor | null = null
+): MessagesPageResponse {
+  return { items, nextBefore }
 }
 
 function buildSendMessageResponse(overrides?: Partial<SendMessageResponse>): SendMessageResponse {
@@ -195,11 +208,11 @@ describe('loadConversations', () => {
 })
 
 describe('selectConversation', () => {
-  it('should load messages for the selected conversation', async () => {
+  it('should load messages for the selected conversation with a single API call', async () => {
     const conversationId = 'c1'
     const messagesMock = [buildMessage()]
 
-    vi.mocked(api.getMessages).mockResolvedValue(messagesMock)
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage(messagesMock))
 
     await useChatStore.getState().selectConversation(conversationId)
 
@@ -212,8 +225,18 @@ describe('selectConversation', () => {
     expect(state.messages).toHaveLength(1)
     expect(state.messages).toEqual(messagesMock)
 
-    // Valida que a API foi chamada com o argumento correto
+    // Valida que a API foi chamada exatamente uma vez, com o argumento correto
+    expect(api.getMessages).toHaveBeenCalledTimes(1)
     expect(api.getMessages).toHaveBeenCalledWith(conversationId)
+  })
+
+  it('should store the pagination cursor returned by the API', async () => {
+    const nextBefore: MessagePageCursor = { createdAt: '2026-07-20T10:00:00.000Z', id: 'm50' }
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage([buildMessage()], nextBefore))
+
+    await useChatStore.getState().selectConversation('c1')
+
+    expect(useChatStore.getState().nextMessagesBefore).toEqual(nextBefore)
   })
 
   it('should set messages from API after selection', async () => {
@@ -221,7 +244,7 @@ describe('selectConversation', () => {
     const messagesMock = [buildMessage({ id: 'm-loaded' })]
 
     // Configura o mock do serviço para retornar a resposta simulada
-    vi.mocked(api.getMessages).mockResolvedValue(messagesMock)
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage(messagesMock))
 
     await useChatStore.getState().selectConversation(conversationId)
 
@@ -237,13 +260,27 @@ describe('selectConversation', () => {
         }),
       ],
     })
-    vi.mocked(api.getMessages).mockResolvedValue([])
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage([]))
 
     const initialState = useChatStore.getState()
     await initialState.selectConversation('c2')
 
     const state = useChatStore.getState()
     expect(state.messages).toHaveLength(0)
+  })
+
+  it('should reset pagination state when switching conversations', async () => {
+    useChatStore.setState({
+      nextMessagesBefore: { createdAt: '2026-07-20T10:00:00.000Z', id: 'stale' },
+      isLoadingPreviousMessages: true,
+    })
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage([]))
+
+    await useChatStore.getState().selectConversation('c2')
+
+    const state = useChatStore.getState()
+    expect(state.nextMessagesBefore).toBeNull()
+    expect(state.isLoadingPreviousMessages).toBe(false)
   })
 
   it('should not refetch when the conversation is already active', async () => {
@@ -258,14 +295,14 @@ describe('selectConversation', () => {
   })
 
   it('should discard a stale response when another conversation is selected', async () => {
-    const { promise: promiseC1, resolve: resolveC1 } = deferredPromise<MessageResponse[]>()
+    const { promise: promiseC1, resolve: resolveC1 } = deferredPromise<MessagesPageResponse>()
     const messagesMockC2 = [buildMessage({ id: 'm2' })]
 
     // Configuração dos comportamentos distintos da API
     vi.mocked(api.getMessages).mockImplementation((id) => {
       if (id === 'c1') return promiseC1
-      if (id === 'c2') return Promise.resolve(messagesMockC2)
-      return Promise.resolve([])
+      if (id === 'c2') return Promise.resolve(buildMessagesPage(messagesMockC2))
+      return Promise.resolve(buildMessagesPage([]))
     })
 
     // 1. Inicia o carregamento da conversa c1
@@ -275,7 +312,7 @@ describe('selectConversation', () => {
     await useChatStore.getState().selectConversation('c2')
 
     // 3. A resposta da conversa c1 chega finalmente(tarde demais)
-    resolveC1([buildMessage({ id: 'm1-stale' })])
+    resolveC1(buildMessagesPage([buildMessage({ id: 'm1-stale' })]))
 
     // 4. Aguarda que o fluxo assíncrono da conversa c1 termine o processamento
     await pendingC1
@@ -309,14 +346,14 @@ describe('selectConversation', () => {
   })
 
   it('should not set an error when a stale fetch fails after switching conversation', async () => {
-    const { promise: promiseC1, reject: rejectC1 } = deferredPromise<MessageResponse[]>()
+    const { promise: promiseC1, reject: rejectC1 } = deferredPromise<MessagesPageResponse>()
     const messagesMockC2 = [buildMessage()]
 
     // Configuração dos comportamentos distintos da API
     vi.mocked(api.getMessages).mockImplementation((id) => {
       if (id === 'c1') return promiseC1
-      if (id === 'c2') return Promise.resolve(messagesMockC2)
-      return Promise.resolve([])
+      if (id === 'c2') return Promise.resolve(buildMessagesPage(messagesMockC2))
+      return Promise.resolve(buildMessagesPage([]))
     })
 
     const pendingC1 = useChatStore.getState().selectConversation('c1')
@@ -347,6 +384,72 @@ describe('selectConversation', () => {
 
     expect(useChatStore.getState().isSending).toBe(false)
     expect(useChatStore.getState().error).toBeNull()
+  })
+})
+
+describe('loadPreviousMessages', () => {
+  beforeEach(() => {
+    useChatStore.setState({
+      activeConversationId: 'c1',
+      messages: [buildMessage({ id: 'm-recent' })],
+      nextMessagesBefore: { createdAt: '2026-07-20T10:00:00.000Z', id: 'm-recent' },
+    })
+  })
+
+  it('should prepend the previous page to the existing messages', async () => {
+    vi.mocked(api.getMessages).mockResolvedValue(
+      buildMessagesPage([buildMessage({ id: 'm-older' })])
+    )
+
+    await useChatStore.getState().loadPreviousMessages()
+
+    expect(useChatStore.getState().messages.map((m) => m.id)).toEqual(['m-older', 'm-recent'])
+  })
+
+  it('should update the cursor with the value returned by the API', async () => {
+    const nextBefore: MessagePageCursor = { createdAt: '2026-07-19T10:00:00.000Z', id: 'm-oldest' }
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage([buildMessage()], nextBefore))
+
+    await useChatStore.getState().loadPreviousMessages()
+
+    expect(useChatStore.getState().nextMessagesBefore).toEqual(nextBefore)
+  })
+
+  it('should not request a page when there is no cursor', async () => {
+    useChatStore.setState({ nextMessagesBefore: null })
+
+    await useChatStore.getState().loadPreviousMessages()
+
+    expect(api.getMessages).not.toHaveBeenCalled()
+  })
+
+  it('should not request a page while already loading', async () => {
+    useChatStore.setState({ isLoadingPreviousMessages: true })
+
+    await useChatStore.getState().loadPreviousMessages()
+
+    expect(api.getMessages).not.toHaveBeenCalled()
+  })
+
+  it('should discard a stale page when the conversation changed meanwhile', async () => {
+    const { promise, resolve } = deferredPromise<MessagesPageResponse>()
+    vi.mocked(api.getMessages).mockReturnValue(promise)
+
+    const pending = useChatStore.getState().loadPreviousMessages()
+    useChatStore.setState({ activeConversationId: 'c2', messages: [buildMessage({ id: 'm-c2' })] })
+
+    resolve(buildMessagesPage([buildMessage({ id: 'm-older' })]))
+    await pending
+
+    expect(useChatStore.getState().messages.map((m) => m.id)).toEqual(['m-c2'])
+  })
+
+  it('should set error message when the API fails', async () => {
+    vi.mocked(api.getMessages).mockRejectedValue(new ApiError(500, 'Erro de teste'))
+
+    await useChatStore.getState().loadPreviousMessages()
+
+    expect(useChatStore.getState().error).toBe('Erro de teste')
   })
 })
 
@@ -509,6 +612,72 @@ describe('sendMessageStream', () => {
     await stream.finish()
   })
 
+  describe('chunk batching', () => {
+    const scheduledFrames: FrameRequestCallback[] = []
+
+    beforeEach(() => {
+      vi.stubGlobal(
+        'requestAnimationFrame',
+        vi.fn((callback: FrameRequestCallback) => {
+          scheduledFrames.push(callback)
+          return scheduledFrames.length
+        })
+      )
+      vi.stubGlobal('cancelAnimationFrame', vi.fn())
+    })
+
+    afterEach(() => {
+      scheduledFrames.length = 0
+      vi.unstubAllGlobals()
+    })
+
+    function runScheduledFrame(): void {
+      scheduledFrames.shift()?.(0)
+    }
+
+    it('should not apply a chunk to the draft before the animation frame runs', async () => {
+      const stream = createControlledStream()
+      const pendingSend = useChatStore.getState().sendMessage('Olá!')
+
+      stream.callbacks!.onChunk('Olá')
+
+      expect(useChatStore.getState().messages[1].content).toBe('')
+
+      runScheduledFrame()
+      await stream.finish()
+      await pendingSend
+    })
+
+    it('should apply every chunk sent before the frame runs as a single draft update', async () => {
+      const stream = createControlledStream()
+      const pendingSend = useChatStore.getState().sendMessage('Olá!')
+
+      for (let index = 0; index < 100; index += 1) {
+        stream.callbacks!.onChunk(String(index))
+      }
+      runScheduledFrame()
+
+      expect(useChatStore.getState().messages[1].content).toBe(
+        Array.from({ length: 100 }, (_, index) => index).join('')
+      )
+      expect(vi.mocked(requestAnimationFrame)).toHaveBeenCalledTimes(1)
+
+      await stream.finish()
+      await pendingSend
+    })
+
+    it('should cancel the pending frame when the stream completes', async () => {
+      const stream = createControlledStream()
+      const pendingSend = useChatStore.getState().sendMessage('Olá!')
+
+      stream.callbacks!.onChunk('parcial')
+      await stream.finish()
+      await pendingSend
+
+      expect(vi.mocked(cancelAnimationFrame)).toHaveBeenCalled()
+    })
+  })
+
   it('should append each chunk to the assistant draft', async () => {
     const stream = createControlledStream()
     const pendingSend = useChatStore.getState().sendMessage('Olá!')
@@ -516,7 +685,7 @@ describe('sendMessageStream', () => {
     stream.callbacks!.onChunk('Ol')
     stream.callbacks!.onChunk('á!')
 
-    expect(useChatStore.getState().messages[1].content).toBe('Olá!')
+    await vi.waitFor(() => expect(useChatStore.getState().messages[1].content).toBe('Olá!'))
 
     // Cleanup
     await stream.finish()
@@ -593,13 +762,25 @@ describe('sendMessageStream', () => {
     vi.mocked(api.sendMessageStream).mockRejectedValue(
       new StreamInterruptedError('O streaming foi interrompido. Tenta novamente.')
     )
-    vi.mocked(api.getMessages).mockResolvedValue([persistedUserMessage])
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage([persistedUserMessage]))
 
     await expect(useChatStore.getState().sendMessage('Olá')).resolves.toBeUndefined()
 
     expect(api.getMessages).toHaveBeenCalledWith('c1')
     expect(useChatStore.getState().messages).toEqual([persistedUserMessage])
     expect(useChatStore.getState().error).toBe('O streaming foi interrompido. Tenta novamente.')
+  })
+
+  it('should store the cursor returned during reconciliation after an interrupted stream', async () => {
+    const nextBefore: MessagePageCursor = { createdAt: '2026-07-20T10:00:00.000Z', id: 'm1' }
+    vi.mocked(api.sendMessageStream).mockRejectedValue(
+      new StreamInterruptedError('O streaming foi interrompido. Tenta novamente.')
+    )
+    vi.mocked(api.getMessages).mockResolvedValue(buildMessagesPage([buildMessage()], nextBefore))
+
+    await useChatStore.getState().sendMessage('Olá')
+
+    expect(useChatStore.getState().nextMessagesBefore).toEqual(nextBefore)
   })
 
   it('should preserve the optimistic user message when reconciliation also fails', async () => {
@@ -842,7 +1023,10 @@ describe('sendMessage with pendingImage', () => {
   })
 
   it('should call uploadImage before starting the stream', async () => {
-    vi.mocked(api.uploadImage).mockResolvedValue({ imageUrl: '/uploads/c1/foto.png' })
+    vi.mocked(api.uploadImage).mockResolvedValue({
+      attachmentId: 'attachment-id',
+      imageUrl: '/api/conversations/c1/attachments/attachment-id',
+    })
     const stream = createControlledStream()
 
     const pending = useChatStore.getState().sendMessage('Olha esta imagem')
@@ -855,21 +1039,29 @@ describe('sendMessage with pendingImage', () => {
   })
 
   it('should include imageUrl in the optimistic user message', async () => {
-    vi.mocked(api.uploadImage).mockResolvedValue({ imageUrl: '/uploads/c1/foto.png' })
+    vi.mocked(api.uploadImage).mockResolvedValue({
+      attachmentId: 'attachment-id',
+      imageUrl: '/api/conversations/c1/attachments/attachment-id',
+    })
     const stream = createControlledStream()
 
     const pending = useChatStore.getState().sendMessage('Olha esta imagem')
     await vi.waitFor(() => expect(useChatStore.getState().messages).toHaveLength(2))
 
-    expect(useChatStore.getState().messages[0].imageUrl).toBe('/uploads/c1/foto.png')
+    expect(useChatStore.getState().messages[0].imageUrl).toBe(
+      '/api/conversations/c1/attachments/attachment-id'
+    )
 
     // Cleanup
     await stream.finish()
     await pending
   })
 
-  it('should send imageUrl in the sendMessageStream request body', async () => {
-    vi.mocked(api.uploadImage).mockResolvedValue({ imageUrl: '/uploads/c1/foto.png' })
+  it('should send attachmentId, never imageUrl, in the sendMessageStream request body', async () => {
+    vi.mocked(api.uploadImage).mockResolvedValue({
+      attachmentId: 'attachment-id',
+      imageUrl: '/api/conversations/c1/attachments/attachment-id',
+    })
     const stream = createControlledStream()
 
     const pending = useChatStore.getState().sendMessage('Olha esta imagem')
@@ -878,14 +1070,17 @@ describe('sendMessage with pendingImage', () => {
 
     expect(api.sendMessageStream).toHaveBeenCalledWith(
       'c1',
-      { content: 'Olha esta imagem', imageUrl: '/uploads/c1/foto.png' },
+      { content: 'Olha esta imagem', attachmentId: 'attachment-id' },
       expect.anything(),
       expect.anything()
     )
   })
 
   it('should clear pendingImage after a successful send', async () => {
-    vi.mocked(api.uploadImage).mockResolvedValue({ imageUrl: '/uploads/c1/foto.png' })
+    vi.mocked(api.uploadImage).mockResolvedValue({
+      attachmentId: 'attachment-id',
+      imageUrl: '/api/conversations/c1/attachments/attachment-id',
+    })
     const stream = createControlledStream()
 
     const pending = useChatStore.getState().sendMessage('Olha esta imagem')
@@ -903,12 +1098,39 @@ describe('sendMessage with pendingImage', () => {
     expect(api.sendMessageStream).not.toHaveBeenCalled()
   })
 
-  it('should set error when uploadImage fails', async () => {
+  it('should not set store error when uploadImage fails (ChatInput shows a toast instead)', async () => {
     vi.mocked(api.uploadImage).mockRejectedValue(new ApiError(400, 'Tipo inválido'))
 
     await expect(useChatStore.getState().sendMessage('Olha esta imagem')).rejects.toThrow()
 
-    expect(useChatStore.getState().error).toBe('Tipo inválido')
+    expect(useChatStore.getState().error).toBeNull()
+  })
+
+  it('should not create any optimistic message when uploadImage fails', async () => {
+    vi.mocked(api.uploadImage).mockRejectedValue(new ApiError(400, 'Tipo inválido'))
+
+    await expect(useChatStore.getState().sendMessage('Olha esta imagem')).rejects.toThrow()
+
+    expect(useChatStore.getState().messages).toHaveLength(0)
+  })
+
+  it('should accept an image-only message using an empty content string', async () => {
+    vi.mocked(api.uploadImage).mockResolvedValue({
+      attachmentId: 'attachment-id',
+      imageUrl: '/api/conversations/c1/attachments/attachment-id',
+    })
+    const stream = createControlledStream()
+
+    const pending = useChatStore.getState().sendMessage('')
+    await stream.finish()
+    await pending
+
+    expect(api.sendMessageStream).toHaveBeenCalledWith(
+      'c1',
+      { content: '', attachmentId: 'attachment-id' },
+      expect.anything(),
+      expect.anything()
+    )
   })
 })
 
@@ -919,6 +1141,8 @@ describe('reset', () => {
       activeConversationId: 'c1',
       messages: [buildMessage()],
       pendingImage: new File(['image'], 'image.png', { type: 'image/png' }),
+      nextMessagesBefore: { createdAt: '2026-07-20T10:00:00.000Z', id: 'm1' },
+      isLoadingPreviousMessages: true,
       isUploadingImage: true,
       isLoadingConversations: true,
       isLoadingMessages: true,
@@ -933,6 +1157,8 @@ describe('reset', () => {
       activeConversationId: null,
       messages: [],
       pendingImage: null,
+      nextMessagesBefore: null,
+      isLoadingPreviousMessages: false,
       isUploadingImage: false,
       isLoadingConversations: false,
       isLoadingMessages: false,

@@ -2,23 +2,33 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - fix/final-hardening
   pull_request:
     branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend:
     name: Backend (.NET)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       DOTNET_ENVIRONMENT: Testing
       ConnectionStrings__DefaultConnection: >-
         Host=127.0.0.1;Port=5432;Database=ci_bootstrap;Username=test;Password=test;Timeout=1
       Authentication__SupabaseUrl: https://test-project.supabase.co
       Authentication__AllowedUserId: 11111111-1111-1111-1111-111111111111
+      Storage__SupabaseUrl: https://test-project.supabase.co
+      Storage__SecretKey: ci-placeholder-not-a-real-secret
+      Storage__Bucket: chat-attachments
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,7 +36,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: '10.0.x'
 
       - name: Restore
         run: dotnet restore backend/Chatbot.slnx
@@ -82,6 +92,7 @@ jobs:
   frontend:
     name: Frontend (Node)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend
@@ -92,8 +103,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: "24"
-          cache: "npm"
+          node-version: '24'
+          cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies

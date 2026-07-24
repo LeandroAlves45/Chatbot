@@ -5,9 +5,17 @@
  */
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { MessageBubble } from '@/components/chat/MessageBubble'
 import type { MessageResponse } from '@/types/api'
 import { formatMessageTime } from '@/lib/format-date'
+
+vi.mock('@/components/chat/PrivateImage', () => ({
+  PrivateImage: ({ imageUrl }: { imageUrl: string }) => (
+    <div data-testid="private-image">{imageUrl}</div>
+  ),
+}))
 
 /**
  * Constantes da fixture
@@ -117,5 +125,68 @@ describe('MessageBubble - layout / visual contract', () => {
 
     const avatar = screen.getByRole('img', { name: 'Claude' })
     expect(avatar.parentElement).toHaveClass('flex')
+  })
+})
+
+describe('MessageBubble - image attachment', () => {
+  it('should render PrivateImage when the message has an imageUrl', () => {
+    renderMessageBubble({
+      role: 'user',
+      imageUrl: '/api/conversations/c1/attachments/a1',
+      content: 'Olha esta foto',
+    })
+
+    expect(screen.getByTestId('private-image')).toHaveTextContent(
+      '/api/conversations/c1/attachments/a1'
+    )
+    expect(screen.getByText('Olha esta foto')).toBeInTheDocument()
+  })
+
+  it('should not render an empty text bubble for an image-only message', () => {
+    renderMessageBubble({
+      role: 'user',
+      imageUrl: '/api/conversations/c1/attachments/a1',
+      content: '',
+    })
+
+    expect(screen.getByTestId('private-image')).toBeInTheDocument()
+    expect(screen.queryByRole('paragraph')).toBeNull()
+  })
+})
+
+describe('MessageBubble - memoization', () => {
+  it('should not read message.content again when a sibling draft message changes', async () => {
+    // getter em vez de instrumentação no componente: só incrementa se a
+    // função de render correr mesmo, o que memo() deve evitar aqui.
+    let contentReads = 0
+    const trackedMessage = buildMessage({ id: 'old' })
+    Object.defineProperty(trackedMessage, 'content', {
+      get() {
+        contentReads += 1
+        return 'Mensagem antiga'
+      },
+    })
+
+    function Harness() {
+      const [draft, setDraft] = useState('')
+      return (
+        <div>
+          <button onClick={() => setDraft((value) => `${value}x`)}>append</button>
+          <MessageBubble message={trackedMessage} />
+          <MessageBubble
+            message={buildMessage({ id: 'draft', role: 'assistant', content: draft })}
+          />
+        </div>
+      )
+    }
+
+    const user = userEvent.setup()
+    render(<Harness />)
+    const readsAfterMount = contentReads
+
+    await user.click(screen.getByRole('button', { name: 'append' }))
+    await user.click(screen.getByRole('button', { name: 'append' }))
+
+    expect(contentReads).toBe(readsAfterMount)
   })
 })

@@ -18,7 +18,7 @@ export function EmptyState() {
     // Título: primeiras palavras da mensagem ou primeiros 40 caracteres
     const title =
       normalized.length === 0
-        ? 'Nova conversa'
+        ? 'Nova conversa com imagem'
         : normalized.length > 40
           ? `${normalized.slice(0, 40)}...`
           : normalized
